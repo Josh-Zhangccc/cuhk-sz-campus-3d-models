@@ -4,6 +4,12 @@
 
 Intended use: a campus traffic simulation study (bicycles / buses), or any other reuse of the campus models.
 
+> **v1.1 (2026-12-02)** adds a CARLA-oriented **reference pack** — 4K maps, 12 bus-stop
+> anchors, 25 street-furniture placements, a scene manifest and import notes. It adds
+> **no new garden geometry**: the three garden FBX are unchanged from v1.0. See
+> [`docs/PROVENANCE.md`](docs/PROVENANCE.md) for the evidence and
+> [`docs/CARLA.md`](docs/CARLA.md) for the import notes.
+
 ---
 
 ## Repository layout
@@ -13,11 +19,30 @@ Intended use: a campus traffic simulation study (bicycles / buses), or any other
 | `previews/` | Rendered preview images (Blender workbench) of the three converted scenes |
 | `unity_scenes/` | Original Unity scene files (`.unity`, YAML) — they record how every object is placed in the scene |
 | `tools/` | Headless Blender scripts used for verification and preview rendering |
-| `docs/export_summary.txt` | Log summary of the Unity → glTF export run |
+| `maps/` | 4K JPEG versions of the three minimap renders (v1.1) |
+| `stations/` | Bus-stop and street-furniture placements extracted from the Unity scenes (v1.1) |
+| `manifest/` | Machine-readable scene statistics and coordinate conventions (v1.1) |
+| `docs/` | Export summary, provenance, and CARLA import notes |
 | `CHECKSUMS.txt` | SHA-256 checksums of every release asset |
 | **Release assets (v1.0)** | All large binary files — see table below |
 
 All large files live in the [Releases](../../releases) section, not in the git tree, because several exceed GitHub's 100 MB repository file limit.
+
+## Reference pack (v1.1)
+
+Small files that live in the git tree (no release download needed):
+
+| File | Content |
+|---|---|
+| `maps/uppergarden_map_4k.jpg`, `maps/undergarden_map_4k.jpg`, `maps/middlegarden_map_4k.jpg` | 4K versions of the in-game minimap renders, for documentation and manual lane tracing |
+| `stations/bus_stops.csv` / `.geojson` | 12 bus-stop anchors (Unity scene coordinates) |
+| `stations/props.csv` | 37 placements: bus stops, street lights, lanterns, signs, rabbit statues |
+| `manifest/scenes.json` | Per-scene triangles/vertices/textures, source files, coordinate conventions |
+| `docs/CARLA.md` | What to import, scale/axis, performance and known limitations |
+
+The maps are **not georeferenced** and the bus stops are **in-game placements**, not
+a verified shuttle route — see the READMEs in `maps/` and `stations/` before using them
+as metric ground truth.
 
 ## Release assets (v1.0)
 
@@ -88,7 +113,8 @@ sha256sum uppergarden.bin
 - **Source FBX files are ASCII FBX 7.3** (an old text-based variant). Unity and Unreal import them, but **Blender cannot open them directly** — use the glTF/blend conversions instead.
 - **Coordinate system**: converted from Unity's left-handed Y-up to glTF's right-handed Y-up (Z axis mirrored). Units are meters. Scene extents are roughly 1–3 km per garden, matching the real campus scale.
 - **Middle Garden has no vertex normals** in the conversion (vertex count exceeded the export threshold). In Blender: select all meshes → *Mesh → Normals → Shade Smooth* (or Average) if the flat shading bothers you.
-- **Object names and hierarchy are preserved** — every building, street light, vending machine etc. is individually selectable in Blender, so roads/buildings/vegetation can be separated easily for simulation work (e.g. building drivable areas for bicycle/bus agents).
+- **Object names are mixed.** The merged garden meshes use generic node names (`Mesh1`, `Rectangle`, `Arc016`, …), so individual buildings are **not** reliably selectable by name — use spatial selection, or the placement CSVs in `stations/`. Props that were separate prefabs (bus stops, lights, signs) keep their names.
+- **Placement data**: `stations/*.csv` records where the original game placed bus stops and street furniture, so scene dressing does not require re-opening Unity.
 - The original per-face texture files referenced inside the FBX (`Documents\*.jpg` on the model author's machine) are lost; the textures embedded in these exports are the ones actually used by the old project, so this is the final visual state of the models.
 - Known duplicate: `Assets/pictures/Up.fbx` in the old project is a byte-identical copy of `Assets/pictures/Scenes/Up.fbx`; only one copy is archived here.
 
@@ -97,6 +123,7 @@ sha256sum uppergarden.bin
 - Extracted 2026-10-04 from Unity project `aicuhk` (Unity 6000.2.10f1), scenes `uppergarden.unity`, `middlegarden.unity`, `undergarden.unity`.
 - Export pipeline: temporary Unity editor script (batch mode) → glTF 2.0 with embedded textures; verified headlessly in Blender 5.0 (all textures load, geometry counts match); previews rendered with Blender workbench engine.
 - The 3D models were created by the original virtual-campus project team (campus meshes exported in 2025, props modeled in Blender 4.4). If you reuse them, please keep this attribution — this is required by the [license](#license).
+- v1.1 (2026-12-02): reference data extracted from the later `LGU` project (Tuanjie 1.8.5 / Unity 2022.3.62t7). The three garden FBX are byte-identical to v1.0, so they were not re-exported; only maps, placements, manifest and docs were added. Full details and the excluded assets are in [`docs/PROVENANCE.md`](docs/PROVENANCE.md).
 - Personal identifiers (Windows usernames embedded in the FBX `DocumentUrl` metadata of the source files) were redacted before publishing via same-length byte replacement; file sizes and structure are unchanged.
 
 ## License

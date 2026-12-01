@@ -1,0 +1,173 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "BU-L01",
+    "scene": "lower"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1136.2,
+     831.57
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "BU-L02",
+    "scene": "lower"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1649.25,
+     866.31
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "BU-L03",
+    "scene": "lower"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1805.7,
+     1214.37
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "BU-L04",
+    "scene": "lower"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -542.75,
+     1210.71
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "BU-L05",
+    "scene": "lower"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -553.32,
+     831.21
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "BU-L06",
+    "scene": "lower"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -830.9,
+     818.8
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "BU-L07",
+    "scene": "lower"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -999.1,
+     1285.1
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "BU-L08",
+    "scene": "lower"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.71,
+     972.23
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "BU-M01",
+    "scene": "middle"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1068.3,
+     -27.5
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "BU-U01",
+    "scene": "upper"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     186.45,
+     -744.38
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "BU-U02",
+    "scene": "upper"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     213.0,
+     -755.6
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "BU-U03",
+    "scene": "upper"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     264.39,
+     -1266.29
+    ]
+   }
+  }
+ ]
+}

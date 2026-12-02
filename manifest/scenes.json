@@ -1,76 +1,138 @@
 {
-  "schema": 1,
-  "repository": "Josh-Zhangccc/cuhk-sz-campus-3d-models",
-  "release": "v1.1",
-  "generated": "2026-12-02",
-  "coordinate_system": {
-    "source": "Unity left-handed, Y-up, metres",
-    "gltf": "right-handed, Y-up, Z mirrored",
-    "ue_carla": "left-handed, Z-up; convert Y-up -> Z-up and fix handedness",
-    "station_csv": "original Unity scene coordinates (left-handed, Y-up, metres); scene-local"
+ "schema": 1,
+ "repository": "Josh-Zhangccc/cuhk-sz-campus-3d-models",
+ "release": "v1.1",
+ "generated": "2026-12-02",
+ "coordinate_system": {
+  "source": "Unity left-handed, Y-up, metres",
+  "gltf": "right-handed, Y-up, Z mirrored",
+  "ue_carla": "left-handed, Z-up; convert Y-up -> Z-up and fix handedness",
+  "station_csv": "original Unity scene coordinates (left-handed, Y-up, metres); scene-local"
+ },
+ "scenes": [
+  {
+   "name": "Upper Garden",
+   "unity_scene": "unity_scenes/uppergarden.unity",
+   "source_fbx": "uppergarden_Up.fbx",
+   "source_bytes": 1319558660,
+   "release_assets": [
+    "uppergarden.gltf",
+    "uppergarden.bin",
+    "uppergarden.blend",
+    "uppergarden_Up.fbx"
+   ],
+   "mesh_instances": 3343,
+   "vertices": 19107458,
+   "triangles": 11556135,
+   "textures": 156,
+   "notes": "dense residential colleges; highest triangle count"
   },
-  "scenes": [
-    {
-      "name": "Upper Garden",
-      "unity_scene": "unity_scenes/uppergarden.unity",
-      "source_fbx": "uppergarden_Up.fbx",
-      "source_bytes": 1319558660,
-      "release_assets": ["uppergarden.gltf", "uppergarden.bin", "uppergarden.blend", "uppergarden_Up.fbx"],
-      "mesh_instances": 3343,
-      "vertices": 19107458,
-      "triangles": 11556135,
-      "textures": 156,
-      "notes": "dense residential colleges; highest triangle count"
-    },
-    {
-      "name": "Middle Garden",
-      "unity_scene": "unity_scenes/middlegarden.unity",
-      "source_fbx": "middlegarden_music_school.fbx (split part-aa + part-ab)",
-      "source_bytes": 3837157133,
-      "release_assets": ["middlegarden.gltf", "middlegarden.bin", "middlegarden.blend", "middlegarden_music_school.fbx.part-aa", "middlegarden_music_school.fbx.part-ab"],
-      "mesh_instances": 2924,
-      "vertices": 26708009,
-      "triangles": 10579008,
-      "textures": 321,
-      "notes": "no vertex normals in the conversion; must be rejoined before use"
-    },
-    {
-      "name": "Lower Garden",
-      "unity_scene": "unity_scenes/undergarden.unity",
-      "source_fbx": "undergarden_down.fbx",
-      "source_bytes": 1329781282,
-      "release_assets": ["undergarden.gltf", "undergarden.bin", "undergarden.blend", "undergarden_down.fbx"],
-      "mesh_instances": 5625,
-      "vertices": 8966056,
-      "triangles": 5166989,
-      "textures": 415,
-      "notes": "lightest scene; recommended first CARLA campus run; contains a skydome mesh to exclude"
-    }
-  ],
-  "reference_data": {
-    "maps": {
-      "files": ["maps/uppergarden_map_4k.jpg", "maps/undergarden_map_4k.jpg", "maps/middlegarden_map_4k.jpg"],
-      "source": "in-game minimap renders (16384x16384 / 9999x6299)",
-      "georeferenced": false,
-      "full_resolution": "v1.0 release assets uppergarden_up.png / undergarden_down.png / middlegarden_music_school.png"
-    },
-    "stations": {
-      "bus_stops": 12,
-      "props": 37,
-      "scene_breakdown": {"upper": 3, "middle": 1, "lower": 8},
-      "files": ["stations/bus_stops.csv", "stations/bus_stops.geojson", "stations/props.csv"],
-      "method": "PrefabInstance transforms read from the LGU Unity scenes; parent chain composed; no Unity editor",
-      "verified_against_real_route": false
-    }
+  {
+   "name": "Middle Garden",
+   "unity_scene": "unity_scenes/middlegarden.unity",
+   "source_fbx": "middlegarden_music_school.fbx (split part-aa + part-ab)",
+   "source_bytes": 3837157133,
+   "release_assets": [
+    "middlegarden.gltf",
+    "middlegarden.bin",
+    "middlegarden.blend",
+    "middlegarden_music_school.fbx.part-aa",
+    "middlegarden_music_school.fbx.part-ab"
+   ],
+   "mesh_instances": 2924,
+   "vertices": 26708009,
+   "triangles": 10579008,
+   "textures": 321,
+   "notes": "no vertex normals in the conversion; must be rejoined before use"
   },
-  "excluded": [
-    "building interiors (library floors, classrooms, computer room, discussion rooms, corridors)",
-    "characters, NPCs, animation, voice, quests, combat, multiplayer, phone UI",
-    "third-party asset packs (KriptoFX, Fantasy Skybox, Supercyan, McLaren F1, Mirror, Unity MCP)",
-    "files above GitHub's 2 GB release limit (e.g. the 10.3 GB library 4th-floor .blend)"
-  ],
-  "provenance": {
-    "v1.0": "aicuhk (Unity 6000.2.10f1), exported 2026-10-04",
-    "v1.1": "LGU (Tuanjie 1.8.5 / Unity 2022.3.62t7) reference data, 2026-12-02; garden FBX unchanged from v1.0"
+  {
+   "name": "Lower Garden",
+   "unity_scene": "unity_scenes/undergarden.unity",
+   "source_fbx": "undergarden_down.fbx",
+   "source_bytes": 1329781282,
+   "release_assets": [
+    "undergarden.gltf",
+    "undergarden.bin",
+    "undergarden.blend",
+    "undergarden_down.fbx"
+   ],
+   "mesh_instances": 5625,
+   "vertices": 8966056,
+   "triangles": 5166989,
+   "textures": 415,
+   "notes": "lightest scene; recommended first CARLA campus run; contains a skydome mesh to exclude"
   }
+ ],
+ "reference_data": {
+  "maps": {
+   "files": [
+    "maps/uppergarden_map_4k.jpg",
+    "maps/undergarden_map_4k.jpg",
+    "maps/middlegarden_map_4k.jpg"
+   ],
+   "source": "in-game minimap renders (16384x16384 / 9999x6299)",
+   "georeferenced": false,
+   "full_resolution": "v1.0 release assets uppergarden_up.png / undergarden_down.png / middlegarden_music_school.png"
+  },
+  "stations": {
+   "bus_stops": 12,
+   "props": 37,
+   "scene_breakdown": {
+    "upper": 3,
+    "middle": 1,
+    "lower": 8
+   },
+   "files": [
+    "stations/bus_stops.csv",
+    "stations/bus_stops.geojson",
+    "stations/props.csv"
+   ],
+   "method": "PrefabInstance transforms read from the LGU Unity scenes; parent chain composed; no Unity editor",
+   "verified_against_real_route": false
+  }
+ },
+ "excluded": [
+  "building interiors (library floors, classrooms, computer room, discussion rooms, corridors)",
+  "characters, NPCs, animation, voice, quests, combat, multiplayer, phone UI",
+  "third-party asset packs (KriptoFX, Fantasy Skybox, Supercyan, McLaren F1, Mirror, Unity MCP)",
+  "files above GitHub's 2 GB release limit (e.g. the 10.3 GB library 4th-floor .blend)"
+ ],
+ "provenance": {
+  "v1.0": "aicuhk (Unity 6000.2.10f1), exported 2026-10-04",
+  "v1.1": "LGU (Tuanjie 1.8.5 / Unity 2022.3.62t7) reference data, 2026-12-02; garden FBX unchanged from v1.0"
+ },
+ "vehicles": [
+  {
+   "name": "SchoolBus_AIE1903",
+   "version": "2026-12-02",
+   "type": "4-wheeled bus (skeletal mesh)",
+   "dimensions_m": [
+    12.0,
+    2.55,
+    3.2
+   ],
+   "wheelbase_m": 6.0,
+   "track_m": 2.1,
+   "wheel_radius_m": 0.52,
+   "vertices": 8720,
+   "triangles": 11028,
+   "materials": 11,
+   "bones": [
+    "Vehicle_Base",
+    "Wheel_Front_Left",
+    "Wheel_Front_Right",
+    "Wheel_Rear_Left",
+    "Wheel_Rear_Right"
+   ],
+   "verification": "36 PASS / 0 FAIL (re-import)",
+   "files": [
+    "vehicles/SchoolBus_AIE1903/SchoolBus_AIE1903.fbx",
+    "vehicles/SchoolBus_AIE1903/SchoolBus_AIE1903.blend",
+    "vehicles/SchoolBus_AIE1903/README.md",
+    "vehicles/SchoolBus_AIE1903/verify.txt"
+   ],
+   "notes": "low-poly stand-in with real bus dimensions; CARLA four-wheel skeleton; not a scan of a real bus",
+   "license": "CC BY 4.0"
+  }
+ ]
 }

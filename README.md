@@ -10,6 +10,11 @@ Intended use: a campus traffic simulation study (bicycles / buses), or any other
 > [`docs/PROVENANCE.md`](docs/PROVENANCE.md) for the evidence and
 > [`docs/CARLA.md`](docs/CARLA.md) for the import notes.
 
+> **v1.2 (2026-12-02)** adds a **vehicle asset** — a 12 m school bus with a
+> CARLA-compatible four-wheel skeleton, previews and UE4.26 import notes
+> (`vehicles/SchoolBus_AIE1903/`). It is a low-poly stand-in with correct dimensions,
+> not a scan of a real bus.
+
 ---
 
 ## Repository layout
@@ -22,6 +27,7 @@ Intended use: a campus traffic simulation study (bicycles / buses), or any other
 | `maps/` | 4K JPEG versions of the three minimap renders (v1.1) |
 | `stations/` | Bus-stop and street-furniture placements extracted from the Unity scenes (v1.1) |
 | `manifest/` | Machine-readable scene statistics and coordinate conventions (v1.1) |
+| `vehicles/` | 12 m school bus asset with CARLA four-wheel skeleton (v1.2) |
 | `docs/` | Export summary, provenance, and CARLA import notes |
 | `CHECKSUMS.txt` | SHA-256 checksums of every release asset |
 | **Release assets (v1.0)** | All large binary files — see table below |
@@ -43,6 +49,25 @@ Small files that live in the git tree (no release download needed):
 The maps are **not georeferenced** and the bus stops are **in-game placements**, not
 a verified shuttle route — see the READMEs in `maps/` and `stations/` before using them
 as metric ground truth.
+
+## Vehicle assets (v1.2)
+
+| File | Content |
+|---|---|
+| `vehicles/SchoolBus_AIE1903/SchoolBus_AIE1903.fbx` | Binary FBX 7.4, skeletal mesh + skinning; 298,572 B |
+| `vehicles/SchoolBus_AIE1903/SchoolBus_AIE1903.blend` | Blender 4.0.2 source (mesh + armature + skinning) |
+| `vehicles/SchoolBus_AIE1903/previews/` | Three 800×600 Cycles previews |
+| `vehicles/SchoolBus_AIE1903/README.md` | Dimensions, six camera mounts, UE4.26 import steps |
+| `vehicles/SchoolBus_AIE1903/verify.txt` | Re-import verification: 36 PASS / 0 FAIL |
+| `vehicles/SchoolBus_AIE1903/tools/` | Procedural model, render and verification scripts |
+
+Specs: **12.000 × 2.550 × 3.200 m**, wheelbase 6.00 m, track 2.10 m, wheel radius 0.52 m;
+8,720 vertices / 11,028 triangles / 11 materials; 5 bones with the exact CARLA
+four-wheel skeleton names (`Vehicle_Base`, `Wheel_Front_Left/Right`,
+`Wheel_Rear_Left/Right`); wheel bones at wheel centres.
+
+This is a **low-poly stand-in with real bus dimensions**, not a scan of a real vehicle.
+The model was created procedurally for this repository; no third-party assets.
 
 ## Release assets (v1.0)
 
@@ -124,6 +149,7 @@ sha256sum uppergarden.bin
 - Export pipeline: temporary Unity editor script (batch mode) → glTF 2.0 with embedded textures; verified headlessly in Blender 5.0 (all textures load, geometry counts match); previews rendered with Blender workbench engine.
 - The 3D models were created by the original virtual-campus project team (campus meshes exported in 2025, props modeled in Blender 4.4). If you reuse them, please keep this attribution — this is required by the [license](#license).
 - v1.1 (2026-12-02): reference data extracted from the later `LGU` project (Tuanjie 1.8.5 / Unity 2022.3.62t7). The three garden FBX are byte-identical to v1.0, so they were not re-exported; only maps, placements, manifest and docs were added. Full details and the excluded assets are in [`docs/PROVENANCE.md`](docs/PROVENANCE.md).
+- v1.2 (2026-12-02): `SchoolBus_AIE1903` — a 12 m low-poly school bus modeled procedurally, rigged to the CARLA four-wheel skeleton, verified by re-import (36 checks). No third-party assets.
 - Personal identifiers (Windows usernames embedded in the FBX `DocumentUrl` metadata of the source files) were redacted before publishing via same-length byte replacement; file sizes and structure are unchanged.
 
 ## License

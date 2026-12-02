@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "repository": "Josh-Zhangccc/cuhk-sz-campus-3d-models",
- "release": "v1.1",
+ "release": "v1.3",
  "generated": "2026-12-02",
  "coordinate_system": {
   "source": "Unity left-handed, Y-up, metres",
@@ -103,20 +103,19 @@
  },
  "vehicles": [
   {
-   "name": "SchoolBus_AIE1903",
+   "name": "CampusBus_AIE1903",
    "version": "2026-12-02",
    "type": "4-wheeled bus (skeletal mesh)",
    "dimensions_m": [
     12.0,
-    2.55,
-    3.2
+    3.1477,
+    3.5875
    ],
-   "wheelbase_m": 6.0,
-   "track_m": 2.1,
-   "wheel_radius_m": 0.52,
-   "vertices": 8720,
-   "triangles": 11028,
-   "materials": 11,
+   "wheelbase_m": 5.273,
+   "wheel_radius_m": 0.544,
+   "vertices": 102144,
+   "triangles": 144839,
+   "materials": 39,
    "bones": [
     "Vehicle_Base",
     "Wheel_Front_Left",
@@ -124,14 +123,14 @@
     "Wheel_Rear_Left",
     "Wheel_Rear_Right"
    ],
-   "verification": "36 PASS / 0 FAIL (re-import)",
+   "verification": "22 PASS / 0 FAIL (re-import)",
    "files": [
-    "vehicles/SchoolBus_AIE1903/SchoolBus_AIE1903.fbx",
-    "vehicles/SchoolBus_AIE1903/SchoolBus_AIE1903.blend",
-    "vehicles/SchoolBus_AIE1903/README.md",
-    "vehicles/SchoolBus_AIE1903/verify.txt"
+    "vehicles/CampusBus_AIE1903/CampusBus_AIE1903.fbx",
+    "vehicles/CampusBus_AIE1903/CampusBus_AIE1903.blend",
+    "vehicles/CampusBus_AIE1903/README.md",
+    "vehicles/CampusBus_AIE1903/verify.txt"
    ],
-   "notes": "low-poly stand-in with real bus dimensions; CARLA four-wheel skeleton; not a scan of a real bus",
+   "notes": "original project bus mesh, scaled to 12 m; four wheels separated and rigidly skinned; source provided by project owner with redistribution permission",
    "license": "CC BY 4.0"
   }
  ]

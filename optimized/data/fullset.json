@@ -1,0 +1,1731 @@
+{
+  "schema": "fullset-atlas-page-data/1.0",
+  "run": "run-mxyxlpui-5iun",
+  "task": "page",
+  "rules_version": "fullset/1.0",
+  "generated_at": "2026-12-23T05:33:37+08:00",
+  "generated_date": "2026-12-23",
+  "generated_by": "work/fullset/page/build_page.py",
+  "language": "zh-CN",
+  "source_of_truth": [
+    "deliverables/fullset/{lower,middle,upper}/stats-full.json",
+    "deliverables/fullset/{lower,middle,upper}/lod-report-full.json",
+    "deliverables/fullset/{lower,middle,upper}/manifest-full.csv",
+    "deliverables/fullset/{lower,middle,upper}/*_Campus_Full.blend",
+    "deliverables/fullset/media/*",
+    "work/fullset/art/media-report.json",
+    "work/fullset/art/orbits/motion-verify.json",
+    "work/fullset/qa/qa.json (QA verdict/check counts; mirrored in data/qa-status.json)"
+  ],
+  "policy": {
+    "lod1_min_triangles": 64,
+    "lod2_min_triangles": 10000,
+    "lod1_ratios": [
+      0.5,
+      0.4,
+      0.3,
+      0.25,
+      0.55,
+      0.6
+    ],
+    "lod2_ratios": [
+      0.25,
+      0.2,
+      0.15,
+      0.1
+    ],
+    "lod1_max_tri_ratio": 0.6,
+    "lod2_max_tri_ratio": 0.25,
+    "bbox_drift_tolerance": 0.05,
+    "matrix_tolerance": 1e-06,
+    "decimate_type": "COLLAPSE",
+    "shared_mesh": "one Decimate pass per shared LOD0 mesh datablock; LOD objects share the resulting mesh",
+    "coverage_definition": "sum LOD0 counted triangles of non-EXC assets that have a LOD1 / sum LOD0 counted triangles of all non-EXC assets"
+  },
+  "totals": {
+    "base_assets": 11892,
+    "exc": 72,
+    "below64": 6385,
+    "ge64": 5435,
+    "ge10k": 633,
+    "existing_lod1": 120,
+    "existing_lod2": 9,
+    "new_lod1": 5250,
+    "new_lod2": 616,
+    "lod1_failures": 65,
+    "lod2_failures": 8,
+    "lod1_total": 5370,
+    "lod2_total": 625,
+    "objects_baseline": 12021,
+    "objects_full": 17887,
+    "objects_added": 5866,
+    "triage_changed": 11700,
+    "zones": 12,
+    "failures": 73,
+    "coverage_min_percent": 99.1759,
+    "coverage_required_percent": 99.0,
+    "base_blend_bytes": 5446047036,
+    "full_blend_bytes": 8032779988,
+    "manifest_bytes": 5907814,
+    "stats_bytes": 65222,
+    "report_bytes": 99250,
+    "shared_mesh": {
+      "lod1": {
+        "new_objects": 5250,
+        "new_unique_meshes": 4607,
+        "shared_meshes": 56,
+        "shared_instances": 699,
+        "decimations_saved_by_sharing": 643,
+        "counted_new_lod_triangles": 36544302,
+        "unique_new_lod_mesh_triangles": 8001675,
+        "largest_shared_group": 57
+      },
+      "lod2": {
+        "new_objects": 616,
+        "new_unique_meshes": 285,
+        "shared_meshes": 10,
+        "shared_instances": 341,
+        "decimations_saved_by_sharing": 331,
+        "counted_new_lod_triangles": 18954164,
+        "unique_new_lod_mesh_triangles": 4851197,
+        "largest_shared_group": 57
+      },
+      "decimations_saved": 974,
+      "max_shared_group": 57
+    },
+    "failures_by_reason": {
+      "bbox_drift": 65,
+      "normals": 1,
+      "tri_cap": 7
+    }
+  },
+  "campuses": {
+    "lower": {
+      "campus": "lower",
+      "code": "LC",
+      "label_zh": "下院",
+      "label_en": "Lower Campus",
+      "stats_path": "deliverables/fullset/lower/stats-full.json",
+      "report_path": "deliverables/fullset/lower/lod-report-full.json",
+      "counts": {
+        "base_assets": 5625,
+        "exc": 50,
+        "below64": 2928,
+        "ge64": 2647,
+        "ge10k": 312,
+        "existing_lod1": 40,
+        "existing_lod2": 3,
+        "new_lod1": 2553,
+        "new_lod2": 309,
+        "lod1_failures": 54,
+        "lod2_failures": 0,
+        "lod1_total": 2593,
+        "lod2_total": 312,
+        "objects_baseline": 5668,
+        "objects_full": 8530,
+        "objects_added": 2862,
+        "triage_changed": 5535,
+        "bbox_retry": 0
+      },
+      "coverage": {
+        "definition": "sum LOD0 counted triangles of non-EXC assets that have a LOD1 / sum LOD0 counted triangles of all non-EXC assets",
+        "numerator": 13881457,
+        "denominator": 13996804,
+        "ratio": 0.99175905,
+        "percent": 99.1759,
+        "required_min_percent": 99.0,
+        "ok": true,
+        "target_coverage_percent": 99.6174,
+        "lod2_target_coverage_percent": 100.0
+      },
+      "failures": {
+        "lod1": 54,
+        "lod2": 0,
+        "reasons_lod1": {
+          "bbox_drift": 51,
+          "normals": 1,
+          "tri_cap": 2
+        },
+        "reasons_lod2": {},
+        "lod1_asset_ids": [
+          "LC_BLD_000143",
+          "LC_BLD_000154",
+          "LC_BLD_000245",
+          "LC_BLD_000469",
+          "LC_BLD_000482",
+          "LC_BLD_000508",
+          "LC_BLD_000516",
+          "LC_BLD_000661",
+          "LC_BLD_000864",
+          "LC_BLD_000881",
+          "LC_BLD_000893",
+          "LC_BLD_000909",
+          "LC_BLD_000922",
+          "LC_BLD_001163",
+          "LC_BLD_001324",
+          "LC_BLD_001381",
+          "LC_BLD_001414",
+          "LC_BLD_001454",
+          "LC_BLD_001490",
+          "LC_BLD_001493",
+          "LC_BLD_001673",
+          "LC_BLD_001786",
+          "LC_BLD_001899",
+          "LC_BLD_001978",
+          "LC_BLD_002165",
+          "LC_PROP_000351",
+          "LC_PROP_000352",
+          "LC_PROP_000930",
+          "LC_PROP_000980",
+          "LC_PROP_001000",
+          "LC_PROP_001002",
+          "LC_PROP_001016",
+          "LC_PROP_001130",
+          "LC_PROP_001132",
+          "LC_PROP_001160",
+          "LC_PROP_001174",
+          "LC_PROP_001212",
+          "LC_PROP_001216",
+          "LC_PROP_001482",
+          "LC_PROP_001531",
+          "LC_PROP_001578",
+          "LC_PROP_001594",
+          "LC_PROP_002060",
+          "LC_RD_000037",
+          "LC_TER_000012",
+          "LC_TER_000033",
+          "LC_TER_000096",
+          "LC_TER_000188",
+          "LC_TER_000190",
+          "LC_TER_000196",
+          "LC_TER_000227",
+          "LC_TER_000229",
+          "LC_TER_000244",
+          "LC_TER_000253"
+        ],
+        "lod2_asset_ids": [],
+        "list_count": 54
+      },
+      "shared_mesh": {
+        "lod1": {
+          "new_objects": 2553,
+          "new_unique_meshes": 2084,
+          "shared_meshes": 28,
+          "shared_instances": 497,
+          "decimations_saved_by_sharing": 469,
+          "largest_shared_group": 46,
+          "counted_new_lod_triangles": 6248411,
+          "unique_new_lod_mesh_triangles": 1830298
+        },
+        "lod2": {
+          "new_objects": 309,
+          "new_unique_meshes": 100,
+          "shared_meshes": 5,
+          "shared_instances": 214,
+          "decimations_saved_by_sharing": 209,
+          "largest_shared_group": 46,
+          "counted_new_lod_triangles": 2806160,
+          "unique_new_lod_mesh_triangles": 760713
+        }
+      },
+      "triage": {
+        "reasons": {
+          "lod1_target_with_lod1": 2593,
+          "below_fullset_lod1_min_triangles_64": 2928,
+          "lod1_target_without_lod1": 54,
+          "exc_kept": 50
+        },
+        "lod0_objects_with_changed_triage_fields": 5535,
+        "changed_fields": [
+          "is_lod_target",
+          "lod_skip_reason"
+        ],
+        "failures": [
+          {
+            "asset_id": "LC_BLD_000143",
+            "object_name": "LC_BLD_000143_LOD0",
+            "object_mesh": "Mesh1826",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_BLD_000154",
+            "object_name": "LC_BLD_000154_LOD0",
+            "object_mesh": "Mesh352",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_BLD_000245",
+            "object_name": "LC_BLD_000245_LOD0",
+            "object_mesh": "Mesh1446",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_BLD_000469",
+            "object_name": "LC_BLD_000469_LOD0",
+            "object_mesh": "Mesh2932",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_BLD_000482",
+            "object_name": "LC_BLD_000482_LOD0",
+            "object_mesh": "Mesh1956",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_BLD_000508",
+            "object_name": "LC_BLD_000508_LOD0",
+            "object_mesh": "Mesh2272",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_BLD_000516",
+            "object_name": "LC_BLD_000516_LOD0",
+            "object_mesh": "Mesh2306",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_BLD_000661",
+            "object_name": "LC_BLD_000661_LOD0",
+            "object_mesh": "Mesh2861",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_BLD_000864",
+            "object_name": "LC_BLD_000864_LOD0",
+            "object_mesh": "Mesh2801",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_BLD_000881",
+            "object_name": "LC_BLD_000881_LOD0",
+            "object_mesh": "Mesh1496",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_BLD_000893",
+            "object_name": "LC_BLD_000893_LOD0",
+            "object_mesh": "Mesh3267",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_BLD_000909",
+            "object_name": "LC_BLD_000909_LOD0",
+            "object_mesh": "Mesh1509",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_BLD_000922",
+            "object_name": "LC_BLD_000922_LOD0",
+            "object_mesh": "Mesh2776",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_BLD_001163",
+            "object_name": "LC_BLD_001163_LOD0",
+            "object_mesh": "Mesh1669",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_BLD_001324",
+            "object_name": "LC_BLD_001324_LOD0",
+            "object_mesh": "Mesh1923",
+            "lod": 1,
+            "reason": "object checks failed: normals",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_BLD_001381",
+            "object_name": "LC_BLD_001381_LOD0",
+            "object_mesh": "Mesh1886",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_BLD_001414",
+            "object_name": "LC_BLD_001414_LOD0",
+            "object_mesh": "Mesh3375",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_BLD_001454",
+            "object_name": "LC_BLD_001454_LOD0",
+            "object_mesh": "Mesh2367",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_BLD_001490",
+            "object_name": "LC_BLD_001490_LOD0",
+            "object_mesh": "Mesh718",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_BLD_001493",
+            "object_name": "LC_BLD_001493_LOD0",
+            "object_mesh": "Mesh1862",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_BLD_001673",
+            "object_name": "LC_BLD_001673_LOD0",
+            "object_mesh": "Mesh1239",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_BLD_001786",
+            "object_name": "LC_BLD_001786_LOD0",
+            "object_mesh": "Mesh970",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_BLD_001899",
+            "object_name": "LC_BLD_001899_LOD0",
+            "object_mesh": "Mesh4068",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_BLD_001978",
+            "object_name": "LC_BLD_001978_LOD0",
+            "object_mesh": "Mesh764",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_BLD_002165",
+            "object_name": "LC_BLD_002165_LOD0",
+            "object_mesh": "Mesh1907",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_PROP_000351",
+            "object_name": "LC_PROP_000351_LOD0",
+            "object_mesh": "Mesh2004",
+            "lod": 1,
+            "reason": "tri_cap: 138 tris is outside (0, 0.6 * 186]",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_PROP_000352",
+            "object_name": "LC_PROP_000352_LOD0",
+            "object_mesh": "Mesh1981",
+            "lod": 1,
+            "reason": "tri_cap: 138 tris is outside (0, 0.6 * 186]",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_PROP_000930",
+            "object_name": "LC_PROP_000930_LOD0",
+            "object_mesh": "Mesh3538",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_PROP_000980",
+            "object_name": "LC_PROP_000980_LOD0",
+            "object_mesh": "Mesh823",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_PROP_001000",
+            "object_name": "LC_PROP_001000_LOD0",
+            "object_mesh": "Mesh866",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_PROP_001002",
+            "object_name": "LC_PROP_001002_LOD0",
+            "object_mesh": "Mesh915",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_PROP_001016",
+            "object_name": "LC_PROP_001016_LOD0",
+            "object_mesh": "Mesh1144",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_PROP_001130",
+            "object_name": "LC_PROP_001130_LOD0",
+            "object_mesh": "Mesh885",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift,normals",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_PROP_001132",
+            "object_name": "LC_PROP_001132_LOD0",
+            "object_mesh": "Mesh1202",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_PROP_001160",
+            "object_name": "LC_PROP_001160_LOD0",
+            "object_mesh": "Mesh851",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_PROP_001174",
+            "object_name": "LC_PROP_001174_LOD0",
+            "object_mesh": "Mesh949",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_PROP_001212",
+            "object_name": "LC_PROP_001212_LOD0",
+            "object_mesh": "Mesh853",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_PROP_001216",
+            "object_name": "LC_PROP_001216_LOD0",
+            "object_mesh": "Mesh854",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_PROP_001482",
+            "object_name": "LC_PROP_001482_LOD0",
+            "object_mesh": "Mesh821",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_PROP_001531",
+            "object_name": "LC_PROP_001531_LOD0",
+            "object_mesh": "Mesh849",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_PROP_001578",
+            "object_name": "LC_PROP_001578_LOD0",
+            "object_mesh": "Mesh1081",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_PROP_001594",
+            "object_name": "LC_PROP_001594_LOD0",
+            "object_mesh": "Mesh877",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_PROP_002060",
+            "object_name": "LC_PROP_002060_LOD0",
+            "object_mesh": "Mesh3700",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_RD_000037",
+            "object_name": "LC_RD_000037_LOD0",
+            "object_mesh": "Mesh122",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_TER_000012",
+            "object_name": "LC_TER_000012_LOD0",
+            "object_mesh": "Mesh441",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_TER_000033",
+            "object_name": "LC_TER_000033_LOD0",
+            "object_mesh": "Mesh446",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_TER_000096",
+            "object_name": "LC_TER_000096_LOD0",
+            "object_mesh": "Mesh30",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_TER_000188",
+            "object_name": "LC_TER_000188_LOD0",
+            "object_mesh": "Mesh2193",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_TER_000190",
+            "object_name": "LC_TER_000190_LOD0",
+            "object_mesh": "Mesh185",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_TER_000196",
+            "object_name": "LC_TER_000196_LOD0",
+            "object_mesh": "Mesh1821",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_TER_000227",
+            "object_name": "LC_TER_000227_LOD0",
+            "object_mesh": "Mesh619",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_TER_000229",
+            "object_name": "LC_TER_000229_LOD0",
+            "object_mesh": "Mesh423",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_TER_000244",
+            "object_name": "LC_TER_000244_LOD0",
+            "object_mesh": "Mesh3620",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          },
+          {
+            "asset_id": "LC_TER_000253",
+            "object_name": "LC_TER_000253_LOD0",
+            "object_mesh": "Mesh2192",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 6
+          }
+        ],
+        "failure_count": 54,
+        "failure_summary": {
+          "1:LC_BLD_000143": 1,
+          "1:LC_BLD_000154": 1,
+          "1:LC_BLD_000245": 1,
+          "1:LC_BLD_000469": 1,
+          "1:LC_BLD_000482": 1,
+          "1:LC_BLD_000508": 1,
+          "1:LC_BLD_000516": 1,
+          "1:LC_BLD_000661": 1,
+          "1:LC_BLD_000864": 1,
+          "1:LC_BLD_000881": 1,
+          "1:LC_BLD_000893": 1,
+          "1:LC_BLD_000909": 1,
+          "1:LC_BLD_000922": 1,
+          "1:LC_BLD_001163": 1,
+          "1:LC_BLD_001324": 1,
+          "1:LC_BLD_001381": 1,
+          "1:LC_BLD_001414": 1,
+          "1:LC_BLD_001454": 1,
+          "1:LC_BLD_001490": 1,
+          "1:LC_BLD_001493": 1,
+          "1:LC_BLD_001673": 1,
+          "1:LC_BLD_001786": 1,
+          "1:LC_BLD_001899": 1,
+          "1:LC_BLD_001978": 1,
+          "1:LC_BLD_002165": 1,
+          "1:LC_PROP_000351": 1,
+          "1:LC_PROP_000352": 1,
+          "1:LC_PROP_000930": 1,
+          "1:LC_PROP_000980": 1,
+          "1:LC_PROP_001000": 1,
+          "1:LC_PROP_001002": 1,
+          "1:LC_PROP_001016": 1,
+          "1:LC_PROP_001130": 1,
+          "1:LC_PROP_001132": 1,
+          "1:LC_PROP_001160": 1,
+          "1:LC_PROP_001174": 1,
+          "1:LC_PROP_001212": 1,
+          "1:LC_PROP_001216": 1,
+          "1:LC_PROP_001482": 1,
+          "1:LC_PROP_001531": 1,
+          "1:LC_PROP_001578": 1,
+          "1:LC_PROP_001594": 1,
+          "1:LC_PROP_002060": 1,
+          "1:LC_RD_000037": 1,
+          "1:LC_TER_000012": 1,
+          "1:LC_TER_000033": 1,
+          "1:LC_TER_000096": 1,
+          "1:LC_TER_000188": 1,
+          "1:LC_TER_000190": 1,
+          "1:LC_TER_000196": 1,
+          "1:LC_TER_000227": 1,
+          "1:LC_TER_000229": 1,
+          "1:LC_TER_000244": 1,
+          "1:LC_TER_000253": 1
+        }
+      },
+      "attainment": {
+        "target_new_lod1": 2607,
+        "target_new_lod2": 309,
+        "actual_new_lod1": 2553,
+        "actual_new_lod2": 309,
+        "target_final_objects": 8584,
+        "actual_final_objects": 8530,
+        "all_targets_met": false,
+        "lod1_failures": 54,
+        "lod2_failures": 0,
+        "coverage_requirement_met": true,
+        "note": "Non-attainment is reported honestly; spec allows recorded failures while LOD1 counted-triangle coverage stays >= 99%."
+      },
+      "validation": {
+        "pipeline": {
+          "all_checks_ok": true,
+          "check_count": 41,
+          "failed_check_count": 0,
+          "report": "work/fullset/lower/validation-report.json"
+        },
+        "assembly_consistency": {
+          "checks": 27,
+          "ok": true,
+          "failed": 0
+        },
+        "independent_validation": null,
+        "independent_consistency": null
+      },
+      "qa_flags": {
+        "all_targets_met": false,
+        "all_checks_ok": true,
+        "check_count": 41,
+        "failed_check_count": 0,
+        "coverage_ok": true,
+        "existing_lod_preserved": true,
+        "base_lod0_geometry_unchanged": true,
+        "old_target_metadata_preserved": true
+      },
+      "files": {
+        "blend": {
+          "path": "lower/Lower_Campus_Full.blend",
+          "project_path": "deliverables/fullset/lower/Lower_Campus_Full.blend",
+          "bytes": 1523739352,
+          "sha256": "58e1879478a63f6411737e456cf9c9e79b0e5b7e9a0d9d594e413d8fe1441780"
+        },
+        "manifest": {
+          "path": "lower/manifest-full.csv",
+          "project_path": "deliverables/fullset/lower/manifest-full.csv",
+          "bytes": 2821943,
+          "sha256": "bee1df1297844229d2bb23c4f501feac8524080fd6256f09cf517d70c12a1286"
+        },
+        "stats": {
+          "path": "lower/stats-full.json",
+          "project_path": "deliverables/fullset/lower/stats-full.json",
+          "bytes": 24519,
+          "sha256": "0f191f6c139df19443e8ad16a17520954f3c089fb5f435172f22a93ed5d2a35b"
+        },
+        "report": {
+          "path": "lower/lod-report-full.json",
+          "project_path": "deliverables/fullset/lower/lod-report-full.json",
+          "bytes": 47964,
+          "sha256": "e326e6467a7ac6e0a40e9f9158a6cfce6b02ab85dae53c1ee83d86b5b1fce00e"
+        }
+      },
+      "zones": [
+        "LC_Z01",
+        "LC_Z02",
+        "LC_Z03",
+        "LC_Z04"
+      ],
+      "summary_zh": "下院全量 LOD 完成：5625 个 LOD0 资产中 2647 个达到 LOD1 门槛（≥64 计数三角面），新增 LOD1 2553 个（既有 40 个保留），新增 LOD2 309 个（既有 3 个保留）；LOD1 计数三角面覆盖率 99.1759%；共享网格按网格数据块只减面一次并复用于对应 LOD 对象。"
+    },
+    "middle": {
+      "campus": "middle",
+      "code": "MC",
+      "label_zh": "中院",
+      "label_en": "Middle Campus",
+      "stats_path": "deliverables/fullset/middle/stats-full.json",
+      "report_path": "deliverables/fullset/middle/lod-report-full.json",
+      "counts": {
+        "base_assets": 2924,
+        "exc": 7,
+        "below64": 1916,
+        "ge64": 1001,
+        "ge10k": 113,
+        "existing_lod1": 40,
+        "existing_lod2": 3,
+        "new_lod1": 954,
+        "new_lod2": 102,
+        "lod1_failures": 7,
+        "lod2_failures": 8,
+        "lod1_total": 994,
+        "lod2_total": 105,
+        "objects_baseline": 2967,
+        "objects_full": 4023,
+        "objects_added": 1056,
+        "triage_changed": 2877,
+        "bbox_retry": 10
+      },
+      "coverage": {
+        "definition": "sum LOD0 counted triangles of non-EXC assets that have a LOD1 / sum LOD0 counted triangles of all non-EXC assets",
+        "numerator": 10553384,
+        "denominator": 10575278,
+        "ratio": 0.9979297,
+        "percent": 99.793,
+        "required_min_percent": 99.0,
+        "ok": true,
+        "target_coverage_percent": 99.9616,
+        "lod2_target_coverage_percent": 88.2162
+      },
+      "failures": {
+        "lod1": 7,
+        "lod2": 8,
+        "reasons_lod1": {
+          "bbox_drift": 4,
+          "tri_cap": 3
+        },
+        "reasons_lod2": {
+          "bbox_drift": 8
+        },
+        "lod1_asset_ids": [
+          "MC_BLD_000184",
+          "MC_BLD_000299",
+          "MC_BLD_000415",
+          "MC_BLD_000437",
+          "MC_BLD_000497",
+          "MC_PROP_000025",
+          "MC_TER_000147"
+        ],
+        "lod2_asset_ids": [
+          "MC_BLD_000559",
+          "MC_BLD_000567",
+          "MC_BLD_000892",
+          "MC_BLD_000893",
+          "MC_BLD_000927",
+          "MC_BLD_000928",
+          "MC_TER_000059",
+          "MC_TER_000093"
+        ],
+        "list_count": 15
+      },
+      "shared_mesh": {
+        "lod1": {
+          "new_objects": 954,
+          "new_unique_meshes": 952,
+          "shared_meshes": 2,
+          "shared_instances": 4,
+          "decimations_saved_by_sharing": 2,
+          "largest_shared_group": 2,
+          "counted_new_lod_triangles": 1557192,
+          "unique_new_lod_mesh_triangles": 1557068
+        },
+        "lod2": {
+          "new_objects": 102,
+          "new_unique_meshes": 102,
+          "shared_meshes": 0,
+          "shared_instances": 0,
+          "decimations_saved_by_sharing": 0,
+          "largest_shared_group": 1,
+          "counted_new_lod_triangles": 1651203,
+          "unique_new_lod_mesh_triangles": 1651203
+        }
+      },
+      "triage": {
+        "reasons": {
+          "lod1_target_with_lod1": 994,
+          "below_fullset_lod1_min_triangles_64": 1916,
+          "lod1_target_without_lod1": 7,
+          "exc_kept": 7
+        },
+        "lod0_objects_with_changed_triage_fields": 2877,
+        "changed_fields": [
+          "is_lod_target",
+          "lod_skip_reason"
+        ],
+        "failures": [
+          {
+            "asset_id": "MC_BLD_000184",
+            "object_name": "MC_BLD_000184_LOD0",
+            "object_mesh": "Mesh643",
+            "lod": 1,
+            "reason": "tri_cap: 565 tris is outside (0, 0.6 * 585]",
+            "attempts": 78
+          },
+          {
+            "asset_id": "MC_BLD_000299",
+            "object_name": "MC_BLD_000299_LOD0",
+            "object_mesh": "Mesh609",
+            "lod": 1,
+            "reason": "tri_cap: 899 tris is outside (0, 0.6 * 923]",
+            "attempts": 78
+          },
+          {
+            "asset_id": "MC_BLD_000415",
+            "object_name": "MC_BLD_000415_LOD0",
+            "object_mesh": "Mesh985",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 78
+          },
+          {
+            "asset_id": "MC_BLD_000437",
+            "object_name": "MC_BLD_000437_LOD0",
+            "object_mesh": "Mesh1301",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 78
+          },
+          {
+            "asset_id": "MC_BLD_000497",
+            "object_name": "MC_BLD_000497_LOD0",
+            "object_mesh": "Mesh688",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 78
+          },
+          {
+            "asset_id": "MC_PROP_000025",
+            "object_name": "MC_PROP_000025_LOD0",
+            "object_mesh": "Mesh205",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 78
+          },
+          {
+            "asset_id": "MC_TER_000147",
+            "object_name": "MC_TER_000147_LOD0",
+            "object_mesh": "Mesh201",
+            "lod": 1,
+            "reason": "tri_cap: 103 tris is outside (0, 0.6 * 111]",
+            "attempts": 78
+          },
+          {
+            "asset_id": "MC_BLD_000559",
+            "object_name": "MC_BLD_000559_LOD0",
+            "object_mesh": "Mesh385",
+            "lod": 2,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 4
+          },
+          {
+            "asset_id": "MC_BLD_000567",
+            "object_name": "MC_BLD_000567_LOD0",
+            "object_mesh": "Mesh287",
+            "lod": 2,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 4
+          },
+          {
+            "asset_id": "MC_BLD_000892",
+            "object_name": "MC_BLD_000892_LOD0",
+            "object_mesh": "Mesh234",
+            "lod": 2,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 4
+          },
+          {
+            "asset_id": "MC_BLD_000893",
+            "object_name": "MC_BLD_000893_LOD0",
+            "object_mesh": "Mesh227",
+            "lod": 2,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 4
+          },
+          {
+            "asset_id": "MC_BLD_000927",
+            "object_name": "MC_BLD_000927_LOD0",
+            "object_mesh": "Mesh386",
+            "lod": 2,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 4
+          },
+          {
+            "asset_id": "MC_BLD_000928",
+            "object_name": "MC_BLD_000928_LOD0",
+            "object_mesh": "Mesh388",
+            "lod": 2,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 4
+          },
+          {
+            "asset_id": "MC_TER_000059",
+            "object_name": "MC_TER_000059_LOD0",
+            "object_mesh": "Mesh199",
+            "lod": 2,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 4
+          },
+          {
+            "asset_id": "MC_TER_000093",
+            "object_name": "MC_TER_000093_LOD0",
+            "object_mesh": "Mesh334",
+            "lod": 2,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 4
+          }
+        ],
+        "failure_count": 15,
+        "failure_summary": {
+          "1:MC_BLD_000184": 1,
+          "1:MC_BLD_000299": 1,
+          "1:MC_BLD_000415": 1,
+          "1:MC_BLD_000437": 1,
+          "1:MC_BLD_000497": 1,
+          "1:MC_PROP_000025": 1,
+          "1:MC_TER_000147": 1,
+          "2:MC_BLD_000559": 1,
+          "2:MC_BLD_000567": 1,
+          "2:MC_BLD_000892": 1,
+          "2:MC_BLD_000893": 1,
+          "2:MC_BLD_000927": 1,
+          "2:MC_BLD_000928": 1,
+          "2:MC_TER_000059": 1,
+          "2:MC_TER_000093": 1
+        }
+      },
+      "attainment": {
+        "target_new_lod1": 961,
+        "target_new_lod2": 110,
+        "actual_new_lod1": 954,
+        "actual_new_lod2": 102,
+        "target_final_objects": 4038,
+        "actual_final_objects": 4023,
+        "all_targets_met": false,
+        "lod1_failures": 7,
+        "lod2_failures": 8,
+        "coverage_requirement_met": true,
+        "note": "Non-attainment is reported honestly; spec allows recorded failures while LOD1 counted-triangle coverage stays >= 99%."
+      },
+      "validation": {
+        "pipeline": {
+          "all_checks_ok": true,
+          "check_count": 41,
+          "failed_check_count": 0,
+          "report": "work/fullset/middle/validation-report.json"
+        },
+        "assembly_consistency": {
+          "checks": 27,
+          "ok": true,
+          "failed": 0
+        },
+        "independent_validation": {
+          "checked": 42,
+          "ok": true,
+          "failed": 0
+        },
+        "independent_consistency": {
+          "checked": 44,
+          "ok": true,
+          "failed": 0
+        }
+      },
+      "qa_flags": {
+        "all_targets_met": false,
+        "all_checks_ok": true,
+        "check_count": 41,
+        "failed_check_count": 0,
+        "coverage_ok": true,
+        "existing_lod_preserved": true,
+        "base_lod0_geometry_unchanged": true,
+        "old_target_metadata_preserved": true
+      },
+      "files": {
+        "blend": {
+          "path": "middle/Middle_Campus_Full.blend",
+          "project_path": "deliverables/fullset/middle/Middle_Campus_Full.blend",
+          "bytes": 3378910640,
+          "sha256": "b682f7a36ca81dd5ea324dac28d75915aad119b09067ca888d60b3440cab79a1"
+        },
+        "manifest": {
+          "path": "middle/manifest-full.csv",
+          "project_path": "deliverables/fullset/middle/manifest-full.csv",
+          "bytes": 1346758,
+          "sha256": "ce5ca7675f63bdc8bf3bdf12b5fad66349d1abd3df7aff8496de6da33ff9a661"
+        },
+        "stats": {
+          "path": "middle/stats-full.json",
+          "project_path": "deliverables/fullset/middle/stats-full.json",
+          "bytes": 19336,
+          "sha256": "73cfd62b0b9232df3b376d9f68223dc000e73dc9a4a6327a0c5296cda9708301"
+        },
+        "report": {
+          "path": "middle/lod-report-full.json",
+          "project_path": "deliverables/fullset/middle/lod-report-full.json",
+          "bytes": 16796,
+          "sha256": "17e80ede1d73c67bbb95f3303af3d385a70e814fb03d9daf1b5c481221e1da56"
+        }
+      },
+      "zones": [
+        "MC_Z01",
+        "MC_Z02",
+        "MC_Z03",
+        "MC_Z04"
+      ],
+      "summary_zh": "中院全量 LOD 完成：2924 个 LOD0 资产中 1001 个达到 LOD1 门槛（≥64 计数三角面），新增 LOD1 954 个（既有 40 个保留），新增 LOD2 102 个（既有 3 个保留）；LOD1 计数三角面覆盖率 99.793%；共享网格按网格数据块只减面一次并复用于对应 LOD 对象。其中 10 个 LOD1 经包围盒保护重试通过。"
+    },
+    "upper": {
+      "campus": "upper",
+      "code": "UC",
+      "label_zh": "上院",
+      "label_en": "Upper Campus",
+      "stats_path": "deliverables/fullset/upper/stats-full.json",
+      "report_path": "deliverables/fullset/upper/lod-report-full.json",
+      "counts": {
+        "base_assets": 3343,
+        "exc": 15,
+        "below64": 1541,
+        "ge64": 1787,
+        "ge10k": 208,
+        "existing_lod1": 40,
+        "existing_lod2": 3,
+        "new_lod1": 1743,
+        "new_lod2": 205,
+        "lod1_failures": 4,
+        "lod2_failures": 0,
+        "lod1_total": 1783,
+        "lod2_total": 208,
+        "objects_baseline": 3386,
+        "objects_full": 5334,
+        "objects_added": 1948,
+        "triage_changed": 3288,
+        "bbox_retry": 24
+      },
+      "coverage": {
+        "definition": "sum LOD0 counted triangles of non-EXC assets that have a LOD1 / sum LOD0 counted triangles of all non-EXC assets",
+        "numerator": 59763396,
+        "denominator": 59799301,
+        "ratio": 0.99939957,
+        "percent": 99.94,
+        "required_min_percent": 99.0,
+        "ok": true,
+        "target_coverage_percent": 99.9974,
+        "lod2_target_coverage_percent": 100.0
+      },
+      "failures": {
+        "lod1": 4,
+        "lod2": 0,
+        "reasons_lod1": {
+          "bbox_drift": 2,
+          "tri_cap": 2
+        },
+        "reasons_lod2": {},
+        "lod1_asset_ids": [
+          "UC_BLD_000143",
+          "UC_BLD_000470",
+          "UC_BLD_000558",
+          "UC_TER_000052"
+        ],
+        "lod2_asset_ids": [],
+        "list_count": 4
+      },
+      "shared_mesh": {
+        "lod1": {
+          "new_objects": 1743,
+          "new_unique_meshes": 1571,
+          "shared_meshes": 26,
+          "shared_instances": 198,
+          "decimations_saved_by_sharing": 172,
+          "largest_shared_group": 57,
+          "counted_new_lod_triangles": 28738699,
+          "unique_new_lod_mesh_triangles": 4614309
+        },
+        "lod2": {
+          "new_objects": 205,
+          "new_unique_meshes": 83,
+          "shared_meshes": 5,
+          "shared_instances": 127,
+          "decimations_saved_by_sharing": 122,
+          "largest_shared_group": 57,
+          "counted_new_lod_triangles": 14496801,
+          "unique_new_lod_mesh_triangles": 2439281
+        }
+      },
+      "triage": {
+        "reasons": {
+          "below_fullset_lod1_min_triangles_64": 1541,
+          "lod1_target_with_lod1": 1783,
+          "lod1_target_without_lod1": 4,
+          "exc_kept": 15
+        },
+        "lod0_objects_with_changed_triage_fields": 3288,
+        "changed_fields": [
+          "is_lod_target",
+          "lod_skip_reason"
+        ],
+        "failures": [
+          {
+            "asset_id": "UC_BLD_000143",
+            "object_name": "UC_BLD_000143_LOD0",
+            "object_mesh": "Mesh668",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 78
+          },
+          {
+            "asset_id": "UC_BLD_000470",
+            "object_name": "UC_BLD_000470_LOD0",
+            "object_mesh": "Mesh1536",
+            "lod": 1,
+            "reason": "object checks failed: bbox_drift",
+            "attempts": 78
+          },
+          {
+            "asset_id": "UC_BLD_000558",
+            "object_name": "UC_BLD_000558_LOD0",
+            "object_mesh": "Mesh476",
+            "lod": 1,
+            "reason": "tri_cap: 327 tris is outside (0, 0.6 * 424]",
+            "attempts": 78
+          },
+          {
+            "asset_id": "UC_TER_000052",
+            "object_name": "UC_TER_000052_LOD0",
+            "object_mesh": "Mesh101",
+            "lod": 1,
+            "reason": "tri_cap: 895 tris is outside (0, 0.6 * 895]",
+            "attempts": 78
+          }
+        ],
+        "failure_count": 4,
+        "failure_summary": {
+          "1:UC_BLD_000143": 1,
+          "1:UC_BLD_000470": 1,
+          "1:UC_BLD_000558": 1,
+          "1:UC_TER_000052": 1
+        }
+      },
+      "attainment": {
+        "target_new_lod1": 1747,
+        "target_new_lod2": 205,
+        "actual_new_lod1": 1743,
+        "actual_new_lod2": 205,
+        "target_final_objects": 5338,
+        "actual_final_objects": 5334,
+        "all_targets_met": false,
+        "lod1_failures": 4,
+        "lod2_failures": 0,
+        "coverage_requirement_met": true,
+        "note": "Non-attainment is reported honestly; spec allows recorded failures while LOD1 counted-triangle coverage stays >= 99%."
+      },
+      "validation": {
+        "pipeline": {
+          "all_checks_ok": true,
+          "check_count": 41,
+          "failed_check_count": 0,
+          "report": "work/fullset/upper/validation-report.json"
+        },
+        "assembly_consistency": {
+          "checks": 27,
+          "ok": true,
+          "failed": 0
+        },
+        "independent_validation": {
+          "checked": 44,
+          "ok": true,
+          "failed": 0
+        },
+        "independent_consistency": {
+          "checked": 44,
+          "ok": true,
+          "failed": 0
+        }
+      },
+      "qa_flags": {
+        "all_targets_met": false,
+        "all_checks_ok": true,
+        "check_count": 41,
+        "failed_check_count": 0,
+        "coverage_ok": true,
+        "existing_lod_preserved": true,
+        "base_lod0_geometry_unchanged": true,
+        "old_target_metadata_preserved": true
+      },
+      "files": {
+        "blend": {
+          "path": "upper/Upper_Campus_Full.blend",
+          "project_path": "deliverables/fullset/upper/Upper_Campus_Full.blend",
+          "bytes": 3130129996,
+          "sha256": "7d7c1360c3304b1fc8d524cea41804f0afb79cbb57cbc3821a4cb4564f53261c"
+        },
+        "manifest": {
+          "path": "upper/manifest-full.csv",
+          "project_path": "deliverables/fullset/upper/manifest-full.csv",
+          "bytes": 1739113,
+          "sha256": "94f697d8bf3a405218fb7cdc673ca13b4301542f74f9b9e42ad63b283f58ec49"
+        },
+        "stats": {
+          "path": "upper/stats-full.json",
+          "project_path": "deliverables/fullset/upper/stats-full.json",
+          "bytes": 21367,
+          "sha256": "0c8c7b49bf7eae99995c5e650a9db5956f6ed33bfd5fe1a60ba3aaaf5fedd90d"
+        },
+        "report": {
+          "path": "upper/lod-report-full.json",
+          "project_path": "deliverables/fullset/upper/lod-report-full.json",
+          "bytes": 34490,
+          "sha256": "901ba4c82f147c93cd380a26efe2f7bf234a309dcb820aa5e54ca45c5dfee876"
+        }
+      },
+      "zones": [
+        "UC_Z01",
+        "UC_Z02",
+        "UC_Z03",
+        "UC_Z04"
+      ],
+      "summary_zh": "上院全量 LOD 完成：3343 个 LOD0 资产中 1787 个达到 LOD1 门槛（≥64 计数三角面），新增 LOD1 1743 个（既有 40 个保留），新增 LOD2 205 个（既有 3 个保留）；LOD1 计数三角面覆盖率 99.94%；共享网格按网格数据块只减面一次并复用于对应 LOD 对象。其中 24 个 LOD1 经包围盒保护重试通过。"
+    }
+  },
+  "media": [
+    {
+      "name": "cover.png",
+      "path": "media/cover.png",
+      "project_path": "deliverables/fullset/media/cover.png",
+      "kind": "cover",
+      "kind_zh": "封面",
+      "campus": null,
+      "bytes": 7676903,
+      "sha256": "9a82643656b367ffd12d6a8bf90958e2cc1939d924f2853f97dca17786794c13",
+      "width": 3600,
+      "height": 1600,
+      "mode": "RGB"
+    },
+    {
+      "name": "lower-hero.png",
+      "path": "media/lower-hero.png",
+      "project_path": "deliverables/fullset/media/lower-hero.png",
+      "kind": "hero",
+      "kind_zh": "主视觉",
+      "campus": "lower",
+      "bytes": 3924844,
+      "sha256": "48995460acc554e8cc3033ccfda6fab686770bfd0009284c3bf365879d118ca6",
+      "width": 2400,
+      "height": 1200,
+      "mode": "RGB"
+    },
+    {
+      "name": "lower-hero-clean.png",
+      "path": "media/lower-hero-clean.png",
+      "project_path": "deliverables/fullset/media/lower-hero-clean.png",
+      "kind": "hero_clean",
+      "kind_zh": "主视觉（无字）",
+      "campus": "lower",
+      "bytes": 3842385,
+      "sha256": "02a45a19f5d73e0d25e38ba17c1e75a75fd6cb7b838f5268d3ef49d61b41dfd2",
+      "width": 2400,
+      "height": 1200,
+      "mode": "RGB"
+    },
+    {
+      "name": "lower-fullset.png",
+      "path": "media/lower-fullset.png",
+      "project_path": "deliverables/fullset/media/lower-fullset.png",
+      "kind": "fullset",
+      "kind_zh": "全量彩色",
+      "campus": "lower",
+      "bytes": 3844484,
+      "sha256": "cae152363a6c5d5abb1c5b4b54d79d83959e08de4878ae3597ca950632378c36",
+      "width": 2400,
+      "height": 1200,
+      "mode": "RGB"
+    },
+    {
+      "name": "lower-orbit.mp4",
+      "path": "media/lower-orbit.mp4",
+      "project_path": "deliverables/fullset/media/lower-orbit.mp4",
+      "kind": "orbit",
+      "kind_zh": "环绕视频",
+      "campus": "lower",
+      "bytes": 11542084,
+      "sha256": "362c63e39bec7537ec35b5ea5d3323c08246fca220fbd5b8a9471c6319fac5c1",
+      "width": 1600,
+      "height": 900,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "fps": "24/1",
+      "frames": 240,
+      "duration": 10.0,
+      "audio": false
+    },
+    {
+      "name": "lower-orbit-poster.png",
+      "path": "media/lower-orbit-poster.png",
+      "project_path": "deliverables/fullset/media/lower-orbit-poster.png",
+      "kind": "poster",
+      "kind_zh": "环绕海报",
+      "campus": "lower",
+      "bytes": 1847496,
+      "sha256": "db60c41b93aacfd1a5d3f21f764d2df9997f5c57ff5877d4afb268657feaee15",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB"
+    },
+    {
+      "name": "middle-hero.png",
+      "path": "media/middle-hero.png",
+      "project_path": "deliverables/fullset/media/middle-hero.png",
+      "kind": "hero",
+      "kind_zh": "主视觉",
+      "campus": "middle",
+      "bytes": 3634676,
+      "sha256": "18439a44a221e50332cf90854a5608f2effaa7d6acf9e12c5bbf4a12d1aca411",
+      "width": 2400,
+      "height": 1200,
+      "mode": "RGB"
+    },
+    {
+      "name": "middle-hero-clean.png",
+      "path": "media/middle-hero-clean.png",
+      "project_path": "deliverables/fullset/media/middle-hero-clean.png",
+      "kind": "hero_clean",
+      "kind_zh": "主视觉（无字）",
+      "campus": "middle",
+      "bytes": 3553942,
+      "sha256": "ca1ce3aef2b91792bee5276c97dfaad5d9912c6789a717b8ddd2304e2044f4c9",
+      "width": 2400,
+      "height": 1200,
+      "mode": "RGB"
+    },
+    {
+      "name": "middle-fullset.png",
+      "path": "media/middle-fullset.png",
+      "project_path": "deliverables/fullset/media/middle-fullset.png",
+      "kind": "fullset",
+      "kind_zh": "全量彩色",
+      "campus": "middle",
+      "bytes": 3628409,
+      "sha256": "ede3386b2ead2a46a09ba706bf23f9d537cab4b05caeda43a5e5ceeb71525681",
+      "width": 2400,
+      "height": 1200,
+      "mode": "RGB"
+    },
+    {
+      "name": "middle-orbit.mp4",
+      "path": "media/middle-orbit.mp4",
+      "project_path": "deliverables/fullset/media/middle-orbit.mp4",
+      "kind": "orbit",
+      "kind_zh": "环绕视频",
+      "campus": "middle",
+      "bytes": 11534201,
+      "sha256": "c678de573c01ae7c19284d4486deeda1e2aaaf4c8778959e8c5826c8b4a3f4e0",
+      "width": 1600,
+      "height": 900,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "fps": "24/1",
+      "frames": 240,
+      "duration": 10.0,
+      "audio": false
+    },
+    {
+      "name": "middle-orbit-poster.png",
+      "path": "media/middle-orbit-poster.png",
+      "project_path": "deliverables/fullset/media/middle-orbit-poster.png",
+      "kind": "poster",
+      "kind_zh": "环绕海报",
+      "campus": "middle",
+      "bytes": 1756484,
+      "sha256": "abfa291846be0c3e9c00fcb974dbedc40a0288e35b5229df2155ea66a3235ea6",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB"
+    },
+    {
+      "name": "upper-hero.png",
+      "path": "media/upper-hero.png",
+      "project_path": "deliverables/fullset/media/upper-hero.png",
+      "kind": "hero",
+      "kind_zh": "主视觉",
+      "campus": "upper",
+      "bytes": 3725291,
+      "sha256": "94aab61908512c62543bb339f3efea6c98f4a8dae2e28fe580b03c4bc9edf4f7",
+      "width": 2400,
+      "height": 1200,
+      "mode": "RGB"
+    },
+    {
+      "name": "upper-hero-clean.png",
+      "path": "media/upper-hero-clean.png",
+      "project_path": "deliverables/fullset/media/upper-hero-clean.png",
+      "kind": "hero_clean",
+      "kind_zh": "主视觉（无字）",
+      "campus": "upper",
+      "bytes": 3642795,
+      "sha256": "42ced3b41eacbd26d97d82ed89d09ea5228bb923d984ae8048844516db5e8b25",
+      "width": 2400,
+      "height": 1200,
+      "mode": "RGB"
+    },
+    {
+      "name": "upper-fullset.png",
+      "path": "media/upper-fullset.png",
+      "project_path": "deliverables/fullset/media/upper-fullset.png",
+      "kind": "fullset",
+      "kind_zh": "全量彩色",
+      "campus": "upper",
+      "bytes": 3695631,
+      "sha256": "2bf7dc52b2342a0e1b9fb533addf47b2ca4bcac0f24ad7fc1aa3c3ced5ad27db",
+      "width": 2400,
+      "height": 1200,
+      "mode": "RGB"
+    },
+    {
+      "name": "upper-orbit.mp4",
+      "path": "media/upper-orbit.mp4",
+      "project_path": "deliverables/fullset/media/upper-orbit.mp4",
+      "kind": "orbit",
+      "kind_zh": "环绕视频",
+      "campus": "upper",
+      "bytes": 15142972,
+      "sha256": "59e803adf0dd6efea65aded96338c3a5081314c1a574a565ada528b1cba54cf9",
+      "width": 1600,
+      "height": 900,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "fps": "24/1",
+      "frames": 240,
+      "duration": 10.0,
+      "audio": false
+    },
+    {
+      "name": "upper-orbit-poster.png",
+      "path": "media/upper-orbit-poster.png",
+      "project_path": "deliverables/fullset/media/upper-orbit-poster.png",
+      "kind": "poster",
+      "kind_zh": "环绕海报",
+      "campus": "upper",
+      "bytes": 1822684,
+      "sha256": "e010d56228e80e1090e2dfe0180a12df5807e5172dd9d12dadb81215cabd0135",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB"
+    }
+  ],
+  "media_totals": {
+    "count": 16,
+    "images": 13,
+    "videos": 3,
+    "bytes": 84815281,
+    "by_kind": {
+      "cover": {
+        "count": 1,
+        "bytes": 7676903
+      },
+      "hero": {
+        "count": 3,
+        "bytes": 11284811
+      },
+      "hero_clean": {
+        "count": 3,
+        "bytes": 11039122
+      },
+      "fullset": {
+        "count": 3,
+        "bytes": 11168524
+      },
+      "orbit": {
+        "count": 3,
+        "bytes": 38219257
+      },
+      "poster": {
+        "count": 3,
+        "bytes": 5426664
+      }
+    }
+  },
+  "qa": {
+    "schema": "fullset-page-qa-status/1.0",
+    "generated_at": "2026-12-23T05:33:37+08:00",
+    "generated_date": "2026-12-23",
+    "generated_by": "work/fullset/page/build_page.py",
+    "generated_from": [
+      "work/fullset/qa/qa.json",
+      "work/fullset/page/qa-lead-acceptance.json"
+    ],
+    "status": "passed_with_findings",
+    "verdict": "PASS WITH FINDINGS",
+    "qa_passed": true,
+    "qa_completed": true,
+    "blocking_failures": 0,
+    "run_id": "run-mxyxlpui-5iun",
+    "task": "qa",
+    "reviewer": "independent QA reviewer (agent-9)",
+    "qa_generated_at": "2026-12-23T05:28:49+0800",
+    "qa_date": "2026-12-23",
+    "checks": {
+      "scene_reopen": {
+        "lower": 184,
+        "middle": 187,
+        "upper": 187,
+        "total": 558,
+        "failed": 0
+      },
+      "media": {
+        "total": 64,
+        "failed": 0
+      },
+      "page_docs_selftests": {
+        "total": 142,
+        "failed": 0
+      },
+      "total_scripted_checks": 764,
+      "total_failed": 0
+    },
+    "baseline_integrity": {
+      "baseline_sha256": "7/7 OK",
+      "source_sha256": "7/7 OK",
+      "baseline_files_ok": 7,
+      "source_files_ok": 7,
+      "baseline_scope_files_checked_for_mtime": 54,
+      "newer_than_run_start": [],
+      "files_hashed": 43
+    },
+    "coverage_recomputed": {
+      "lower": 99.1759,
+      "middle": 99.793,
+      "upper": 99.94
+    },
+    "page_selftest": {
+      "title": "FULLSET_SELFTEST_PASS",
+      "images": 7,
+      "videos": 3,
+      "posters": 3,
+      "localResources": 34,
+      "externalResources": [],
+      "brokenImages": [],
+      "missingSections": [],
+      "missingCampusMedia": [],
+      "baseline_results_selftest": "RESULTS_SELFTEST_PASS"
+    },
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "low",
+        "blocking": false,
+        "status": "accepted_by_lead",
+        "accepted": true,
+        "accepted_on": "2026-12-23",
+        "title_qa": "LOD0 custom props is_lod_target / lod_skip_reason changed on 11,700 objects",
+        "title_zh": "LOD0 两个分诊属性更新（is_lod_target / lod_skip_reason）",
+        "summary_zh": "下院 5,535 / 中院 2,877 / 上院 3,288，共 11,700 个 LOD0 对象的 is_lod_target / lod_skip_reason 更新（is_lod_target 变化 5,250 个）。这是 SPEC §3.3 的分诊要求；LOD0 几何、拓扑、材质、图片、名称、矩阵与旧 LOD1/LOD2 都不变。QA 判定 low、非阻断；Lead 于 2026-12-23 接受，无需重建。"
+      },
+      {
+        "id": "F2",
+        "severity": "low",
+        "blocking": false,
+        "status": "accepted_by_lead",
+        "accepted": true,
+        "accepted_on": "2026-12-23",
+        "title_qa": "manifest-full.csv new LOD rows store material_names in slot order, LOD0 rows sorted",
+        "title_zh": "新 LOD manifest 行的 material_names 按槽位顺序记录",
+        "summary_zh": "新增 LOD1/LOD2 的 manifest 行保持材质槽位顺序，LOD0 行按字母序；8,530 行的材质名集合与材质数量都与场景一致，受影响的多材质新行 245/255（下院 238/244、中院 1/4、上院 6/7），没有材质数据块、槽位链接或场景顺序变化。QA 判定 low、非阻断；Lead 于 2026-12-23 接受，无需重建。"
+      }
+    ],
+    "lead_acceptance": {
+      "accepted": true,
+      "accepted_on": "2026-12-23",
+      "source": "Lead follow-up U1 (2026-12-23)",
+      "no_rebuild_required": true
+    },
+    "qa_edits_to_deliverables": 0,
+    "qa_edits_note_zh": "QA 只写入 work/fullset/qa/**，未编辑任何交付物、基线或 source 文件。",
+    "report_paths": {
+      "markdown": "work/fullset/qa/QA.md",
+      "json": "work/fullset/qa/qa.json"
+    },
+    "evidence_dir": "work/fullset/qa/",
+    "u1_refresh_scope": "U1: refresh QA status, QA wording and changed hashes in page-owned deliverables only; LOD, media, baseline, source and QA evidence files were not modified.",
+    "u1_refresh_note_zh": "QA 完成后本页任务只刷新 QA 状态、QA 文案与随之变化的文件哈希；LOD、媒体、基线、source 与 QA 证据文件均未修改。",
+    "what_qa_verified_zh": [
+      "独立重开 3 个基线 + 3 个全量 .blend（只读、串行），核对 LOD0 / 旧 LOD1/LOD2 / 新 LOD、材质/UV/法线/bbox/矩阵、共享网格与失败名单",
+      "重算 LOD1 covered 三角面覆盖（99.1759% / 99.7930% / 99.9400%）与三院分诊闭环",
+      "基线 baseline.sha256 与 source.sha256 各 7/7；mtime 清点无夜间运行后改动；43 文件哈希清点",
+      "13 PNG + 3 MP4 的哈希、尺寸、ffprobe 与 ffmpeg 完整解码；标题 OCR；循环/运动检查",
+      "页面 ?selftest=1、基线 results.html?selftest=1、本地引用、文档链接与关键数字"
+    ]
+  },
+  "baseline_integrity": {
+    "checksum_file": "work/fullset/baseline.sha256",
+    "files_checked": 7,
+    "all_files_unchanged": true,
+    "source": "stats-full.json baseline_integrity (7 files); re-checked by work/fullset/page/verify_page.py"
+  },
+  "builder_checks": {
+    "all_campus_pipeline_validations_ok": true,
+    "all_campus_assemblies_ok": true,
+    "independent_validation": {
+      "lower": null,
+      "middle": 42,
+      "upper": 44
+    },
+    "independent_consistency": {
+      "lower": null,
+      "middle": 44,
+      "upper": 44
+    }
+  }
+}

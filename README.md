@@ -4,6 +4,14 @@
 
 Intended use: a campus traffic simulation study (bicycles / buses), or any other reuse of the campus models.
 
+> **v2.0 (2026-12-23) — full-set LOD optimization + Fullset Atlas.** Full-set triage of all **11,892**
+> base assets: **5,250 new LOD1** and **616 new LOD2** variants, with LOD1 counted-triangle coverage
+> **99.18% / 99.79% / 99.94%** (Lower / Middle / Upper). **65 LOD1 + 8 LOD2 targets** did not pass the
+> strict checks and are listed in the reports. LOD0 is retained (the three full `.blend` files total
+> ≈ **8.03 GB**); no runtime speed-up is claimed. Independent QA: **PASS WITH FINDINGS**, 764/764 checks,
+> 0 blocking. Details: [`optimized/README.md`](optimized/README.md) ·
+> [v2.0 release](https://github.com/Josh-Zhangccc/cuhk-sz-campus-3d-models/releases/tag/v2.0).
+
 > **v1.1 (2026-12-02)** adds a CARLA-oriented **reference pack** — 4K maps, 12 bus-stop
 > anchors, 25 street-furniture placements, a scene manifest and import notes. It adds
 > **no new garden geometry**: the three garden FBX are unchanged from v1.0. See
@@ -34,6 +42,7 @@ Intended use: a campus traffic simulation study (bicycles / buses), or any other
 | `stations/` | Bus-stop and street-furniture placements extracted from the Unity scenes (v1.1) |
 | `manifest/` | Machine-readable scene statistics and coordinate conventions (v1.1) |
 | `vehicles/` | 12 m production campus bus with CARLA four-wheel skeleton (v1.3) |
+| `optimized/` | **v2.0** full-set LOD optimization + offline Atlas: media, reports, manifests, QA (`.blend` files in the release) |
 | `docs/` | Export summary, provenance, and CARLA import notes |
 | `CHECKSUMS.txt` | SHA-256 checksums of every release asset |
 | **Release assets (v1.0)** | All large binary files — see table below |
@@ -77,6 +86,36 @@ The mesh is the original project bus, scaled uniformly to 12 m; the four wheels 
 separated by geometry and rigidly skinned to the wheel bones. It is not a procedural
 stand-in. The v1.2 procedural `SchoolBus_AIE1903` folder has been removed from `main`;
 its release remains available for history.
+
+## Full-set optimization (v2.0)
+
+The v2.0 release adds a full-set LOD layer to the three campus scenes and an offline Atlas.
+LOD0 is preserved and old LOD1/LOD2 variants are unchanged.
+
+![Fullset Atlas cover](optimized/media/cover.png)
+
+| | Lower | Middle | Upper | Total |
+|---|---:|---:|---:|---:|
+| base assets (LOD0) | 5,625 | 2,924 | 3,343 | 11,892 |
+| LOD1 objects (old + new) | 2,593 | 994 | 1,783 | 5,370 |
+| LOD2 objects (old + new) | 312 | 105 | 208 | 625 |
+| LOD1 counted-triangle coverage | 99.1759% | 99.7930% | 99.9400% | min 99.1759% |
+| full objects | 8,530 | 4,023 | 5,334 | 17,887 |
+
+- LOD1 threshold: ≥64 counted triangles; LOD2 threshold: ≥10,000. Shared LOD0 meshes are decimated once.
+- **73 targets** (65 LOD1 + 8 LOD2) did not pass the strict checks; they keep LOD0 and are listed in
+  [`optimized/REPORT.md`](optimized/REPORT.md). Triage covers every base asset (EXC and below-threshold
+  objects have explicit skip reasons).
+- The full `.blend` files are release assets because Middle (3.38 GB) and Upper (3.13 GB) exceed GitHub's
+  2 GiB per-file limit: Lower is one asset, Middle and Upper are each split into two parts. Per-campus
+  download pages, sizes, SHA-256 values and rejoin commands: [`optimized/README.md`](optimized/README.md).
+- Reports, manifests, statistics, QC evidence and an offline Atlas (`optimized/index.html`) are in the
+  repository. Model data and media are unchanged; the release does **not** reduce file size, downsample
+  textures, merge materials, or claim a runtime speed-up.
+- Independent QA: **PASS WITH FINDINGS** (764/764 checks, 0 blocking). Full evidence:
+  [`optimized/work/fullset/qa/QA.md`](optimized/work/fullset/qa/QA.md).
+
+Release: [v2.0](https://github.com/Josh-Zhangccc/cuhk-sz-campus-3d-models/releases/tag/v2.0).
 
 ## Release assets (v1.0)
 
@@ -160,6 +199,7 @@ sha256sum uppergarden.bin
 - v1.1 (2026-12-02): reference data extracted from the later `LGU` project (Tuanjie 1.8.5 / Unity 2022.3.62t7). The three garden FBX are byte-identical to v1.0, so they were not re-exported; only maps, placements, manifest and docs were added. Full details and the excluded assets are in [`docs/PROVENANCE.md`](docs/PROVENANCE.md).
 - v1.2 (2026-12-02): `SchoolBus_AIE1903` — a 12 m low-poly school bus modeled procedurally, rigged to the CARLA four-wheel skeleton, verified by re-import (36 checks). Superseded by v1.3.
 - v1.3 (2026-12-02): `CampusBus_AIE1903` — the original project bus mesh, scaled to 12 m, four wheels separated and rigidly skinned to the CARLA four-wheel skeleton; verified by re-import (22 checks). The source model was supplied by the project owner, who confirms redistribution rights; scaling, wheel separation, rigging and documentation are new work.
+- v2.0 (2026-12-23): full-set LOD optimization + Fullset Atlas — 11,892 base assets triaged, 5,250 new LOD1 / 616 new LOD2 variants, 65 LOD1 + 8 LOD2 target failures recorded, LOD0 and old variants preserved. Derived from the v1.3 models by this repository's maintainer; no source geometry changes. See [`optimized/README.md`](optimized/README.md).
 - Personal identifiers (Windows usernames embedded in the FBX `DocumentUrl` metadata of the source files) were redacted before publishing via same-length byte replacement; file sizes and structure are unchanged.
 
 ## License
@@ -170,3 +210,5 @@ This repository (converted scene assets, tool scripts, and documentation) is lic
 You are free to use, adapt, and redistribute the assets for any purpose, including commercially,
 **provided you give appropriate credit**: credit the original virtual-campus project team and this
 repository, link the license, and indicate if you made changes (see [Provenance](#provenance)).
+
+The v2.0 optimized output is released under the same CC BY 4.0 license.

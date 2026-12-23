@@ -52,3 +52,14 @@ c1b2e5788edf3b2c0cb02794eff7860b1e6b7a7f3f0326d39a5e6159de85589a  vehicles/Campu
 e53ee636b4fe7ddc5fa9afe51289a0b16e178cef64f7c91aa2843be9d347fc94  vehicles/CampusBus_AIE1903/render_real.py
 0bd0df2531863a71bcaebc2d461331629799fc8e808999c47162c33de510234f  vehicles/CampusBus_AIE1903/rig_real.py
 69e558e6c7c1e0372d4467796786bd12e3b658ff96c5777595cd70c1e0d801fa  vehicles/CampusBus_AIE1903/verify_real.py
+
+# v2.0 full-set LOD optimization + Fullset Atlas (2026-12-23)
+# Release assets (Full .blend). Middle/Upper are split; rejoin before use.
+58e1879478a63f6411737e456cf9c9e79b0e5b7e9a0d9d594e413d8fe1441780  Lower_Campus_Full.blend
+b6eae7c746e224c2fa5a3444794712565639e81f8188c6fedf657208573ff689  Middle_Campus_Full.blend.part-aa
+f955b39862daecb4d6f156b77ac8ce403ef5bb06de01766638f538a06e5198bd  Middle_Campus_Full.blend.part-ab
+a5d3e02f4338a4a36efd1c618fbb000d210f190b2e8de67e85479b4a2729714c  Upper_Campus_Full.blend.part-aa
+8d7274b34957909c765977587e1ad85222a5c78e1fa14320eda3d14359481b4b  Upper_Campus_Full.blend.part-ab
+# After reassembly (for local verification; not individual release assets)
+b682f7a36ca81dd5ea324dac28d75915aad119b09067ca888d60b3440cab79a1  Middle_Campus_Full.blend
+7d7c1360c3304b1fc8d524cea41804f0afb79cbb57cbc3821a4cb4564f53261c  Upper_Campus_Full.blend

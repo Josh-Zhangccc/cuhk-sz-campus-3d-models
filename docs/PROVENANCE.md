@@ -47,6 +47,19 @@ gameplay systems. Those LGU assets are either irrelevant to a driving simulation
 too large to publish (the library 4th-floor `.blend` alone is 10.3 GB), or not
 ours to redistribute.
 
+### What v2.0 adds
+
+- A full-set LOD layer for all three campus scenes: every one of the 11,892 base
+  assets is triaged, with 5,250 new LOD1 and 616 new LOD2 variants; LOD0 and the
+  existing 40 LOD1 + 3 LOD2 variants per campus are preserved. 65 LOD1 + 8 LOD2 targets did not
+  pass the strict checks and are listed in `optimized/REPORT.md`.
+- A Fullset Atlas (hero stills, three 10 s 360° orbit videos, a cover, full-set
+  colour views) plus reports, manifests, statistics and independent QA evidence
+  under [`optimized/`](../optimized/README.md).
+- The optimized work is derived from the v1.3 scenes; no source geometry is
+  changed. The three full `.blend` files are release assets (the Middle and Upper
+  files are split because they exceed GitHub's 2 GiB per-file limit).
+
 ### Explicitly excluded from this repository
 
 - **Building interiors** (library floors, classrooms, computer room, discussion

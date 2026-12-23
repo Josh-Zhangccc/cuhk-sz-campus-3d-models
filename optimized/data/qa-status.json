@@ -1,0 +1,111 @@
+{
+  "schema": "fullset-page-qa-status/1.0",
+  "generated_at": "2026-12-23T05:33:37+08:00",
+  "generated_date": "2026-12-23",
+  "generated_by": "work/fullset/page/build_page.py",
+  "generated_from": [
+    "work/fullset/qa/qa.json",
+    "work/fullset/page/qa-lead-acceptance.json"
+  ],
+  "status": "passed_with_findings",
+  "verdict": "PASS WITH FINDINGS",
+  "qa_passed": true,
+  "qa_completed": true,
+  "blocking_failures": 0,
+  "run_id": "run-mxyxlpui-5iun",
+  "task": "qa",
+  "reviewer": "independent QA reviewer (agent-9)",
+  "qa_generated_at": "2026-12-23T05:28:49+0800",
+  "qa_date": "2026-12-23",
+  "checks": {
+    "scene_reopen": {
+      "lower": 184,
+      "middle": 187,
+      "upper": 187,
+      "total": 558,
+      "failed": 0
+    },
+    "media": {
+      "total": 64,
+      "failed": 0
+    },
+    "page_docs_selftests": {
+      "total": 142,
+      "failed": 0
+    },
+    "total_scripted_checks": 764,
+    "total_failed": 0
+  },
+  "baseline_integrity": {
+    "baseline_sha256": "7/7 OK",
+    "source_sha256": "7/7 OK",
+    "baseline_files_ok": 7,
+    "source_files_ok": 7,
+    "baseline_scope_files_checked_for_mtime": 54,
+    "newer_than_run_start": [],
+    "files_hashed": 43
+  },
+  "coverage_recomputed": {
+    "lower": 99.1759,
+    "middle": 99.793,
+    "upper": 99.94
+  },
+  "page_selftest": {
+    "title": "FULLSET_SELFTEST_PASS",
+    "images": 7,
+    "videos": 3,
+    "posters": 3,
+    "localResources": 34,
+    "externalResources": [],
+    "brokenImages": [],
+    "missingSections": [],
+    "missingCampusMedia": [],
+    "baseline_results_selftest": "RESULTS_SELFTEST_PASS"
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "low",
+      "blocking": false,
+      "status": "accepted_by_lead",
+      "accepted": true,
+      "accepted_on": "2026-12-23",
+      "title_qa": "LOD0 custom props is_lod_target / lod_skip_reason changed on 11,700 objects",
+      "title_zh": "LOD0 两个分诊属性更新（is_lod_target / lod_skip_reason）",
+      "summary_zh": "下院 5,535 / 中院 2,877 / 上院 3,288，共 11,700 个 LOD0 对象的 is_lod_target / lod_skip_reason 更新（is_lod_target 变化 5,250 个）。这是 SPEC §3.3 的分诊要求；LOD0 几何、拓扑、材质、图片、名称、矩阵与旧 LOD1/LOD2 都不变。QA 判定 low、非阻断；Lead 于 2026-12-23 接受，无需重建。"
+    },
+    {
+      "id": "F2",
+      "severity": "low",
+      "blocking": false,
+      "status": "accepted_by_lead",
+      "accepted": true,
+      "accepted_on": "2026-12-23",
+      "title_qa": "manifest-full.csv new LOD rows store material_names in slot order, LOD0 rows sorted",
+      "title_zh": "新 LOD manifest 行的 material_names 按槽位顺序记录",
+      "summary_zh": "新增 LOD1/LOD2 的 manifest 行保持材质槽位顺序，LOD0 行按字母序；8,530 行的材质名集合与材质数量都与场景一致，受影响的多材质新行 245/255（下院 238/244、中院 1/4、上院 6/7），没有材质数据块、槽位链接或场景顺序变化。QA 判定 low、非阻断；Lead 于 2026-12-23 接受，无需重建。"
+    }
+  ],
+  "lead_acceptance": {
+    "accepted": true,
+    "accepted_on": "2026-12-23",
+    "source": "Lead follow-up U1 (2026-12-23)",
+    "no_rebuild_required": true
+  },
+  "qa_edits_to_deliverables": 0,
+  "qa_edits_note_zh": "QA 只写入 work/fullset/qa/**，未编辑任何交付物、基线或 source 文件。",
+  "report_paths": {
+    "markdown": "work/fullset/qa/QA.md",
+    "json": "work/fullset/qa/qa.json"
+  },
+  "evidence_dir": "work/fullset/qa/",
+  "u1_refresh_scope": "U1: refresh QA status, QA wording and changed hashes in page-owned deliverables only; LOD, media, baseline, source and QA evidence files were not modified.",
+  "u1_refresh_note_zh": "QA 完成后本页任务只刷新 QA 状态、QA 文案与随之变化的文件哈希；LOD、媒体、基线、source 与 QA 证据文件均未修改。",
+  "what_qa_verified_zh": [
+    "独立重开 3 个基线 + 3 个全量 .blend（只读、串行），核对 LOD0 / 旧 LOD1/LOD2 / 新 LOD、材质/UV/法线/bbox/矩阵、共享网格与失败名单",
+    "重算 LOD1 covered 三角面覆盖（99.1759% / 99.7930% / 99.9400%）与三院分诊闭环",
+    "基线 baseline.sha256 与 source.sha256 各 7/7；mtime 清点无夜间运行后改动；43 文件哈希清点",
+    "13 PNG + 3 MP4 的哈希、尺寸、ffprobe 与 ffmpeg 完整解码；标题 OCR；循环/运动检查",
+    "页面 ?selftest=1、基线 results.html?selftest=1、本地引用、文档链接与关键数字"
+  ]
+}

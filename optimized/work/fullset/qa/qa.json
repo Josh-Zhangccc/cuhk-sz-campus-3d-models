@@ -1,0 +1,637 @@
+{
+ "schema": "fullset-independent-qa/1.0",
+ "run_id": "run-mxyxlpui-5iun",
+ "task": "qa",
+ "attempt_id": "att-631dfca4-a88f-4c31-9c9a-13a355d7f156",
+ "reviewer": "independent QA reviewer (agent-9)",
+ "generated_at": "2026-12-23T05:28:49+0800",
+ "project_root": "/home/april/repo/projects/cuhksz-campus3d-optimization",
+ "scope": "Independent, read-only technical QA of the three Full .blend files, manifests/reports, baseline/source integrity, Atlas media, offline page/docs/selftests. Writes only work/fullset/qa/**.",
+ "verdict": "PASS WITH FINDINGS",
+ "blocking_failures": [],
+ "checks": {
+  "scene_reopen": {
+   "lower": {
+    "total": 184,
+    "failed": 0,
+    "ok": true
+   },
+   "middle": {
+    "total": 187,
+    "failed": 0,
+    "ok": true
+   },
+   "upper": {
+    "total": 187,
+    "failed": 0,
+    "ok": true
+   }
+  },
+  "media": {
+   "total": 64,
+   "failed": 0,
+   "ok": true
+  },
+  "page_docs_selftests": {
+   "total": 142,
+   "failed": 0,
+   "ok": true
+  },
+  "total_scripted_checks": 764,
+  "total_failed": 0,
+  "baseline_source_sha256": "7/7 OK + 7/7 OK",
+  "supplementary_evidence": "OCR of 7 titled stills; decoded-orbit frame motion; raw corner-normal delta analysis; contact-sheet inspection; file hashing of 43 files."
+ },
+ "campuses": {
+  "lower": {
+   "checks": {
+    "total": 184,
+    "failed": 0,
+    "ok": true
+   },
+   "base": {
+    "objects": 5668,
+    "lod0": 5625,
+    "lod1": 40,
+    "lod2": 3,
+    "meshes": 5146,
+    "images": 415,
+    "materials": 656,
+    "collections": 26,
+    "lod0_counted_tris": 14023864,
+    "non_exc_tris": 13996804,
+    "lod0_unique_meshes": 5103,
+    "lod0_unique_mesh_tris": 5162732
+   },
+   "full": {
+    "objects": 8530,
+    "lod0": 5625,
+    "new_lod1": 2553,
+    "new_lod2": 309,
+    "lod1_total": 2593,
+    "lod2_total": 312,
+    "meshes": 7330,
+    "images": 415,
+    "materials": 656,
+    "collections": 26,
+    "lod0_counted_tris": 14023864,
+    "non_exc_tris": 13996804,
+    "lod1_tris": 6939244,
+    "lod2_tris": 2909965,
+    "new_lod1_tris": 6248411,
+    "new_lod2_tris": 2806160,
+    "new_lod1_meshes": 2084,
+    "new_lod2_meshes": 100,
+    "coverage_ratio": 0.9917590472796504,
+    "coverage_percent": 99.1759,
+    "target1_coverage_percent": 99.6174,
+    "target2_coverage_percent": 100.0,
+    "triage": {
+     "lod1_target_with_lod1": 2593,
+     "below_fullset_lod1_min_triangles_64": 2928,
+     "lod1_target_without_lod1": 54,
+     "exc_kept": 50
+    },
+    "changed_triage_lod0": 5535,
+    "triage_field_change_counts": {
+     "is_lod_target": 2553,
+     "lod_skip_reason": 5535
+    },
+    "shared": {
+     "1": {
+      "new_objects": 2553,
+      "new_unique_meshes": 2084,
+      "shared_meshes": 28,
+      "shared_instances": 497,
+      "decimations_saved_by_sharing": 469,
+      "largest_shared_group": 46,
+      "counted_new_lod_triangles": 6248411,
+      "unique_new_lod_mesh_triangles": 1830298
+     },
+     "2": {
+      "new_objects": 309,
+      "new_unique_meshes": 100,
+      "shared_meshes": 5,
+      "shared_instances": 214,
+      "decimations_saved_by_sharing": 209,
+      "largest_shared_group": 46,
+      "counted_new_lod_triangles": 2806160,
+      "unique_new_lod_mesh_triangles": 760713
+     }
+    },
+    "max_lod1_tri_ratio": 0.599355532,
+    "max_lod2_tri_ratio": 0.25,
+    "max_lod1_bbox_drift": 0.049912574,
+    "max_lod2_bbox_drift": 0.036430439,
+    "max_matrix_delta": 0.0
+   },
+   "analysis_path": "work/fullset/qa/data/analysis_lower.json",
+   "snapshot_base": "work/fullset/qa/data/base_lower.json",
+   "snapshot_full": "work/fullset/qa/data/full_lower.json",
+   "random_samples": {
+    "new_lod": 12,
+    "base_lod0": 10,
+    "old_lod": 6,
+    "seed": 20261223
+   }
+  },
+  "middle": {
+   "checks": {
+    "total": 187,
+    "failed": 0,
+    "ok": true
+   },
+   "base": {
+    "objects": 2967,
+    "lod0": 2924,
+    "lod1": 40,
+    "lod2": 3,
+    "meshes": 2961,
+    "images": 321,
+    "materials": 400,
+    "collections": 26,
+    "lod0_counted_tris": 10576874,
+    "non_exc_tris": 10575278,
+    "lod0_unique_meshes": 2918,
+    "lod0_unique_mesh_tris": 10576578
+   },
+   "full": {
+    "objects": 4023,
+    "lod0": 2924,
+    "new_lod1": 954,
+    "new_lod2": 102,
+    "lod1_total": 994,
+    "lod2_total": 105,
+    "meshes": 4015,
+    "images": 321,
+    "materials": 400,
+    "collections": 26,
+    "lod0_counted_tris": 10576874,
+    "non_exc_tris": 10575278,
+    "lod1_tris": 5163440,
+    "lod2_tris": 2129637,
+    "new_lod1_tris": 1557192,
+    "new_lod2_tris": 1651203,
+    "new_lod1_meshes": 952,
+    "new_lod2_meshes": 102,
+    "coverage_ratio": 0.9979296998149836,
+    "coverage_percent": 99.793,
+    "target1_coverage_percent": 99.9616,
+    "target2_coverage_percent": 88.2162,
+    "triage": {
+     "lod1_target_with_lod1": 994,
+     "below_fullset_lod1_min_triangles_64": 1916,
+     "lod1_target_without_lod1": 7,
+     "exc_kept": 7
+    },
+    "changed_triage_lod0": 2877,
+    "triage_field_change_counts": {
+     "is_lod_target": 954,
+     "lod_skip_reason": 2877
+    },
+    "shared": {
+     "1": {
+      "new_objects": 954,
+      "new_unique_meshes": 952,
+      "shared_meshes": 2,
+      "shared_instances": 4,
+      "decimations_saved_by_sharing": 2,
+      "largest_shared_group": 2,
+      "counted_new_lod_triangles": 1557192,
+      "unique_new_lod_mesh_triangles": 1557068
+     },
+     "2": {
+      "new_objects": 102,
+      "new_unique_meshes": 102,
+      "shared_meshes": 0,
+      "shared_instances": 0,
+      "decimations_saved_by_sharing": 0,
+      "largest_shared_group": 1,
+      "counted_new_lod_triangles": 1651203,
+      "unique_new_lod_mesh_triangles": 1651203
+     }
+    },
+    "max_lod1_tri_ratio": 0.596774194,
+    "max_lod2_tri_ratio": 0.25,
+    "max_lod1_bbox_drift": 0.047357163,
+    "max_lod2_bbox_drift": 0.046355986,
+    "max_matrix_delta": 0.0
+   },
+   "analysis_path": "work/fullset/qa/data/analysis_middle.json",
+   "snapshot_base": "work/fullset/qa/data/base_middle.json",
+   "snapshot_full": "work/fullset/qa/data/full_middle.json",
+   "random_samples": {
+    "new_lod": 12,
+    "base_lod0": 10,
+    "old_lod": 6,
+    "seed": 20261223
+   }
+  },
+  "upper": {
+   "checks": {
+    "total": 187,
+    "failed": 0,
+    "ok": true
+   },
+   "base": {
+    "objects": 3386,
+    "lod0": 3343,
+    "lod1": 40,
+    "lod2": 3,
+    "meshes": 3123,
+    "images": 156,
+    "materials": 286,
+    "collections": 26,
+    "lod0_counted_tris": 59800993,
+    "non_exc_tris": 59799301,
+    "lod0_unique_meshes": 3080,
+    "lod0_unique_mesh_tris": 11551085
+   },
+   "full": {
+    "objects": 5334,
+    "lod0": 3343,
+    "new_lod1": 1743,
+    "new_lod2": 205,
+    "lod1_total": 1783,
+    "lod2_total": 208,
+    "meshes": 4777,
+    "images": 156,
+    "materials": 286,
+    "collections": 26,
+    "lod0_counted_tris": 59800993,
+    "non_exc_tris": 59799301,
+    "lod1_tris": 29879052,
+    "lod2_tris": 14609971,
+    "new_lod1_tris": 28738699,
+    "new_lod2_tris": 14496801,
+    "new_lod1_meshes": 1571,
+    "new_lod2_meshes": 83,
+    "coverage_ratio": 0.9993995749214527,
+    "coverage_percent": 99.94,
+    "target1_coverage_percent": 99.9974,
+    "target2_coverage_percent": 100.0,
+    "triage": {
+     "below_fullset_lod1_min_triangles_64": 1541,
+     "lod1_target_with_lod1": 1783,
+     "lod1_target_without_lod1": 4,
+     "exc_kept": 15
+    },
+    "changed_triage_lod0": 3288,
+    "triage_field_change_counts": {
+     "lod_skip_reason": 3288,
+     "is_lod_target": 1743
+    },
+    "shared": {
+     "1": {
+      "new_objects": 1743,
+      "new_unique_meshes": 1571,
+      "shared_meshes": 26,
+      "shared_instances": 198,
+      "decimations_saved_by_sharing": 172,
+      "largest_shared_group": 57,
+      "counted_new_lod_triangles": 28738699,
+      "unique_new_lod_mesh_triangles": 4614309
+     },
+     "2": {
+      "new_objects": 205,
+      "new_unique_meshes": 83,
+      "shared_meshes": 5,
+      "shared_instances": 127,
+      "decimations_saved_by_sharing": 122,
+      "largest_shared_group": 57,
+      "counted_new_lod_triangles": 14496801,
+      "unique_new_lod_mesh_triangles": 2439281
+     }
+    },
+    "max_lod1_tri_ratio": 0.6,
+    "max_lod2_tri_ratio": 0.25,
+    "max_lod1_bbox_drift": 0.047620061,
+    "max_lod2_bbox_drift": 0.019453106,
+    "max_matrix_delta": 0.0
+   },
+   "analysis_path": "work/fullset/qa/data/analysis_upper.json",
+   "snapshot_base": "work/fullset/qa/data/base_upper.json",
+   "snapshot_full": "work/fullset/qa/data/full_upper.json",
+   "random_samples": {
+    "new_lod": 12,
+    "base_lod0": 10,
+    "old_lod": 6,
+    "seed": 20261223
+   }
+  }
+ },
+ "baseline": {
+  "baseline_sha256_check_rc": 0,
+  "baseline_files_ok": 7,
+  "source_sha256_check_rc": 0,
+  "source_files_ok": 7,
+  "baseline_scope_files_checked_for_mtime": 54,
+  "baseline_scope_files_newer_than_run_start": [],
+  "files_hashed": 43,
+  "sha256_file": "work/fullset/qa/data/files.json"
+ },
+ "render_visibility_counts": {
+  "lower": {
+   "lod0_total": 5625,
+   "lod0_non_exc": 5575,
+   "lod0_after_hiding_veg_and_prop": 2897,
+   "source": "independent count from deliverables/<campus>-campus/manifest.csv"
+  },
+  "middle": {
+   "lod0_total": 2924,
+   "lod0_non_exc": 2917,
+   "lod0_after_hiding_veg_and_prop": 1123,
+   "source": "independent count from deliverables/<campus>-campus/manifest.csv"
+  },
+  "upper": {
+   "lod0_total": 3343,
+   "lod0_non_exc": 3328,
+   "lod0_after_hiding_veg_and_prop": 2246,
+   "source": "independent count from deliverables/<campus>-campus/manifest.csv"
+  }
+ },
+ "key_file_hashes": {
+  "deliverables/fullset/lower/Lower_Campus_Full.blend": {
+   "bytes": 1523739352,
+   "sha256": "58e1879478a63f6411737e456cf9c9e79b0e5b7e9a0d9d594e413d8fe1441780"
+  },
+  "deliverables/fullset/lower/manifest-full.csv": {
+   "bytes": 2821943,
+   "sha256": "bee1df1297844229d2bb23c4f501feac8524080fd6256f09cf517d70c12a1286"
+  },
+  "deliverables/fullset/lower/stats-full.json": {
+   "bytes": 24519,
+   "sha256": "0f191f6c139df19443e8ad16a17520954f3c089fb5f435172f22a93ed5d2a35b"
+  },
+  "deliverables/fullset/lower/lod-report-full.json": {
+   "bytes": 47964,
+   "sha256": "e326e6467a7ac6e0a40e9f9158a6cfce6b02ab85dae53c1ee83d86b5b1fce00e"
+  },
+  "deliverables/fullset/middle/Middle_Campus_Full.blend": {
+   "bytes": 3378910640,
+   "sha256": "b682f7a36ca81dd5ea324dac28d75915aad119b09067ca888d60b3440cab79a1"
+  },
+  "deliverables/fullset/middle/manifest-full.csv": {
+   "bytes": 1346758,
+   "sha256": "ce5ca7675f63bdc8bf3bdf12b5fad66349d1abd3df7aff8496de6da33ff9a661"
+  },
+  "deliverables/fullset/middle/stats-full.json": {
+   "bytes": 19336,
+   "sha256": "73cfd62b0b9232df3b376d9f68223dc000e73dc9a4a6327a0c5296cda9708301"
+  },
+  "deliverables/fullset/middle/lod-report-full.json": {
+   "bytes": 16796,
+   "sha256": "17e80ede1d73c67bbb95f3303af3d385a70e814fb03d9daf1b5c481221e1da56"
+  },
+  "deliverables/fullset/upper/Upper_Campus_Full.blend": {
+   "bytes": 3130129996,
+   "sha256": "7d7c1360c3304b1fc8d524cea41804f0afb79cbb57cbc3821a4cb4564f53261c"
+  },
+  "deliverables/fullset/upper/manifest-full.csv": {
+   "bytes": 1739113,
+   "sha256": "94f697d8bf3a405218fb7cdc673ca13b4301542f74f9b9e42ad63b283f58ec49"
+  },
+  "deliverables/fullset/upper/stats-full.json": {
+   "bytes": 21367,
+   "sha256": "0c8c7b49bf7eae99995c5e650a9db5956f6ed33bfd5fe1a60ba3aaaf5fedd90d"
+  },
+  "deliverables/fullset/upper/lod-report-full.json": {
+   "bytes": 34490,
+   "sha256": "901ba4c82f147c93cd380a26efe2f7bf234a309dcb820aa5e54ca45c5dfee876"
+  },
+  "deliverables/fullset/index.html": {
+   "bytes": 116389,
+   "sha256": "99641b7be7f74128676ae208c8da6530e80b49e2cbcd267d1a7e998c8801d04e"
+  },
+  "deliverables/fullset/README.md": {
+   "bytes": 18994,
+   "sha256": "268ed121ccba6e18bba2679011c7089e1b55d67514b41a60b0f2c0dc815f44dc"
+  },
+  "deliverables/fullset/REPORT.md": {
+   "bytes": 21073,
+   "sha256": "934f2992231109fc45d1d6f44348bbd01736c7a6e9d4fddd371b096c023d1ad3"
+  },
+  "deliverables/fullset/data/fullset.json": {
+   "bytes": 52393,
+   "sha256": "beeb545b01654e9028451e8ad69e8f6472ef54902f24eb3c3ce59d9bdda4808c"
+  },
+  "deliverables/fullset/data/qa-status.json": {
+   "bytes": 1056,
+   "sha256": "eccafe662cd0f364a9af5f5ee41687658319e4af3d36056c7066acb82053a3a2"
+  }
+ },
+ "media_summary": {
+  "file_count": 16,
+  "bytes": 84815281,
+  "images": 13,
+  "videos": 3,
+  "cover": "3600x1600",
+  "hero_and_fullset_stills": "9 x 2400x1200",
+  "posters": "3 x 1600x900",
+  "video_specs": "3 x 1600x900, 24/1 fps, 240 frames, 10.000 s, H.264 High yuv420p, silent, faststart",
+  "full_decode": "all 3 pass (ffmpeg -f null, rc 0, empty stderr)",
+  "poster_equals_frame0": "pixel-identical to composite/frame_0000.png for all 3; 240 composite frames per campus",
+  "decoded_frame0_vs_poster_psnr_db": {
+   "lower": 39.821627666550384,
+   "middle": 39.36520047391878,
+   "upper": 39.40417194377516
+  },
+  "orbit_motion_evidence": "evidence/orbit-motion.json",
+  "ocr_title_evidence": "evidence/ocr_media.txt"
+ },
+ "page_summary": {
+  "selftest_title": "FULLSET_SELFTEST_PASS",
+  "selftest": {
+   "check": "fullset-page-selftest/v1",
+   "protocol": "file:",
+   "images": 7,
+   "posters": 3,
+   "videos": 3,
+   "localResources": 34,
+   "externalResources": [],
+   "brokenImages": [],
+   "missingSections": [],
+   "missingCampusMedia": [],
+   "requiredSections": [
+    "top",
+    "lower",
+    "middle",
+    "upper",
+    "results",
+    "files",
+    "limits",
+    "qa"
+   ],
+   "passed": true,
+   "generatedAt": "2026-12-22T21:20:30.134Z"
+  },
+  "baseline_selftest_title": "RESULTS_SELFTEST_PASS",
+  "baseline_selftest": {
+   "passed": true,
+   "images": 9,
+   "brokenImages": [],
+   "externalResources": 0,
+   "sections": {
+    "standard": true,
+    "campuses": true,
+    "stats": true,
+    "open": true,
+    "files": true,
+    "limits": true
+   },
+   "hasExamples": true
+  },
+  "local_refs": {
+   "count": 34,
+   "unresolved": [],
+   "external": []
+  },
+  "docs_links": {
+   "README.md": {
+    "links": 40,
+    "unresolved": [],
+    "external": []
+   },
+   "REPORT.md": {
+    "links": 38,
+    "unresolved": [],
+    "external": []
+   }
+  },
+  "target_numbers_found": {
+   "17,960": 0,
+   "5,315": 0,
+   "2,607": 0,
+   "1,747": 0
+  },
+  "qa_placeholder": "data/qa-status.json status=pending, qa_passed=false; page says QA not yet run and does not claim a pass"
+ },
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "low",
+   "blocking": false,
+   "status": "documented deviation; lead decision requested",
+   "title": "LOD0 custom props is_lod_target / lod_skip_reason changed on 11,700 objects",
+   "detail": "Strict SPEC §3.4 wording asks for unchanged LOD0 props. The builds changed only these two triage props (and manifest notes): 5,535 / 2,877 / 3,288 LOD0 objects per campus; is_lod_target changed on 5,250 (all newly LOD1-covered assets) and lod_skip_reason on all 11,700 re-triaged assets. No other prop changed; LOD0 geometry/topology/UV/material names/image data/object name/matrix/collections/modifiers are unchanged; old LOD1/LOD2 unchanged. Recorded in each stats-full.json deviations, lod-report-full.json deviations, README/REPORT limits and the page limits.",
+   "evidence": [
+    "work/fullset/qa/data/analysis_lower.json (base.lod0_props_only_triage_changed, triage_field_change_counts)",
+    "work/fullset/qa/data/analysis_middle.json",
+    "work/fullset/qa/data/analysis_upper.json",
+    "work/fullset/qa/data/page-check.json (page.limits_present, page facts)"
+   ],
+   "recommendation": "Lead should explicitly accept the two triage-field updates as the intended §3.3 triage implementation. If strict §3.4 prop preservation is required, revert only these two props on LOD0 (or update the spec wording) and rerun the affected validators/reports; asset data need not change."
+  },
+  {
+   "id": "F2",
+   "severity": "low",
+   "blocking": false,
+   "status": "cosmetic/consistency",
+   "title": "manifest-full.csv new LOD rows store material_names in slot order, LOD0 rows sorted",
+   "detail": "All 8,530 rows' material-name multisets and material counts match the actual scene. Baseline/LOD0 rows sort the names; new LOD1/LOD2 rows keep slot order. Affected new multi-material rows: 245 of 255 (lower 238/244, middle 1/4, upper 6/7). No material assignment or scene slot order changed. README/REPORT do not describe this per-row ordering convention.",
+   "evidence": [
+    "work/fullset/qa/data/analysis_lower.json (manifest_new_lod_material_names_unsorted=238)",
+    "work/fullset/qa/data/analysis_middle.json (1)",
+    "work/fullset/qa/data/analysis_upper.json (6)",
+    "work/fullset/qa/data/analysis_lower.json (manifest.rows_match_scene)"
+   ],
+   "recommendation": "No rebuild needed; if manifests are regenerated, either sort new rows too or document slot order."
+  }
+ ],
+ "follow_ups": [
+  {
+   "id": "U1",
+   "title": "Refresh the QA placeholder after this review",
+   "detail": "deliverables/fullset/data/qa-status.json (and the page #qa section, README/REPORT QA wording, data/fullset.json) currently say independent QA has not run and QA is pending. The lead explicitly reserved this refresh for the page owner after the QA verdict; it is not counted as a QA failure here. Updating it changes index.html/data/docs and therefore the recorded byte counts and SHA-256 values in README/REPORT/data; the page task must regenerate and re-verify."
+  },
+  {
+   "id": "U2",
+   "title": "Lower work README is stale (lead acknowledged)",
+   "detail": "work/fullset/lower/README.md predates the final lower deliverables; the lower stats-full.json and lod-report-full.json are authoritative. Lower has no owner-side independent_validate script; this QA independently reopened and checked it (184/184 scripted checks). Not a user-facing defect."
+  }
+ ],
+ "accepted_deviations_checked": [
+  "middle (10) and upper (24) LOD1 objects used a vertex_group-weighted Decimate bbox-protection retry after all standard ratios failed; lower and all LOD2 did not. Verified the reported entries exist and that every new LOD still obeys tri caps, bbox drift, materials/UV/normals, matrices and collections.",
+  "middle TER normals were flipped in memory for renders only; base/full .blend mesh data and materials are unchanged (the QA base mesh comparison found no geometry/material/topology changes).",
+  "full-set colour stills use clay_studio matcap + OBJECT colour instead of the STYLE studio-light suggestion; documented in art README and page limits.",
+  "orbit AA: lower 8 AA; middle/upper FXAA (Lead time-control override, recorded in render_orbit.py and orbit-params.json).",
+  "upper orbit radius 2100 instead of the STYLE suggestion 2400; recorded in orbit README/params; media checks pass.",
+  "hero/orbit white renders hide VEG/PROP (matching the approved sample); full-set views include all LOD0. Independent category counts: white-eligible 2,897/1,123/2,246 and full-set LOD0 non-EXC 5,575/2,917/3,328; render scripts read.",
+  "lower had no owner-side independent_validate script; this QA covers lower independently. The lower work README is stale; deliverables are authoritative.",
+  "data/qa-status.json is intentionally the page task's pending placeholder (not a claim of QA pass)."
+ ],
+ "methodology_notes": [
+  "Every base and full .blend was reopened in its own fresh Blender 4.0.2 process through work/fullset/qa/run_blender.sh, which holds /tmp/cuhksz-campus3d-blender.lock and waits for pgrep -x blender before exec; dumps are QA-written (dump_scene.py), not owner snapshots.",
+  "Base LOD0 geometry/topology/UV/material-index/vertex-coord hashes, object props (except the two triage fields), transforms, collections, materials, nodes and packed image bytes match the base. 2 lower and 132 middle base mesh corner-normal digests differed; raw-array re-checks showed this is non-deterministic Blender recalculation across reopens (base reopened twice differs by up to 2.05e-4 component-wise for Mesh233) while all hard geometry hashes are identical; evidence/normals-noise.json.",
+  "Coverage was recomputed from counted triangles: sum LOD0 counted tris of non-EXC assets with a LOD1 / sum of all non-EXC LOD0 counted tris = 99.1759% / 99.7930% / 99.9400%. LOD2 target coverage is 100% / 88.2162% / 100%; the middle 8 LOD2 misses are documented and are not a SPEC gate (only LOD1 coverage has a 99% gate).",
+  "Stats substitution ratios include the preserved old LOD1s (numerator all LOD1 counted tris / denominator LOD0 tris of all assets with a LOD1); QA initially derived a new-only formula and corrected to the reporter definition; after that the reported 0.49989306 / 0.24984979 etc. match the scene.",
+  "LOD2-from-LOD0: build_fullset_lods.py copies the LOD0 group object (ob0.copy()) for both levels; independently, the per-asset LOD2/LOD1 counted tri ratio has median exactly 0.5 for all 615 new LOD2 targets that also have LOD1, consistent with 0.25/0.5.",
+  "The chosen ratio_parameter per object is build-time metadata; QA checked the allowed ratio sets, distribution sums and the final actual tri caps, not a re-derivation of each chosen parameter.",
+  "Visual/aesthetic judgement was limited to the inspector contact sheets (work/fullset/art/contact-sheet.png and art/orbits/contact-sheet.png) plus OCR of the hero/cover/poster titles; this is not a fresh design critique. Static title numbers from OCR match stats and contain no SPEC target numbers.",
+  "Random samples: 12 new LOD + 10 LOD0 + 6 old LOD objects per campus (seed 20261223) in addition to exhaustive checks over all objects/rows."
+ ],
+ "limitations": [
+  "QA did not re-render stills/orbits; it re-inspected the delivered PNG/MP4 files and media metadata and read the render scripts/params.",
+  "QA did not audit the owners' process history (staging workflow, historical single-Blender enforcement) beyond the final files, logs and the QA's own locked, serial Blender runs.",
+  "No runtime performance benchmark was performed or claimed; this QA makes no speed-up claim.",
+  "QA did not edit deliverables. Post-QA refresh of the QA placeholder (U1) belongs to the page owner/lead.",
+  "Visual acceptance of the Atlas style remains a human/design judgement; the images are technically valid and consistent with the documented deviations."
+ ],
+ "commands": [
+  "cd /home/april/repo/projects/cuhksz-campus3d-optimization",
+  "sha256sum -c work/fullset/baseline.sha256",
+  "sha256sum -c work/standard/source.sha256",
+  "python3 work/fullset/qa/check_files.py --out work/fullset/qa/data/files.json",
+  "bash work/fullset/qa/run_blender.sh -b deliverables/lower-campus/Lower_Campus.blend --factory-startup --python-exit-code 1 --python work/fullset/qa/dump_scene.py -- --label base-lower --out work/fullset/qa/data/base_lower.json",
+  "bash work/fullset/qa/dump_all.sh  # serial: full lower, base middle, full middle, base upper, full upper (each run_blender.sh locked)",
+  "python3 work/fullset/qa/analyze_scene.py --campus lower --files work/fullset/qa/data/files.json --out work/fullset/qa/data/analysis_lower.json",
+  "python3 work/fullset/qa/analyze_scene.py --campus middle --files work/fullset/qa/data/files.json --out work/fullset/qa/data/analysis_middle.json",
+  "python3 work/fullset/qa/analyze_scene.py --campus upper --files work/fullset/qa/data/files.json --out work/fullset/qa/data/analysis_upper.json",
+  "python3 work/fullset/qa/verify_media_qa.py --out work/fullset/qa/data/media-check.json",
+  "PROFILE=$(mktemp -d /tmp/qa-chrome-XXXXXX); timeout 90 google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --disable-extensions --allow-file-access-from-files --user-data-dir=\"$PROFILE\" --virtual-time-budget=25000 --dump-dom \"file:///home/april/repo/projects/cuhksz-campus3d-optimization/deliverables/fullset/index.html?selftest=1\" > work/fullset/qa/tmp/fullset_dom.html; rm -rf \"$PROFILE\"",
+  "PROFILE=$(mktemp -d /tmp/qa-chrome-XXXXXX); timeout 90 google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --disable-extensions --allow-file-access-from-files --user-data-dir=\"$PROFILE\" --virtual-time-budget=15000 --dump-dom \"file:///home/april/repo/projects/cuhksz-campus3d-optimization/deliverables/campus-standard/results.html?selftest=1\" > work/fullset/qa/tmp/results_dom.html; rm -rf \"$PROFILE\"",
+  "python3 work/fullset/qa/verify_page_docs_qa.py --out work/fullset/qa/data/page-check.json",
+  "cd /home/april/repo && connectors/ocr-cli/ocr-cli projects/cuhksz-campus3d-optimization/deliverables/fullset/media/lower-hero.png projects/cuhksz-campus3d-optimization/deliverables/fullset/media/middle-hero.png projects/cuhksz-campus3d-optimization/deliverables/fullset/media/upper-hero.png projects/cuhksz-campus3d-optimization/deliverables/fullset/media/cover.png projects/cuhksz-campus3d-optimization/deliverables/fullset/media/lower-orbit-poster.png projects/cuhksz-campus3d-optimization/deliverables/fullset/media/middle-orbit-poster.png projects/cuhksz-campus3d-optimization/deliverables/fullset/media/upper-orbit-poster.png --min-score 0.4 --out projects/cuhksz-campus3d-optimization/work/fullset/qa/tmp/ocr_media.txt",
+  "ffmpeg -v error -nostdin -y -i deliverables/fullset/media/lower-orbit.mp4 -vf \"select=eq(n\\,60)\" -frames:v 1 work/fullset/qa/tmp/orbit_frames/lower-60.png  (same for n=0,120,180,239 and middle/upper; evidence/orbit-motion.json)",
+  "bash work/fullset/qa/run_blender.sh -b <base or full blend> --factory-startup --python-exit-code 1 --python work/fullset/qa/dump_normals.py -- --meshes '<affected mesh names>' --out-dir work/fullset/qa/tmp/normals_<tag>  (evidence/normals-noise.json)",
+  "python3 work/fullset/qa/build_qa_json.py --out work/fullset/qa/qa.json"
+ ],
+ "deliverable_edits_by_qa": [],
+ "environment": {
+  "blender": "Blender 4.0.2",
+  "ffprobe": "ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers",
+  "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "chrome": "Google Chrome 155.0.8059.39",
+  "python": "Python 3.12.3",
+  "node": "v24.24.0",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "cpu_count": 16,
+  "generated_at": "2026-12-23T05:25:32+0800"
+ },
+ "evidence_files": {
+  "qa_md": "work/fullset/qa/QA.md",
+  "files": "work/fullset/qa/data/files.json",
+  "analyses": [
+   "work/fullset/qa/data/analysis_lower.json",
+   "work/fullset/qa/data/analysis_middle.json",
+   "work/fullset/qa/data/analysis_upper.json"
+  ],
+  "media_check": "work/fullset/qa/data/media-check.json",
+  "page_check": "work/fullset/qa/data/page-check.json",
+  "snapshots": [
+   "work/fullset/qa/data/base_lower.json",
+   "work/fullset/qa/data/base_middle.json",
+   "work/fullset/qa/data/base_upper.json",
+   "work/fullset/qa/data/full_lower.json",
+   "work/fullset/qa/data/full_middle.json",
+   "work/fullset/qa/data/full_upper.json"
+  ],
+  "fullset_selftest_dom": "work/fullset/qa/evidence/fullset_selftest_dom.html",
+  "results_selftest_dom": "work/fullset/qa/evidence/results_selftest_dom.html",
+  "ocr_media": "work/fullset/qa/evidence/ocr_media.txt",
+  "normals_noise": "work/fullset/qa/evidence/normals-noise.json",
+  "orbit_motion": "work/fullset/qa/evidence/orbit-motion.json",
+  "environment": "work/fullset/qa/evidence/environment.json",
+  "logs": "work/fullset/qa/logs/"
+ }
+}

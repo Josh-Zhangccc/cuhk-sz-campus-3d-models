@@ -1,0 +1,2872 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080f19">
+  <title>三院全量优化 + Atlas · CUHK-SZ 校园 3D 资产</title>
+  <meta name="description" content="CUHK-SZ 校园 3D 资产全量 LOD 优化与 Fullset Atlas：三院主视觉、10 秒 360° 环绕、全量彩色视图与离线文件账本。">
+  <style>
+/* ==========================================================================
+   Fullset Atlas · atlas.css
+   CUHK-SZ campus 3D fullset (2026-12-23)
+   Offline design system: no imports, no remote fonts/images, local stacks only.
+   Tokens + components for deliverables/fullset/index.html. Embed inline in the
+   final single-file page; keep this file as the source of truth.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* ink + surfaces */
+  --ink-950: #050a11;
+  --ink-900: #080f19;
+  --ink-850: #0a111b;
+  --ink-800: #0d1926;
+  --ink-750: #101e2e;
+  --panel: #0f1b2a;
+  --panel-soft: rgba(11, 22, 36, .72);
+
+  /* hairlines */
+  --line: rgba(158, 177, 198, .16);
+  --line-strong: rgba(158, 177, 198, .30);
+  --line-faint: rgba(158, 177, 198, .09);
+
+  /* type */
+  --text: #eef3f8;
+  --text-soft: #c8d5e4;
+  --muted: #9cafc4;
+  --dim: #6e8297;
+
+  /* signal colours */
+  --teal: #7ed5c1;
+  --teal-baked: #6fd3c0;
+  --teal-ink: #04151a;
+  --amber: #f0c259;
+  --rose: #ef927e;
+
+  /* type stacks */
+  --serif: "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+  --sans: "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --latin: "Space Grotesk", "Aptos", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* dimensions */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --wrap: 1240px;
+  --wrap-wide: 1400px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --topbar-h: 64px;
+
+  /* grain (data URI is local/inline; allowed offline) */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--topbar-h) + 18px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 640px at 84% -8%, rgba(28, 64, 82, .50), transparent 62%),
+    radial-gradient(900px 720px at -10% 22%, rgba(20, 44, 66, .36), transparent 66%),
+    var(--ink-900);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--grain);
+  background-size: 180px 180px;
+  opacity: .13;
+  mix-blend-mode: soft-light;
+}
+
+main, footer { position: relative; z-index: 1; }
+
+img, video, svg { display: block; max-width: 100%; }
+img { height: auto; }
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+h1, h2 {
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: .005em;
+}
+
+h2 { font-size: clamp(30px, 3.6vw, 48px); line-height: 1.22; }
+h3 { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.35; }
+
+p { margin: 0 0 1em; text-wrap: pretty; }
+dd { margin: 0; }
+
+a {
+  color: var(--teal);
+  text-decoration-thickness: .08em;
+  text-underline-offset: .22em;
+}
+a:hover { color: #a9e8dc; }
+
+strong, b { font-weight: 600; color: var(--text); }
+em { font-style: normal; }
+
+code, .mono {
+  font-family: var(--mono);
+  font-size: .92em;
+  color: #b9d3e8;
+}
+
+::selection { background: rgba(126, 213, 193, .26); color: #fff; }
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+hr { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+.wrap { width: min(var(--wrap), 92vw); margin-inline: auto; }
+.wrap-wide { width: min(var(--wrap-wide), 94vw); margin-inline: auto; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px; left: 10px;
+  z-index: 1000;
+  transform: translateY(-160%);
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--ink-850);
+  color: var(--text);
+  font-size: 13px;
+  text-decoration: none;
+  transition: transform .18s ease;
+}
+.skip-link:focus { transform: none; }
+
+.small { color: var(--muted); font-size: 13px; }
+.muted { color: var(--muted); }
+.dim { color: var(--dim); }
+.num { font-family: var(--latin); font-variant-numeric: tabular-nums; letter-spacing: -.015em; }
+
+/* --------------------------------------------------------------------------
+   Type helpers
+   -------------------------------------------------------------------------- */
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  color: var(--teal);
+  font-family: var(--latin);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+.kicker::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  flex: none;
+  background: currentColor;
+  opacity: .85;
+}
+
+.lead {
+  max-width: 68ch;
+  color: var(--text-soft);
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.78;
+}
+.lead strong { color: #fff; }
+
+.rule { height: 1px; background: var(--line); border: 0; }
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 10px 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(9, 18, 30, .55);
+  color: var(--text-soft);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: .03em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+.btn:hover {
+  border-color: rgba(126, 213, 193, .6);
+  background: rgba(126, 213, 193, .07);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+.btn--primary {
+  border-color: transparent;
+  background: var(--teal);
+  color: var(--teal-ink);
+  font-weight: 700;
+}
+.btn--primary:hover {
+  background: #9be3d4;
+  color: var(--teal-ink);
+}
+.btn__arrow { font-family: var(--latin); font-weight: 500; }
+
+/* --------------------------------------------------------------------------
+   Top bar / navigation / scroll progress
+   -------------------------------------------------------------------------- */
+
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 95;
+  width: 100%;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--teal), rgba(126, 213, 193, .18));
+  opacity: .9;
+  pointer-events: none;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  background: rgba(6, 12, 21, .82);
+  border-bottom: 1px solid rgba(158, 177, 198, .12);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .topbar { background: rgba(6, 12, 21, .97); }
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: var(--topbar-h);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  color: var(--text-soft);
+  text-decoration: none;
+}
+.brand:hover { color: var(--text); }
+
+.brandmark {
+  display: inline-grid;
+  grid-template-columns: repeat(3, 2px);
+  align-items: end;
+  gap: 2px;
+  width: 10px;
+  height: 16px;
+}
+.brandmark i { display: block; width: 2px; border-radius: 1px; background: var(--teal); opacity: .9; }
+.brandmark i:nth-child(1) { height: 8px; }
+.brandmark i:nth-child(2) { height: 15px; }
+.brandmark i:nth-child(3) { height: 11px; }
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--latin);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.brand__text em {
+  margin-top: 3px;
+  color: var(--dim);
+  font-family: var(--sans);
+  font-size: 9.5px;
+  font-weight: 400;
+  letter-spacing: .2em;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.site-nav a {
+  position: relative;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: .02em;
+  text-decoration: none;
+  transition: color .16s ease, background .16s ease;
+}
+.site-nav a:hover { color: var(--text); background: rgba(158, 177, 198, .07); }
+.site-nav a[aria-current="true"] { color: var(--teal); background: rgba(126, 213, 193, .08); }
+.site-nav .site-nav__cta {
+  margin-left: 6px;
+  border: 1px solid var(--line-strong);
+  color: var(--text-soft);
+  padding-inline: 15px;
+}
+.site-nav .site-nav__cta:hover { border-color: rgba(126, 213, 193, .55); color: var(--text); }
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(8, 15, 25, .5);
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.nav-toggle__bars {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 16px;
+}
+.nav-toggle__bars::before,
+.nav-toggle__bars::after {
+  content: "";
+  display: block;
+  height: 1px;
+  background: currentColor;
+  transition: transform .2s ease;
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars::before { transform: translateY(2.5px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars::after { transform: translateY(-2.5px) rotate(-45deg); }
+
+/* --------------------------------------------------------------------------
+   Opener (cover / hero)
+   -------------------------------------------------------------------------- */
+
+.opener {
+  position: relative;
+  overflow: clip;
+  padding: clamp(44px, 6vw, 88px) 0 clamp(30px, 4vw, 44px);
+  isolation: isolate;
+}
+.opener::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(158, 177, 198, .055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(158, 177, 198, .04) 1px, transparent 1px);
+  background-size: clamp(84px, 8vw, 138px) clamp(84px, 8vw, 138px);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .55), transparent 72%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .55), transparent 72%);
+  opacity: .7;
+}
+
+.opener__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(330px, .84fr);
+  align-items: center;
+  gap: clamp(28px, 4.6vw, 66px);
+}
+
+.opener__copy { min-width: 0; }
+
+.opener__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(46px, 6.4vw, 94px);
+  line-height: 1.02;
+  letter-spacing: .01em;
+}
+.opener__title-zh { display: block; }
+.opener__title-en {
+  display: flex;
+  align-items: baseline;
+  gap: .16em;
+  margin-top: .12em;
+  font-family: var(--latin);
+  font-weight: 300;
+  font-size: clamp(38px, 4.7vw, 70px);
+  line-height: 1.05;
+  letter-spacing: -.045em;
+  color: var(--text);
+}
+.opener__title-en .plus { color: var(--teal); font-weight: 400; }
+
+.opener__lead {
+  max-width: 64ch;
+  margin: clamp(18px, 2.4vw, 30px) 0 0;
+  color: var(--text-soft);
+  font-size: clamp(15.5px, 1.3vw, 18px);
+  line-height: 1.8;
+}
+.opener__lead strong { color: #fff; }
+
+.opener__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: clamp(22px, 2.6vw, 32px);
+}
+
+.opener__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--dim);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+.opener__meta li + li::before { content: "/"; margin-right: 14px; color: var(--line-strong); }
+
+.opener__ledger { margin-top: 2px; }
+.opener__ledger .ledger__item { padding: clamp(16px, 1.9vw, 24px) clamp(14px, 1.8vw, 22px); }
+.opener__ledger .ledger__value { font-size: clamp(30px, 3.4vw, 44px); }
+
+.opener__cover { margin-top: clamp(34px, 4.6vw, 58px); }
+
+/* --------------------------------------------------------------------------
+   Plate (figure / media frame)
+   -------------------------------------------------------------------------- */
+
+.plate {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, rgba(14, 26, 42, .92), rgba(8, 16, 27, .94));
+  box-shadow: 0 34px 90px -64px rgba(0, 0, 0, .65);
+}
+.plate--hero { border-radius: calc(var(--r-lg) + 2px); }
+
+.plate__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  min-height: 42px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(6, 12, 21, .42);
+}
+.plate__head .mono { color: var(--dim); font-size: 11px; }
+
+.plate-label {
+  color: var(--teal);
+  font-family: var(--latin);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .17em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.plate__media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #070f19;
+  color: inherit;
+  text-decoration: none;
+}
+.plate__media img {
+  width: 100%;
+  height: auto;
+  transition: transform .7s cubic-bezier(.22, 1, .36, 1), filter .45s ease;
+}
+.plate__media:hover img { transform: scale(1.012); filter: brightness(1.04); }
+.plate__media::before,
+.plate__media::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  width: 18px;
+  height: 18px;
+  border: 0 solid rgba(126, 213, 193, .58);
+  opacity: .8;
+  pointer-events: none;
+}
+.plate__media::before { top: 12px; left: 12px; border-top-width: 1px; border-left-width: 1px; }
+.plate__media::after { right: 12px; bottom: 12px; border-right-width: 1px; border-bottom-width: 1px; }
+
+.plate figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.plate figcaption p { margin: 0; }
+.plate figcaption b { color: var(--text-soft); font-weight: 600; }
+.plate figcaption a { color: var(--teal); text-decoration: none; }
+.plate figcaption a:hover { text-decoration: underline; }
+
+/* --------------------------------------------------------------------------
+   Ledger (numeric rail)
+   -------------------------------------------------------------------------- */
+
+.ledger {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.ledger--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ledger--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.ledger__item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(16px, 2vw, 24px) clamp(14px, 1.9vw, 22px) clamp(14px, 1.7vw, 20px);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.ledger__value {
+  order: 1;
+  display: block;
+  margin: 0;
+  color: var(--text);
+  font-family: var(--latin);
+  font-size: clamp(28px, 3.3vw, 46px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums;
+}
+.ledger__value--accent { color: var(--teal); }
+.ledger__label {
+  order: 2;
+  display: block;
+  margin-top: 11px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.ledger__sub {
+  order: 3;
+  display: block;
+  margin-top: 4px;
+  color: var(--dim);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.ledger__value .unit {
+  margin-left: .12em;
+  color: var(--teal);
+  font-size: .52em;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Method band (three principles)
+   -------------------------------------------------------------------------- */
+
+.method {
+  padding: clamp(46px, 6vw, 82px) 0 clamp(42px, 5.5vw, 72px);
+  border-top: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(11, 23, 37, .42), rgba(8, 15, 25, 0));
+}
+.method__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  margin-bottom: clamp(26px, 3.4vw, 44px);
+}
+.method__title {
+  max-width: 30ch;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.method__head .kicker { margin-bottom: 12px; }
+.method__note {
+  max-width: 38ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
+.method__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.method__item {
+  min-width: 0;
+  padding: clamp(20px, 2.6vw, 32px) clamp(18px, 2.8vw, 38px) clamp(22px, 2.8vw, 34px);
+  border-left: 1px solid var(--line);
+}
+.method__item:first-child { border-left: 0; padding-left: 0; }
+.method__item:last-child { padding-right: 0; }
+.method__num {
+  color: var(--teal);
+  font-family: var(--latin);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .16em;
+}
+.method__item h3 {
+  margin: 14px 0 10px;
+  font-family: var(--serif);
+  font-size: clamp(20px, 2vw, 27px);
+  font-weight: 700;
+}
+.method__item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+
+/* --------------------------------------------------------------------------
+   Campus chapters
+   -------------------------------------------------------------------------- */
+
+.campus {
+  position: relative;
+  padding: clamp(58px, 7.5vw, 106px) 0;
+  border-top: 1px solid var(--line);
+}
+
+.chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 160px) minmax(0, 1fr);
+  gap: clamp(16px, 4vw, 58px);
+  align-items: start;
+  margin-bottom: clamp(26px, 3.6vw, 42px);
+}
+.chapter__index {
+  color: rgba(126, 213, 193, .27);
+  font-family: var(--latin);
+  font-size: clamp(48px, 7vw, 98px);
+  font-weight: 300;
+  line-height: .9;
+  letter-spacing: -.055em;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+.chapter__title { min-width: 0; }
+.chapter__title .kicker { margin-bottom: 14px; }
+.chapter h2 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .1em .32em;
+  margin: 0;
+  font-size: clamp(38px, 4.7vw, 66px);
+  line-height: 1.06;
+}
+.chapter h2 .en {
+  color: var(--text-soft);
+  font-family: var(--latin);
+  font-size: .55em;
+  font-weight: 300;
+  letter-spacing: -.03em;
+  line-height: 1.1;
+}
+.chapter__lead {
+  max-width: 72ch;
+  margin: 18px 0 0;
+  color: var(--text-soft);
+  font-size: clamp(15px, 1.2vw, 16.5px);
+  line-height: 1.8;
+}
+
+.campus .ledger { margin-top: 18px; }
+.campus .media-pair { margin-top: clamp(18px, 2.2vw, 26px); }
+
+/* --------------------------------------------------------------------------
+   Media pair (orbit video + fullset colour view)
+   -------------------------------------------------------------------------- */
+
+.media-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(16px, 2vw, 26px);
+}
+.media-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+}
+.media-card figcaption { display: block; }
+.media-card figcaption .legend { margin-top: 9px; }
+
+.video-wrap {
+  position: relative;
+  overflow: hidden;
+  background: #060c15;
+}
+.video-wrap video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: cover;
+  background: #060c15;
+}
+.video-wrap video:focus-visible { outline-offset: -4px; }
+
+.video-play {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .26);
+  border-radius: 50%;
+  background: rgba(5, 12, 20, .62);
+  color: var(--text);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: opacity .22s ease, transform .22s ease, background .22s ease, border-color .22s ease;
+}
+.js .video-play { display: grid; }
+.video-play:hover {
+  border-color: rgba(126, 213, 193, .6);
+  background: rgba(10, 22, 34, .84);
+}
+.video-play::before {
+  content: "";
+  display: block;
+  width: 0;
+  height: 0;
+  margin-left: 5px;
+  border-top: 11px solid transparent;
+  border-bottom: 11px solid transparent;
+  border-left: 17px solid currentColor;
+}
+.video-play.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(.92);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+.legend li { display: inline-flex; align-items: center; gap: 6px; }
+.legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 2px;
+  background: var(--swatch, #ccc);
+}
+.swatch--bld { --swatch: #e3d9c7; }
+.swatch--veg { --swatch: #7f9776; }
+.swatch--rd { --swatch: #454d56; }
+.swatch--ter { --swatch: #c7bdab; }
+.swatch--prop { --swatch: #b28e5e; }
+
+/* --------------------------------------------------------------------------
+   Sections + section head
+   -------------------------------------------------------------------------- */
+
+.section {
+  padding: clamp(64px, 8vw, 118px) 0;
+  border-top: 1px solid var(--line);
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(280px, .92fr);
+  align-items: end;
+  gap: clamp(20px, 4vw, 64px);
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+.section-head .kicker { margin-bottom: 16px; }
+.section-head h2 { margin: 0; }
+.section-head .lead { margin: 0; font-size: clamp(15px, 1.2vw, 16.5px); }
+
+.section--limits .kicker { color: var(--amber); }
+.section--limits .kicker::before { background: currentColor; }
+
+/* --------------------------------------------------------------------------
+   Count transition
+   -------------------------------------------------------------------------- */
+
+.count-transition {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.18fr);
+  align-items: end;
+  gap: clamp(14px, 3vw, 38px);
+  margin-bottom: 22px;
+  padding: clamp(22px, 3vw, 34px) clamp(20px, 3vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background:
+    radial-gradient(80% 130% at 92% 0%, rgba(32, 84, 96, .26), transparent 62%),
+    linear-gradient(120deg, rgba(16, 31, 49, .86), rgba(8, 16, 28, .72));
+}
+.ct__label {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-family: var(--latin);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.ct__value {
+  display: block;
+  color: var(--text);
+  font-family: var(--latin);
+  font-size: clamp(36px, 4.8vw, 62px);
+  font-weight: 500;
+  line-height: .95;
+  letter-spacing: -.045em;
+  font-variant-numeric: tabular-nums;
+}
+.ct__value--accent { color: var(--teal); }
+.ct__sub { display: block; margin-top: 10px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.ct__arrow {
+  align-self: center;
+  padding-bottom: 6px;
+  color: var(--dim);
+  font-family: var(--latin);
+  font-size: clamp(24px, 3vw, 38px);
+  line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Tables
+   -------------------------------------------------------------------------- */
+
+.table-card {
+  overflow: hidden;
+  margin-top: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--panel-soft);
+}
+.table-card:first-of-type { margin-top: 0; }
+
+.table-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(6, 12, 21, .32);
+}
+.table-card__title {
+  color: var(--text-soft);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.table-card__meta { color: var(--dim); font-size: 11.5px; }
+
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-scroll:focus-visible { outline-offset: -3px; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.table-scroll table { min-width: 880px; }
+.table-card--files .table-scroll table { min-width: 760px; }
+
+th, td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line-faint);
+  text-align: left;
+  vertical-align: top;
+}
+thead th {
+  color: var(--muted);
+  font-family: var(--latin);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: rgba(5, 11, 19, .36);
+}
+tbody th { color: var(--text); font-weight: 500; white-space: nowrap; }
+tbody td { color: var(--text-soft); }
+td.num, th.num { white-space: nowrap; font-family: var(--latin); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+td.num { color: var(--text); }
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: rgba(126, 213, 193, .035); }
+tr.total-row th, tr.total-row td {
+  border-top: 1px solid var(--line-strong);
+  background: rgba(126, 213, 193, .04);
+  color: var(--text);
+  font-weight: 600;
+}
+.cell-sub { display: block; margin-top: 2px; color: var(--dim); font-size: 11px; line-height: 1.45; }
+.cell-arrow { margin: 0 4px; color: var(--dim); }
+
+.table-note {
+  padding: 11px 18px;
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+  font-size: 11.5px;
+  line-height: 1.65;
+}
+
+/* --------------------------------------------------------------------------
+   Callouts / policy / details
+   -------------------------------------------------------------------------- */
+
+.callout-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 20px);
+  margin-top: clamp(18px, 2.4vw, 26px);
+}
+
+.callout {
+  position: relative;
+  padding: 20px 22px 20px 24px;
+  border: 1px solid rgba(126, 213, 193, .28);
+  border-left: 3px solid var(--teal);
+  border-radius: var(--r-md);
+  background: linear-gradient(120deg, rgba(126, 213, 193, .08), rgba(126, 213, 193, .02));
+}
+.callout--warn {
+  border-color: rgba(240, 194, 89, .28);
+  border-left-color: var(--amber);
+  background: linear-gradient(120deg, rgba(240, 194, 89, .065), rgba(240, 194, 89, .012));
+}
+.callout__label {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--teal);
+  font-family: var(--latin);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.callout--warn .callout__label { color: var(--amber); }
+.callout p { margin: 0; color: var(--text-soft); font-size: 13.5px; line-height: 1.8; }
+.callout p + p { margin-top: 8px; }
+.callout code { color: #c7e6dd; }
+
+.policy {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: clamp(20px, 2.6vw, 28px) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.policy__item {
+  min-width: 0;
+  padding: clamp(18px, 2.4vw, 28px) clamp(16px, 2.4vw, 30px);
+  border-left: 1px solid var(--line);
+}
+.policy__item:first-child { border-left: 0; padding-left: 0; }
+.policy__item:last-child { padding-right: 0; }
+.policy__num {
+  color: var(--teal);
+  font-family: var(--latin);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: .16em;
+}
+.policy__item h3 {
+  margin: 12px 0 8px;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+.policy__item p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.75; }
+
+details.tech {
+  margin-top: clamp(18px, 2.4vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: rgba(11, 22, 36, .5);
+}
+details.tech summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  color: var(--text-soft);
+  font-size: 13.5px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+details.tech summary::-webkit-details-marker { display: none; }
+details.tech summary::after {
+  content: "+";
+  color: var(--teal);
+  font-family: var(--latin);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+}
+details.tech[open] summary::after { content: "−"; }
+.tech__body { padding: 0 18px 18px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+.tech__body ul { margin: 8px 0 0; padding-left: 19px; }
+.tech__body li { margin: 7px 0; }
+.tech__body strong { color: var(--text-soft); }
+
+/* --------------------------------------------------------------------------
+   Limits
+   -------------------------------------------------------------------------- */
+
+.limit-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(26px, 4vw, 64px);
+  row-gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.limit-list li {
+  position: relative;
+  padding: 19px 0 19px 18px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-soft);
+  font-size: 13.5px;
+  line-height: 1.78;
+}
+.limit-list li::before {
+  content: "";
+  position: absolute;
+  top: 27px;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--teal);
+  opacity: .75;
+}
+.limit-list b { display: block; margin-bottom: 3px; color: var(--text); font-weight: 600; }
+.limit-list code { color: #c7e6dd; }
+
+.limits__note {
+  margin: 18px 0 0;
+  color: var(--dim);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+/* --------------------------------------------------------------------------
+   Files
+   -------------------------------------------------------------------------- */
+
+.file-groups { display: grid; gap: 18px; }
+.file-groups--campus {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 18px;
+}
+
+.file-group {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--panel-soft);
+}
+.file-group__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(6, 12, 21, .30);
+}
+.file-group__head h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 700;
+}
+.file-group__head .mono { color: var(--dim); font-size: 10.5px; }
+/* Campus cards always stack title + path, so the three cards' headers stay
+   aligned even when "Middle Campus" + path would wrap at 3 columns. */
+.file-groups--campus .file-group__head {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.file-list { margin: 0; padding: 0; list-style: none; }
+.file-row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 18px;
+  border-bottom: 1px solid var(--line-faint);
+  color: var(--text-soft);
+  font-size: 12.5px;
+  text-decoration: none;
+  transition: background .15s ease;
+}
+.file-row:last-child { border-bottom: 0; }
+.file-row:hover { background: rgba(126, 213, 193, .05); color: var(--text); }
+.file-row__kind {
+  display: inline-block;
+  width: 72px;
+  padding: 2px 6px;
+  border: 1px solid rgba(126, 213, 193, .28);
+  border-radius: 999px;
+  color: var(--teal);
+  font-family: var(--latin);
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: .11em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.file-row__name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: #c4d5e5;
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+.file-row__arrow {
+  color: var(--dim);
+  font-family: var(--latin);
+  font-size: 14px;
+  transition: color .15s ease, transform .15s ease;
+}
+.file-row:hover .file-row__arrow { color: var(--teal); transform: translate(2px, -2px); }
+
+.media-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  padding: 16px 18px 18px;
+}
+.media-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(6, 12, 21, .30);
+  color: var(--text-soft);
+  text-decoration: none;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.media-link:hover {
+  border-color: rgba(126, 213, 193, .45);
+  background: rgba(126, 213, 193, .045);
+  color: var(--text);
+}
+.media-link__text { min-width: 0; }
+.media-link__kind {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--teal);
+  font-family: var(--latin);
+  font-size: 9px;
+  letter-spacing: .12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.media-link__name {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+.media-link__arrow { flex: none; color: var(--dim); font-family: var(--latin); font-size: 13px; }
+.media-link:hover .media-link__arrow { color: var(--teal); }
+
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+
+.footer {
+  padding: clamp(30px, 4vw, 46px) 0 46px;
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.footer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  align-items: start;
+  gap: 26px;
+}
+.footer__brand {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-family: var(--latin);
+  font-size: 10.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.footer p { margin: 6px 0; }
+.footer a { color: var(--muted); text-decoration: none; }
+.footer a:hover { color: var(--teal); }
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 18px;
+  font-size: 12px;
+}
+.footer code { color: var(--muted); }
+
+/* --------------------------------------------------------------------------
+   Lightbox (native dialog)
+   -------------------------------------------------------------------------- */
+
+.lightbox {
+  width: min(94vw, 1680px);
+  max-width: none;
+  max-height: 94vh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--text);
+  overflow: visible;
+}
+.lightbox::backdrop {
+  background: rgba(3, 8, 14, .92);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+.lightbox__frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: #050b13;
+  box-shadow: 0 50px 110px rgba(0, 0, 0, .65);
+}
+.lightbox__frame img {
+  width: auto;
+  max-width: 100%;
+  max-height: calc(94vh - 52px);
+  height: auto;
+  margin: 0 auto;
+}
+.lightbox__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  padding: 9px 14px 9px 18px;
+  border-top: 1px solid var(--line);
+  background: rgba(5, 11, 19, .92);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.lightbox__caption {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.lightbox__close {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(8, 15, 25, .8);
+  color: var(--text-soft);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.lightbox__close:hover { border-color: var(--line-strong); color: var(--text); }
+
+/* --------------------------------------------------------------------------
+   Reveal (progressive enhancement)
+   -------------------------------------------------------------------------- */
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .7s ease, transform .7s cubic-bezier(.22, 1, .36, 1);
+}
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1080px) {
+  .opener__grid { grid-template-columns: 1fr; max-width: 820px; margin-inline: 0; }
+  .opener__ledger { max-width: 620px; }
+  .file-groups--campus { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 960px) {
+  .section-head { grid-template-columns: 1fr; align-items: start; gap: 18px; }
+  .media-pair { grid-template-columns: 1fr; }
+  .method__grid { grid-template-columns: 1fr; }
+  .method__item { border-left: 0; padding: 22px 0; border-top: 1px solid var(--line); }
+  .method__item:first-child { border-top: 0; padding-top: 22px; }
+  .policy { grid-template-columns: 1fr; }
+  .policy__item { border-left: 0; padding: 20px 0; border-top: 1px solid var(--line); }
+  .policy__item:first-child { border-top: 0; padding-top: 20px; }
+  .callout-grid { grid-template-columns: 1fr; }
+  .limit-list { grid-template-columns: 1fr; }
+  .footer__grid { grid-template-columns: 1fr; }
+  .footer__links { justify-content: flex-start; }
+  .ledger--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  .media-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 860px) {
+  :root { --topbar-h: 60px; }
+  .topbar__inner { flex-wrap: wrap; padding: 0 0 8px; min-height: 58px; }
+  .brand__text em { display: none; }
+  .site-nav { flex-wrap: wrap; gap: 2px; padding-bottom: 2px; }
+  .js .nav-toggle { display: inline-flex; margin-left: auto; }
+  .js .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 5vw 16px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(6, 12, 21, .985);
+    box-shadow: 0 30px 50px -24px rgba(0, 0, 0, .85);
+  }
+  .js .site-nav.is-open { display: flex; }
+  .js .site-nav a { padding: 12px 10px; border-radius: 8px; }
+  .js .site-nav .site-nav__cta { margin: 8px 0 0; text-align: center; }
+}
+
+@media (max-width: 720px) {
+  .chapter { grid-template-columns: 1fr; gap: 8px; }
+  .chapter__index { font-size: 44px; line-height: 1; }
+  .chapter h2 .en { font-size: .5em; }
+  .count-transition { grid-template-columns: 1fr; gap: 18px; }
+  .ct__arrow { display: none; }
+  .plate figcaption { align-items: flex-start; }
+  .file-row { grid-template-columns: 62px minmax(0, 1fr) auto; gap: 10px; padding: 10px 14px; }
+  .file-row__kind { width: 62px; font-size: 8px; }
+  .media-links { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  body { font-size: 15.5px; }
+  .kicker { font-size: 10px; letter-spacing: .18em; }
+  .opener { padding-top: 34px; }
+  .opener__title { font-size: clamp(40px, 11.6vw, 58px); }
+  .opener__title-en { font-size: clamp(34px, 9vw, 46px); }
+  .opener__actions .btn { flex: 1 1 auto; }
+  .ledger--2, .opener__ledger { grid-template-columns: 1fr 1fr; }
+  .ledger__label { font-size: 11.5px; }
+  .ledger__sub { font-size: 10.5px; }
+  .chapter h2 { font-size: clamp(34px, 10vw, 46px); }
+  .plate__head { padding: 9px 14px; }
+  .plate figcaption { padding: 10px 14px; font-size: 12px; }
+  .file-group__head { padding: 12px 14px; }
+  .media-links { padding: 12px 14px 14px; }
+  .footer { padding-bottom: 34px; }
+  .lightbox__bar { padding: 8px 10px 8px 12px; }
+}
+
+@media (max-width: 380px) {
+  .ledger--4, .ledger--2 { grid-template-columns: 1fr; }
+  .brand__text { font-size: 9.5px; letter-spacing: .1em; }
+}
+
+/* --------------------------------------------------------------------------
+   Motion preferences
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js .reveal { opacity: 1; transform: none; }
+  .plate__media:hover img { transform: none; }
+}
+
+</style>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="atlas" data-selftest-required="top,lower,middle,upper,results,files,limits,qa" data-selftest-min-images="7">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar__inner wrap-wide">
+    <a class="brand" href="#top" aria-label="回到封面">
+      <span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand__text">CUHK-SZ · CAMPUS 3D ATLAS<em>三院全量优化</em></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span>目录</span><span class="nav-toggle__bars" aria-hidden="true"></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="页面目录" data-nav>
+      <a href="#top">总览</a>
+      <a href="#lower">下院</a>
+      <a href="#middle">中院</a>
+      <a href="#upper">上院</a>
+      <a href="#results">成果</a>
+      <a href="#files">文件</a>
+      <a href="#qa">QA</a>
+      <a class="site-nav__cta" href="#limits">限制 <span aria-hidden="true">↓</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ====================================================================
+       01 · OPENER
+       ==================================================================== -->
+  <section class="opener" id="top" aria-labelledby="page-title">
+    <div class="wrap-wide">
+      <div class="opener__grid">
+        <div class="opener__copy">
+          <p class="kicker">CUHK-SZ · CAMPUS 3D FULLSET ATLAS · 2026</p>
+          <h1 class="opener__title" id="page-title">
+            <span class="opener__title-zh">三院全量优化</span>
+            <span class="opener__title-en"><span class="plus">+</span> Atlas</span>
+          </h1>
+          <p class="opener__lead">
+            <strong>三院全量优化 + Atlas</strong>：11,892 件基础资产逐一过账——达到阈值的补
+            LOD1 / LOD2，未达标的写明理由；再用同一套白色模型语言，把三院主视觉、10 秒 360° 环绕、
+            全量彩色模型与文件账本，编成一册离线 Atlas。
+          </p>
+          <div class="opener__actions">
+            <a class="btn btn--primary" href="#lower">看三院图版 <span class="btn__arrow" aria-hidden="true">↓</span></a>
+            <a class="btn" href="#results">读优化账本</a>
+          </div>
+          <ul class="opener__meta" aria-label="范围">
+            <li>下院 · 中院 · 上院</li>
+            <li>12 个空间区</li>
+            <li>Blender 4.0.2 · 离线单页</li>
+          </ul>
+        </div>
+
+        <dl class="ledger ledger--2 opener__ledger" aria-label="全量优化概要">
+          <div class="ledger__item">
+            <dt class="ledger__label">基础资产（LOD0）</dt>
+            <dd class="ledger__value">11,892</dd>
+            <dd class="ledger__sub">三院逐件分诊，一件不漏</dd>
+          </div>
+          <div class="ledger__item">
+            <dt class="ledger__label">新增 LOD1</dt>
+            <dd class="ledger__value ledger__value--accent">5,250</dd>
+            <dd class="ledger__sub">含基线已有的 120 个，共 5,370</dd>
+          </div>
+          <div class="ledger__item">
+            <dt class="ledger__label">新增 LOD2</dt>
+            <dd class="ledger__value ledger__value--accent">616</dd>
+            <dd class="ledger__sub">含基线已有的 9 个，共 625</dd>
+          </div>
+          <div class="ledger__item">
+            <dt class="ledger__label">LOD1 覆盖（三角面口径）</dt>
+            <dd class="ledger__value">99.1759%</dd>
+            <dd class="ledger__sub">三院最低覆盖 · 不是运行时指标</dd>
+          </div>
+        </dl>
+      </div>
+
+      <figure class="plate opener__cover reveal">
+        <a class="plate__media" href="media/cover.png" data-lightbox data-caption="Fullset Atlas 组合封面">
+          <img src="media/cover.png" width="3600" height="1600"
+               alt="Fullset Atlas 组合封面：下院、中院与上院的白色模型沿对角方向层叠，标题为三院成册 Fullset Atlas。"
+               fetchpriority="high" decoding="async">
+        </a>
+        <figcaption>
+          <span><b>封面图版</b> · 三院组合封面，白色模型沿对角层叠；左侧标题、命题与真实合计数字已烘焙在图内，本页不再叠字。</span>
+          <span class="mono">3600 × 1600 · 2.25:1</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       02 · METHOD
+       ==================================================================== -->
+  <section class="method" aria-labelledby="method-title">
+    <div class="wrap">
+      <header class="method__head">
+        <div>
+          <p class="kicker">Method · 三条原则</p>
+          <h2 class="method__title" id="method-title">先把账算清，<br>再把三院编成一册。</h2>
+        </div>
+        <p class="method__note">只有能从报告里复查的数字，才会出现在这本图册里。</p>
+      </header>
+      <ol class="method__grid">
+        <li class="method__item reveal">
+          <span class="method__num">01</span>
+          <h3>全量分诊</h3>
+          <p>11,892 件 LOD0 一件不漏：达到门槛的成为 LOD 目标，过小的、EXC 的逐件写明跳过理由。</p>
+        </li>
+        <li class="method__item reveal">
+          <span class="method__num">02</span>
+          <h3>只加不减</h3>
+          <p>LOD0 的几何、材质与名称、既有 LOD1/LOD2 与基线交付物保持原样；LOD0 仅更新 <code>is_lod_target</code> / <code>lod_skip_reason</code> 两个分诊字段。新变体是额外隐藏对象，不替换任何已有资产。</p>
+        </li>
+        <li class="method__item reveal">
+          <span class="method__num">03</span>
+          <h3>共享优先</h3>
+          <p>同一网格被多个对象复用时只减面一次，LOD 对象共享结果网格；名称、矩阵、集合与对象级差异各自保留。本次共享网格少做 974 次减面（LOD1 643 / LOD2 331），最大一组 57 个实例。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       03 · LOWER
+       ==================================================================== -->
+  <section class="campus" id="lower" aria-labelledby="lower-title">
+    <div class="wrap-wide">
+      <header class="chapter reveal">
+        <div class="chapter__index" aria-hidden="true">01</div>
+        <div class="chapter__title">
+          <p class="kicker">LOWER CAMPUS · 下院</p>
+          <h2 id="lower-title"><span>下院</span><span class="en">Lower Campus</span></h2>
+          <p class="chapter__lead">狭长的校园带：体育场与教学、书院建筑沿主轴展开，长边几乎横贯整幅画面；白色模型最能读出它连续的轮廓。</p>
+        </div>
+      </header>
+
+      <figure class="plate plate--hero reveal">
+        <a class="plate__media" href="media/lower-hero.png" data-lightbox data-caption="下院 Lower Campus 主视觉">
+          <img src="media/lower-hero.png" width="2400" height="1200" loading="lazy" decoding="async"
+               alt="下院 Lower Campus 主视觉：深色背景上的白色建筑模型，标题为下院 Lower Campus。">
+        </a>
+        <figcaption>
+          <span><b>主视觉</b> · 下院 Lower Campus · 由最终全量文件的 LOD0 渲染；隐藏 EXC、LOD1/LOD2 与 VEG/PROP（与已批准白模样张一致）。</span>
+          <a href="media/lower-hero.png" data-lightbox>打开原图 ↗</a>
+        </figcaption>
+      </figure>
+
+      <dl class="ledger ledger--4 reveal" aria-label="下院全量优化概要">
+        <div class="ledger__item">
+          <dt class="ledger__label">基础资产（LOD0）</dt>
+          <dd class="ledger__value">5,625</dd>
+          <dd class="ledger__sub">含 50 个 EXC</dd>
+        </div>
+        <div class="ledger__item">
+          <dt class="ledger__label">新增 LOD1</dt>
+          <dd class="ledger__value ledger__value--accent">2,553</dd>
+          <dd class="ledger__sub">基线 40 → 全量 2,593 · 失败 54</dd>
+        </div>
+        <div class="ledger__item">
+          <dt class="ledger__label">新增 LOD2</dt>
+          <dd class="ledger__value ledger__value--accent">309</dd>
+          <dd class="ledger__sub">基线 3 → 全量 312 · 失败 0</dd>
+        </div>
+        <div class="ledger__item">
+          <dt class="ledger__label">LOD1 覆盖（三角面口径）</dt>
+          <dd class="ledger__value">99.1759%</dd>
+          <dd class="ledger__sub">达标 ≥64 三角面：2,647 个 · 失败目标保留 LOD0</dd>
+        </div>
+      </dl>
+
+      <div class="media-pair">
+        <figure class="plate media-card reveal">
+          <div class="plate__head">
+            <span class="plate-label">VIDEO · 360° ORBIT</span>
+            <span class="mono">10 s · 24 fps · 1600 × 900</span>
+          </div>
+          <div class="video-wrap" data-video>
+            <video controls playsinline preload="metadata" poster="media/lower-orbit-poster.png" aria-label="下院 360° 环绕视频">
+              <source src="media/lower-orbit.mp4" type="video/mp4">
+              你的浏览器不支持本地视频播放；可直接打开 <a href="media/lower-orbit.mp4">lower-orbit.mp4</a>。
+            </video>
+            <button class="video-play" type="button" aria-label="播放下院 360° 环绕视频" data-video-play></button>
+          </div>
+          <figcaption>
+            <p><b>360° 环绕</b> · 10 秒 · 24 fps · 1600×900 · H.264 无声；LOD0 渲染，白模隐藏 VEG/PROP（与已批准样张一致）；下院使用 8 AA。</p>
+            <p><a href="media/lower-orbit.mp4">下载 MP4 ↗</a> · <a href="media/lower-orbit-poster.png" data-lightbox data-caption="下院环绕海报帧">海报帧 ↗</a></p>
+          </figcaption>
+        </figure>
+
+        <figure class="plate media-card reveal">
+          <div class="plate__head">
+            <span class="plate-label">FULL SET · COLOUR MAQUETTE</span>
+            <span class="mono">2:1 · 2400 × 1200</span>
+          </div>
+          <a class="plate__media" href="media/lower-fullset.png" data-lightbox data-caption="下院全量资产彩色视图">
+            <img src="media/lower-fullset.png" width="2400" height="1200" loading="lazy" decoding="async"
+                 alt="下院全量资产彩色 maquette：象牙色建筑、鼠尾草植被、石墨色道路与石色地形，完整可见资产集合。">
+          </a>
+          <figcaption>
+            <p><b>全量彩色视图</b> · 包含全部可见的 BLD + RD + VEG + PROP + TER（非 EXC 的全部 LOD0）；隐藏 EXC 与 LOD1/LOD2。</p>
+            <ul class="legend" aria-label="全量彩色视图图例">
+              <li><i class="swatch--bld"></i>建筑 ivory</li>
+              <li><i class="swatch--veg"></i>植被 sage</li>
+              <li><i class="swatch--rd"></i>道路 graphite</li>
+              <li><i class="swatch--ter"></i>地形 stone</li>
+              <li><i class="swatch--prop"></i>小品 brass</li>
+            </ul>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       04 · MIDDLE
+       ==================================================================== -->
+  <section class="campus" id="middle" aria-labelledby="middle-title">
+    <div class="wrap-wide">
+      <header class="chapter reveal">
+        <div class="chapter__index" aria-hidden="true">02</div>
+        <div class="chapter__title">
+          <p class="kicker">MIDDLE CAMPUS · 中院</p>
+          <h2 id="middle-title"><span>中院</span><span class="en">Middle Campus</span></h2>
+          <p class="chapter__lead">圆形屋面、围合式院落与住宅塔楼集中在一张紧凑的校园底图上；一组环绕镜头就能把它的层次读全。画面中大块浅色平面是源场景的地形基座，不是缺失的模型。</p>
+        </div>
+      </header>
+
+      <figure class="plate plate--hero reveal">
+        <a class="plate__media" href="media/middle-hero.png" data-lightbox data-caption="中院 Middle Campus 主视觉">
+          <img src="media/middle-hero.png" width="2400" height="1200" loading="lazy" decoding="async"
+               alt="中院 Middle Campus 主视觉：深色背景上的白色建筑模型，标题为中院 Middle Campus。">
+        </a>
+        <figcaption>
+          <span><b>主视觉</b> · 中院 Middle Campus · 由最终全量文件的 LOD0 渲染；隐藏 EXC、LOD1/LOD2 与 VEG/PROP（中院源场景本身无 VEG）。</span>
+          <a href="media/middle-hero.png" data-lightbox>打开原图 ↗</a>
+        </figcaption>
+      </figure>
+
+      <dl class="ledger ledger--4 reveal" aria-label="中院全量优化概要">
+        <div class="ledger__item">
+          <dt class="ledger__label">基础资产（LOD0）</dt>
+          <dd class="ledger__value">2,924</dd>
+          <dd class="ledger__sub">含 7 个 EXC</dd>
+        </div>
+        <div class="ledger__item">
+          <dt class="ledger__label">新增 LOD1</dt>
+          <dd class="ledger__value ledger__value--accent">954</dd>
+          <dd class="ledger__sub">基线 40 → 全量 994 · 失败 7</dd>
+        </div>
+        <div class="ledger__item">
+          <dt class="ledger__label">新增 LOD2</dt>
+          <dd class="ledger__value ledger__value--accent">102</dd>
+          <dd class="ledger__sub">基线 3 → 全量 105 · 失败 8</dd>
+        </div>
+        <div class="ledger__item">
+          <dt class="ledger__label">LOD1 覆盖（三角面口径）</dt>
+          <dd class="ledger__value">99.7930%</dd>
+          <dd class="ledger__sub">达标 ≥64 三角面：1,001 个 · 失败目标保留 LOD0</dd>
+        </div>
+      </dl>
+
+      <div class="media-pair">
+        <figure class="plate media-card reveal">
+          <div class="plate__head">
+            <span class="plate-label">VIDEO · 360° ORBIT</span>
+            <span class="mono">10 s · 24 fps · 1600 × 900</span>
+          </div>
+          <div class="video-wrap" data-video>
+            <video controls playsinline preload="metadata" poster="media/middle-orbit-poster.png" aria-label="中院 360° 环绕视频">
+              <source src="media/middle-orbit.mp4" type="video/mp4">
+              你的浏览器不支持本地视频播放；可直接打开 <a href="media/middle-orbit.mp4">middle-orbit.mp4</a>。
+            </video>
+            <button class="video-play" type="button" aria-label="播放中院 360° 环绕视频" data-video-play></button>
+          </div>
+          <figcaption>
+            <p><b>360° 环绕</b> · 10 秒 · 24 fps · 1600×900 · H.264 无声；LOD0 渲染，白模隐藏 VEG/PROP；中院使用 FXAA。</p>
+            <p><a href="media/middle-orbit.mp4">下载 MP4 ↗</a> · <a href="media/middle-orbit-poster.png" data-lightbox data-caption="中院环绕海报帧">海报帧 ↗</a></p>
+          </figcaption>
+        </figure>
+
+        <figure class="plate media-card reveal">
+          <div class="plate__head">
+            <span class="plate-label">FULL SET · COLOUR MAQUETTE</span>
+            <span class="mono">2:1 · 2400 × 1200</span>
+          </div>
+          <a class="plate__media" href="media/middle-fullset.png" data-lightbox data-caption="中院全量资产彩色视图">
+            <img src="media/middle-fullset.png" width="2400" height="1200" loading="lazy" decoding="async"
+                 alt="中院全量资产彩色 maquette：象牙色建筑、石墨色道路、石色地形与低饱和小品；中院源场景本身没有 VEG 对象。">
+          </a>
+          <figcaption>
+            <p><b>全量彩色视图</b> · 包含全部可见的 BLD + RD + VEG + PROP + TER（非 EXC 的全部 LOD0）；隐藏 EXC 与 LOD1/LOD2。中院源场景没有 VEG 对象（图例保留通用色板）；30 个 TER 网格法线朝下，仅在渲染内存中翻转，不写回 .blend。</p>
+            <ul class="legend" aria-label="全量彩色视图图例">
+              <li><i class="swatch--bld"></i>建筑 ivory</li>
+              <li><i class="swatch--veg"></i>植被 sage</li>
+              <li><i class="swatch--rd"></i>道路 graphite</li>
+              <li><i class="swatch--ter"></i>地形 stone</li>
+              <li><i class="swatch--prop"></i>小品 brass</li>
+            </ul>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       05 · UPPER
+       ==================================================================== -->
+  <section class="campus" id="upper" aria-labelledby="upper-title">
+    <div class="wrap-wide">
+      <header class="chapter reveal">
+        <div class="chapter__index" aria-hidden="true">03</div>
+        <div class="chapter__title">
+          <p class="kicker">UPPER CAMPUS · 上院</p>
+          <h2 id="upper-title"><span>上院</span><span class="en">Upper Campus</span></h2>
+          <p class="chapter__lead">依山就势的坡地校园：高层住宅群、低层院落与林带沿地形错落展开，坡地让同一座校园拥有更丰富的层次。画面中大块浅色平面是源场景的地形基座，不是缺失的模型。</p>
+        </div>
+      </header>
+
+      <figure class="plate plate--hero reveal">
+        <a class="plate__media" href="media/upper-hero.png" data-lightbox data-caption="上院 Upper Campus 主视觉">
+          <img src="media/upper-hero.png" width="2400" height="1200" loading="lazy" decoding="async"
+               alt="上院 Upper Campus 主视觉：深色背景上的白色建筑模型，标题为上院 Upper Campus。">
+        </a>
+        <figcaption>
+          <span><b>主视觉</b> · 上院 Upper Campus · 由最终全量文件的 LOD0 渲染；隐藏 EXC、LOD1/LOD2 与 VEG/PROP（与已批准白模样张一致）。</span>
+          <a href="media/upper-hero.png" data-lightbox>打开原图 ↗</a>
+        </figcaption>
+      </figure>
+
+      <dl class="ledger ledger--4 reveal" aria-label="上院全量优化概要">
+        <div class="ledger__item">
+          <dt class="ledger__label">基础资产（LOD0）</dt>
+          <dd class="ledger__value">3,343</dd>
+          <dd class="ledger__sub">含 15 个 EXC</dd>
+        </div>
+        <div class="ledger__item">
+          <dt class="ledger__label">新增 LOD1</dt>
+          <dd class="ledger__value ledger__value--accent">1,743</dd>
+          <dd class="ledger__sub">基线 40 → 全量 1,783 · 失败 4</dd>
+        </div>
+        <div class="ledger__item">
+          <dt class="ledger__label">新增 LOD2</dt>
+          <dd class="ledger__value ledger__value--accent">205</dd>
+          <dd class="ledger__sub">基线 3 → 全量 208 · 失败 0</dd>
+        </div>
+        <div class="ledger__item">
+          <dt class="ledger__label">LOD1 覆盖（三角面口径）</dt>
+          <dd class="ledger__value">99.9400%</dd>
+          <dd class="ledger__sub">达标 ≥64 三角面：1,787 个 · 失败目标保留 LOD0</dd>
+        </div>
+      </dl>
+
+      <div class="media-pair">
+        <figure class="plate media-card reveal">
+          <div class="plate__head">
+            <span class="plate-label">VIDEO · 360° ORBIT</span>
+            <span class="mono">10 s · 24 fps · 1600 × 900</span>
+          </div>
+          <div class="video-wrap" data-video>
+            <video controls playsinline preload="metadata" poster="media/upper-orbit-poster.png" aria-label="上院 360° 环绕视频">
+              <source src="media/upper-orbit.mp4" type="video/mp4">
+              你的浏览器不支持本地视频播放；可直接打开 <a href="media/upper-orbit.mp4">upper-orbit.mp4</a>。
+            </video>
+            <button class="video-play" type="button" aria-label="播放上院 360° 环绕视频" data-video-play></button>
+          </div>
+          <figcaption>
+            <p><b>360° 环绕</b> · 10 秒 · 24 fps · 1600×900 · H.264 无声；LOD0 渲染，白模隐藏 VEG/PROP；上院使用 FXAA。</p>
+            <p><a href="media/upper-orbit.mp4">下载 MP4 ↗</a> · <a href="media/upper-orbit-poster.png" data-lightbox data-caption="上院环绕海报帧">海报帧 ↗</a></p>
+          </figcaption>
+        </figure>
+
+        <figure class="plate media-card reveal">
+          <div class="plate__head">
+            <span class="plate-label">FULL SET · COLOUR MAQUETTE</span>
+            <span class="mono">2:1 · 2400 × 1200</span>
+          </div>
+          <a class="plate__media" href="media/upper-fullset.png" data-lightbox data-caption="上院全量资产彩色视图">
+            <img src="media/upper-fullset.png" width="2400" height="1200" loading="lazy" decoding="async"
+                 alt="上院全量资产彩色 maquette：象牙色建筑、鼠尾草植被、石墨色道路与石色地形，完整可见资产集合。">
+          </a>
+          <figcaption>
+            <p><b>全量彩色视图</b> · 包含全部可见的 BLD + RD + VEG + PROP + TER（非 EXC 的全部 LOD0）；隐藏 EXC 与 LOD1/LOD2。</p>
+            <ul class="legend" aria-label="全量彩色视图图例">
+              <li><i class="swatch--bld"></i>建筑 ivory</li>
+              <li><i class="swatch--veg"></i>植被 sage</li>
+              <li><i class="swatch--rd"></i>道路 graphite</li>
+              <li><i class="swatch--ter"></i>地形 stone</li>
+              <li><i class="swatch--prop"></i>小品 brass</li>
+            </ul>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       06 · RESULTS
+       ==================================================================== -->
+  <section class="section" id="results" aria-labelledby="results-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <div>
+          <p class="kicker">LEDGER · 优化结果</p>
+          <h2 id="results-title">全量优化，<br>逐件记账。</h2>
+        </div>
+        <p class="lead">
+          基线只有 120 个 LOD1 与 9 个 LOD2；这次把 LOD1 门槛降到
+          64 个 counted 三角面、LOD2 以 10,000 三角面为准，实际新增 LOD1 5,250 个、新增 LOD2
+          616 个；仍有 65 个 LOD1 与 8 个 LOD2 目标未生成，
+          逐项原因保留在报告中，LOD1 覆盖仍达到 ≥99.0% 的硬指标。
+        </p>
+      </header>
+
+      <div class="count-transition reveal" aria-label="对象数量变化">
+        <div>
+          <span class="ct__label">基线对象</span>
+          <strong class="ct__value">12,021</strong>
+        </div>
+        <span class="ct__arrow" aria-hidden="true">→</span>
+        <div>
+          <span class="ct__label">全量对象</span>
+          <strong class="ct__value ct__value--accent">17,887</strong>
+          <span class="ct__sub">新增 LOD 变体 +5,866（LOD1 5,250 · LOD2 616）</span>
+        </div>
+      </div>
+
+      <div class="table-card reveal">
+        <div class="table-card__head">
+          <span class="table-card__title">A · 数量与覆盖（基线 → 全量）</span>
+          <span class="table-card__meta">数据：各院 stats-full.json / lod-report-full.json</span>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="逐院数量与覆盖表">
+          <table>
+            <caption class="sr-only">三院基线到全量的 LOD1 / LOD2 数量与 LOD1 三角面覆盖率</caption>
+            <thead>
+              <tr>
+                <th scope="col">校区</th>
+                <th scope="col" class="num">LOD0 资产</th>
+                <th scope="col" class="num">≥ 64 三角面</th>
+                <th scope="col">LOD1 基线 → 全量</th>
+                <th scope="col" class="num">≥ 10,000 三角面</th>
+                <th scope="col">LOD2 基线 → 全量</th>
+                <th scope="col" class="num">全量对象</th>
+                <th scope="col" class="num">LOD1 覆盖</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">下院</th>
+                <td class="num">5,625</td>
+                <td class="num">2,647</td>
+                <td class="num">40 <span class="cell-arrow">→</span> 2,593</td>
+                <td class="num">312</td>
+                <td class="num">3 <span class="cell-arrow">→</span> 312</td>
+                <td class="num">8,530</td>
+                <td class="num">99.1759%</td>
+              </tr>
+              <tr>
+                <th scope="row">中院</th>
+                <td class="num">2,924</td>
+                <td class="num">1,001</td>
+                <td class="num">40 <span class="cell-arrow">→</span> 994</td>
+                <td class="num">113</td>
+                <td class="num">3 <span class="cell-arrow">→</span> 105</td>
+                <td class="num">4,023</td>
+                <td class="num">99.7930%</td>
+              </tr>
+              <tr>
+                <th scope="row">上院</th>
+                <td class="num">3,343</td>
+                <td class="num">1,787</td>
+                <td class="num">40 <span class="cell-arrow">→</span> 1,783</td>
+                <td class="num">208</td>
+                <td class="num">3 <span class="cell-arrow">→</span> 208</td>
+                <td class="num">5,334</td>
+                <td class="num">99.9400%</td>
+              </tr>
+              <tr class="total-row">
+                <th scope="row">合计</th>
+                <td class="num">11,892</td>
+                <td class="num">5,435</td>
+                <td class="num">120 <span class="cell-arrow">→</span> 5,370</td>
+                <td class="num">633</td>
+                <td class="num">9 <span class="cell-arrow">→</span> 625</td>
+                <td class="num">17,887</td>
+                <td class="num">99.1759%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">覆盖为三院最低值；表格保留四位小数，封面与主视觉四舍五入到两位。基线对象 12,021（LOD0 11,892 + LOD1 120 + LOD2 9），全量对象 17,887。LOD0 分诊闭环：5,370 个有 LOD1（含既有 120）/ 65 个目标未生成 / 6,385 个低于 64 / 72 个 EXC = 11,892。</p>
+      </div>
+
+      <div class="table-card table-card--files reveal">
+        <div class="table-card__head">
+          <span class="table-card__title">B · 全量文件大小</span>
+          <span class="table-card__meta">字节数为本页生成时的实际大小</span>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="逐院全量文件大小表">
+          <table>
+            <caption class="sr-only">三院全量文件实际大小</caption>
+            <thead>
+              <tr>
+                <th scope="col">校区</th>
+                <th scope="col" class="num">Full .blend</th>
+                <th scope="col" class="num">manifest-full.csv</th>
+                <th scope="col" class="num">stats-full.json</th>
+                <th scope="col" class="num">lod-report-full.json</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">下院</th>
+                <td class="num">1,523,739,352</td>
+                <td class="num">2,821,943</td>
+                <td class="num">24,519</td>
+                <td class="num">47,964</td>
+              </tr>
+              <tr>
+                <th scope="row">中院</th>
+                <td class="num">3,378,910,640</td>
+                <td class="num">1,346,758</td>
+                <td class="num">19,336</td>
+                <td class="num">16,796</td>
+              </tr>
+              <tr>
+                <th scope="row">上院</th>
+                <td class="num">3,130,129,996</td>
+                <td class="num">1,739,113</td>
+                <td class="num">21,367</td>
+                <td class="num">34,490</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">LOD1/LOD2 是额外隐藏对象，因此全量 .blend 比基线大；三院全量 .blend 合计 8,032,779,988 B，基线合计 5,446,047,036 B。文件链接见下方“文件”。</p>
+      </div>
+
+      <div class="table-card reveal">
+        <div class="table-card__head">
+          <span class="table-card__title">C · 未达成的目标（如实记录）</span>
+          <span class="table-card__meta">失败目标保留 LOD0；LOD2 失败时保留已生成的 LOD1</span>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="逐院 LOD 目标与实际结果表">
+          <table>
+            <caption class="sr-only">三院 LOD1 与 LOD2 未生成数量与原因</caption>
+            <thead>
+              <tr>
+                <th scope="col">校区</th>
+                <th scope="col" class="num">LOD1 未生成</th>
+                <th scope="col" class="num">LOD2 未生成</th>
+                <th scope="col">失败原因（LOD1 / LOD2）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">下院</th>
+                <td class="num">54</td>
+                <td class="num">0</td>
+                <td>LOD1：bbox 漂移 51、三角比上限 2、法线 1；LOD2：—</td>
+              </tr>
+              <tr>
+                <th scope="row">中院</th>
+                <td class="num">7</td>
+                <td class="num">8</td>
+                <td>LOD1：bbox 漂移 4、三角比上限 3；LOD2：bbox 漂移 8</td>
+              </tr>
+              <tr>
+                <th scope="row">上院</th>
+                <td class="num">4</td>
+                <td class="num">0</td>
+                <td>LOD1：bbox 漂移 2、三角比上限 2；LOD2：—</td>
+              </tr>
+              <tr class="total-row">
+                <th scope="row">合计</th>
+                <td class="num">65</td>
+                <td class="num">8</td>
+                <td>LOD1：bbox 漂移 57、三角比上限 7、法线 1；LOD2：bbox 漂移 8</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">既有 120 个 LOD1 / 9 个 LOD2 全部原样保留；未生成只统计本次新增目标。失败原因按首个未通过的 hard check 归类（bbox 漂移、三角比上限 tri_cap、法线）；逐目标名单与每次尝试记录在各院 lod-report-full.json 与 stats-full.json。按 ≥10,000 三角面目标口径的 LOD2 覆盖率：下院 100%、中院 88.2162%、上院 100%；中院是唯一有 LOD2 失败的校区。</p>
+      </div>
+
+      <ol class="policy reveal" aria-label="LOD 门槛">
+        <li class="policy__item">
+          <span class="policy__num">01 · KEEP</span>
+          <h3>LOD0 原样保留</h3>
+          <p>基础几何、旧 LOD1/LOD2、名称与基线交付物不改；每件非 EXC 资产进入全量分诊。</p>
+        </li>
+        <li class="policy__item">
+          <span class="policy__num">02 · ≥ 64 TRIS</span>
+          <h3>生成 LOD1</h3>
+          <p>Decimate COLLAPSE，按固定比例序列尝试，接受第一个通过硬校验的结果；未通过不计入。本次实际新增 5,250 个，未生成 65 个。</p>
+        </li>
+        <li class="policy__item">
+          <span class="policy__num">03 · ≥ 10,000 TRIS</span>
+          <h3>生成 LOD2</h3>
+          <p>从 LOD0 直接生成；同样逐项校验。本次实际新增 616 个，未生成 8 个（全部在中院）。</p>
+        </li>
+      </ol>
+
+      <div class="callout-grid">
+        <div class="callout reveal">
+          <span class="callout__label">DEFINITION · 什么叫 covered</span>
+          <p><strong>covered（已覆盖）只指三角面覆盖：</strong>Σ 已有 LOD1 的 LOD0 资产的 counted 三角面 ÷ Σ 全部非 EXC LOD0 资产的 counted 三角面。分母不使用 unique mesh，分子不混入 LOD1 自身面数；它不是加载时间、显存或帧率。</p>
+        </div>
+        <div class="callout callout--warn reveal">
+          <span class="callout__label">NOT A BENCHMARK · 不作性能承诺</span>
+          <p><strong>本页没有做运行时 benchmark。</strong> LOD1/LOD2 是额外的隐藏变体：全量对象 17,887 比基线 12,021 多 5,866，三院全量 .blend 合计 8,032,779,988 B，也比基线大；未做贴图降采样、材质合并或体积压缩。不要把这些数字读成“更快”。</p>
+        </div>
+      </div>
+
+      <details class="tech reveal">
+        <summary>技术口径：阈值、比例、硬校验与共享网格</summary>
+        <div class="tech__body">
+          <ul>
+            <li><strong>对象范围与分诊：</strong>LOD0 共 11,892 件；非 EXC 且 counted 三角面 ≥64 进入 LOD1（5,435 件），≥10,000 再进入 LOD2（633 件）。低于 64 的 6,385 件逐件记为 <code>below_fullset_lod1_min_triangles_64</code>；EXC 72 件保留原跳过原因。分诊闭环：5,370 个有 LOD1（含既有 120）/ 65 个目标未生成 / 6,385 个低于 64 / 72 个 EXC = 11,892。</li>
+            <li><strong>比例序列：</strong>LOD1 依次尝试 0.50 / 0.40 / 0.30 / 0.25 / 0.55 / 0.60；LOD2 依次尝试 0.25 / 0.20 / 0.15 / 0.10；取第一个通过硬校验的比例并记录。LOD2 从 LOD0 生成，不从 LOD1 再减。</li>
+            <li><strong>硬校验：</strong>结果非空；LOD1 三角面比例 ≤0.60、LOD2 ≤0.25；bbox/边缘漂移 ≤5%；材质槽、UV 层名/数量、法线与世界矩阵校验；不新增零长度法线或超限退化面。</li>
+            <li><strong>共享网格：</strong>多个 LOD0 共享同一 mesh 时只减面一次，LOD 对象共享结果网格；对象级材质覆盖例外单独处理，名称、矩阵与集合各自保留。实测新增 LOD1 5,250 个对象只有 4,607 个唯一网格（56 个共享组、699 个共享实例，省下 643 次减面）；新增 LOD2 616 个对象、285 个唯一网格（10 个共享组、341 个共享实例，省下 331 次减面）；最大共享组 57 个实例。</li>
+            <li><strong>包围盒保护重试（披露偏差）：</strong>标准 6 个比例全部失败后，中院与上院仅对唯一网格 LOD1 使用同一 Decimate COLLAPSE 的顶点组权重，保护世界包围盒极端 5%/10% 条带重试；中院 10 个、上院 24 个因此通过，下院未使用；LOD2 未使用。比例顺序、≤0.60 / ≤0.25 上限与全部硬校验保持不变，逐项记录在各院 lod-report-full.json 的 protected_bbox_retry / deviations。</li>
+            <li><strong>覆盖实测（counted 三角面）：</strong>下院 13,881,457 / 13,996,804 = 99.1759%；中院 10,553,384 / 10,575,278 = 99.7930%；上院 59,763,396 / 59,799,301 = 99.9400%。分母为非 EXC LOD0，分子为已有 LOD1 的 LOD0 资产面数，均 ≥99.0% 硬指标。按 ≥10,000 目标面数口径的 LOD2 覆盖率：100% / 88.2162% / 100%（下院 / 中院 / 上院）。</li>
+            <li><strong>未达成目标：</strong>LOD1 未生成 65 个（下院 54 / 中院 7 / 上院 4；原因：bbox 漂移 57、三角比上限 7、法线 1）。LOD2 未生成 8 个（全部在中院，均为 bbox 漂移）。失败目标保留 LOD0，LOD2 失败时保留已生成的 LOD1；逐项名单见各院 lod-report-full.json 与 stats-full.json。</li>
+            <li><strong>重开与自检：</strong>写入暂存文件后用全新的 Blender 4.0.2 进程重新打开交付文件，三院各 41 项管线校验全部通过；报告汇总一致性各 27/27 项通过；中院、上院另有独立编写的 Blender 重开校验（42/42、44/44）与独立文件一致性校验（44/44、44/44）。这些属于构建方自检，不等于独立 QA（见下方 QA 结果）。</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       07 · FILES
+       ==================================================================== -->
+  <section class="section" id="files" aria-labelledby="files-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <div>
+          <p class="kicker">FILES · 文件账本</p>
+          <h2 id="files-title">每个文件，<br>都放回它的位置。</h2>
+        </div>
+        <p class="lead">所有链接都是本地相对路径；<code>.blend</code> 请用 Blender 4.0.2 打开。文件大小见上方表 B，媒体文件保持原分辨率。</p>
+      </header>
+
+      <details class="tech reveal">
+        <summary>打开与切换 LOD（Blender 4.0.2）</summary>
+        <div class="tech__body">
+          <ul>
+            <li><strong>打开：</strong>用 Blender 4.0.2 打开任一全量 <code>*_Full.blend</code>；基线文件仍在 <code>deliverables/&lt;campus&gt;-campus/</code>，未改动。</li>
+            <li><strong>默认可见性：</strong>LOD0 可见；新增 LOD1/LOD2 对象名为 <code>&lt;asset_id&gt;_LOD1</code> / <code>&lt;asset_id&gt;_LOD2</code>，与 LOD0 同集合，同时设置 <code>hide_viewport=True</code> 与 <code>hide_render=True</code>。</li>
+            <li><strong>在 Outliner 切换：</strong>按 <code>_LOD1</code> / <code>_LOD2</code> 搜索，打开对象的显示器与相机图标；只看某一级时隐藏 LOD0 和另一级。共享网格对象共享同一结果网格（看 <code>mesh_name</code>）。</li>
+            <li><strong>属性：</strong><code>lod</code>（1/2）、<code>linked_lod0</code>（LOD0 对象名）、<code>asset_id</code>/<code>category</code>/<code>zone_id</code>；LOD0 的 <code>is_lod_target</code> / <code>lod_skip_reason</code> 记录分诊结果。</li>
+            <li><strong>没有运行期自动切换：</strong>本包只含 Blender 资产与离线图册，不含引擎运行期 LOD 切换或性能测试；切换后如需保存请另存为，不要覆盖交付文件。完整步骤和脚本片段见 <a href="README.md">README.md</a> 的“如何打开与切换 LOD”。</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="file-groups file-groups--campus">
+        <div class="file-group reveal">
+          <header class="file-group__head">
+            <h3>下院 Lower Campus</h3>
+            <span class="mono">deliverables/fullset/lower/</span>
+          </header>
+          <ul class="file-list">
+            <li><a class="file-row" href="lower/download.html"><span class="file-row__kind">Blend</span><span class="file-row__name">Lower_Campus_Full.blend · 下载说明</span><span class="file-row__arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="file-row" href="lower/manifest-full.csv"><span class="file-row__kind">Manifest</span><span class="file-row__name">manifest-full.csv</span><span class="file-row__arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="file-row" href="lower/stats-full.json"><span class="file-row__kind">Stats</span><span class="file-row__name">stats-full.json</span><span class="file-row__arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="file-row" href="lower/lod-report-full.json"><span class="file-row__kind">Report</span><span class="file-row__name">lod-report-full.json</span><span class="file-row__arrow" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+        <div class="file-group reveal">
+          <header class="file-group__head">
+            <h3>中院 Middle Campus</h3>
+            <span class="mono">deliverables/fullset/middle/</span>
+          </header>
+          <ul class="file-list">
+            <li><a class="file-row" href="middle/download.html"><span class="file-row__kind">Blend</span><span class="file-row__name">Middle_Campus_Full.blend · 下载说明</span><span class="file-row__arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="file-row" href="middle/manifest-full.csv"><span class="file-row__kind">Manifest</span><span class="file-row__name">manifest-full.csv</span><span class="file-row__arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="file-row" href="middle/stats-full.json"><span class="file-row__kind">Stats</span><span class="file-row__name">stats-full.json</span><span class="file-row__arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="file-row" href="middle/lod-report-full.json"><span class="file-row__kind">Report</span><span class="file-row__name">lod-report-full.json</span><span class="file-row__arrow" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+        <div class="file-group reveal">
+          <header class="file-group__head">
+            <h3>上院 Upper Campus</h3>
+            <span class="mono">deliverables/fullset/upper/</span>
+          </header>
+          <ul class="file-list">
+            <li><a class="file-row" href="upper/download.html"><span class="file-row__kind">Blend</span><span class="file-row__name">Upper_Campus_Full.blend · 下载说明</span><span class="file-row__arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="file-row" href="upper/manifest-full.csv"><span class="file-row__kind">Manifest</span><span class="file-row__name">manifest-full.csv</span><span class="file-row__arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="file-row" href="upper/stats-full.json"><span class="file-row__kind">Stats</span><span class="file-row__name">stats-full.json</span><span class="file-row__arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="file-row" href="upper/lod-report-full.json"><span class="file-row__kind">Report</span><span class="file-row__name">lod-report-full.json</span><span class="file-row__arrow" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="file-groups">
+        <div class="file-group reveal">
+          <header class="file-group__head">
+            <h3>文档与报告</h3>
+            <span class="mono">deliverables/fullset/</span>
+          </header>
+          <ul class="file-list">
+            <li><a class="file-row" href="README.md"><span class="file-row__kind">Readme</span><span class="file-row__name">README.md</span><span class="file-row__arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="file-row" href="REPORT.md"><span class="file-row__kind">Report</span><span class="file-row__name">REPORT.md</span><span class="file-row__arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="file-row" href="data/fullset.json"><span class="file-row__kind">Data</span><span class="file-row__name">data/fullset.json</span><span class="file-row__arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="file-row" href="data/qa-status.json"><span class="file-row__kind">QA</span><span class="file-row__name">data/qa-status.json · QA 摘要（PASS WITH FINDINGS）</span><span class="file-row__arrow" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+
+        <div class="file-group reveal">
+          <header class="file-group__head">
+            <h3>媒体文件</h3>
+            <span class="mono">deliverables/fullset/media/</span>
+          </header>
+          <div class="media-links">
+            <a class="media-link" href="media/cover.png"><span class="media-link__text"><span class="media-link__kind">Cover</span><span class="media-link__name">cover.png</span></span><span class="media-link__arrow" aria-hidden="true">↗</span></a>
+            <a class="media-link" href="media/lower-hero.png"><span class="media-link__text"><span class="media-link__kind">Hero</span><span class="media-link__name">lower-hero.png</span></span><span class="media-link__arrow" aria-hidden="true">↗</span></a>
+            <a class="media-link" href="media/middle-hero.png"><span class="media-link__text"><span class="media-link__kind">Hero</span><span class="media-link__name">middle-hero.png</span></span><span class="media-link__arrow" aria-hidden="true">↗</span></a>
+            <a class="media-link" href="media/upper-hero.png"><span class="media-link__text"><span class="media-link__kind">Hero</span><span class="media-link__name">upper-hero.png</span></span><span class="media-link__arrow" aria-hidden="true">↗</span></a>
+            <a class="media-link" href="media/lower-hero-clean.png"><span class="media-link__text"><span class="media-link__kind">Hero clean</span><span class="media-link__name">lower-hero-clean.png</span></span><span class="media-link__arrow" aria-hidden="true">↗</span></a>
+            <a class="media-link" href="media/middle-hero-clean.png"><span class="media-link__text"><span class="media-link__kind">Hero clean</span><span class="media-link__name">middle-hero-clean.png</span></span><span class="media-link__arrow" aria-hidden="true">↗</span></a>
+            <a class="media-link" href="media/upper-hero-clean.png"><span class="media-link__text"><span class="media-link__kind">Hero clean</span><span class="media-link__name">upper-hero-clean.png</span></span><span class="media-link__arrow" aria-hidden="true">↗</span></a>
+            <a class="media-link" href="media/lower-orbit.mp4"><span class="media-link__text"><span class="media-link__kind">Orbit</span><span class="media-link__name">lower-orbit.mp4</span></span><span class="media-link__arrow" aria-hidden="true">↗</span></a>
+            <a class="media-link" href="media/middle-orbit.mp4"><span class="media-link__text"><span class="media-link__kind">Orbit</span><span class="media-link__name">middle-orbit.mp4</span></span><span class="media-link__arrow" aria-hidden="true">↗</span></a>
+            <a class="media-link" href="media/upper-orbit.mp4"><span class="media-link__text"><span class="media-link__kind">Orbit</span><span class="media-link__name">upper-orbit.mp4</span></span><span class="media-link__arrow" aria-hidden="true">↗</span></a>
+            <a class="media-link" href="media/lower-orbit-poster.png"><span class="media-link__text"><span class="media-link__kind">Poster</span><span class="media-link__name">lower-orbit-poster.png</span></span><span class="media-link__arrow" aria-hidden="true">↗</span></a>
+            <a class="media-link" href="media/middle-orbit-poster.png"><span class="media-link__text"><span class="media-link__kind">Poster</span><span class="media-link__name">middle-orbit-poster.png</span></span><span class="media-link__arrow" aria-hidden="true">↗</span></a>
+            <a class="media-link" href="media/upper-orbit-poster.png"><span class="media-link__text"><span class="media-link__kind">Poster</span><span class="media-link__name">upper-orbit-poster.png</span></span><span class="media-link__arrow" aria-hidden="true">↗</span></a>
+            <a class="media-link" href="media/lower-fullset.png"><span class="media-link__text"><span class="media-link__kind">Fullset</span><span class="media-link__name">lower-fullset.png</span></span><span class="media-link__arrow" aria-hidden="true">↗</span></a>
+            <a class="media-link" href="media/middle-fullset.png"><span class="media-link__text"><span class="media-link__kind">Fullset</span><span class="media-link__name">middle-fullset.png</span></span><span class="media-link__arrow" aria-hidden="true">↗</span></a>
+            <a class="media-link" href="media/upper-fullset.png"><span class="media-link__text"><span class="media-link__kind">Fullset</span><span class="media-link__name">upper-fullset.png</span></span><span class="media-link__arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <div class="file-group reveal">
+          <header class="file-group__head">
+            <h3>QA 与记录</h3>
+            <span class="mono">独立 QA 与原始数据</span>
+          </header>
+          <ul class="file-list">
+            <li><a class="file-row" href="work/fullset/qa/QA.md"><span class="file-row__kind">QA</span><span class="file-row__name">work/fullset/qa/QA.md · 独立 QA 报告</span><span class="file-row__arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="file-row" href="work/fullset/qa/qa.json"><span class="file-row__kind">QA</span><span class="file-row__name">work/fullset/qa/qa.json · QA 数据</span><span class="file-row__arrow" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       08 · QA RESULT (independent QA completed 2026-12-23; U1 status refresh)
+       ==================================================================== -->
+  <section class="section" id="qa" aria-labelledby="qa-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <div>
+          <p class="kicker">QA · 独立复核结果</p>
+          <h2 id="qa-title">已经验过，<br>才写成通过。</h2>
+        </div>
+        <p class="lead">独立 QA 于 2026-12-23 完成，结论 <strong>PASS WITH FINDINGS</strong>：764 项脚本检查全部通过，0 个阻断项。两项低风险发现 F1/F2 已由 Lead 接受，不要求重建 LOD 或媒体。</p>
+      </header>
+
+      <div class="callout reveal">
+        <span class="callout__label">QA VERDICT · PASS WITH FINDINGS · 0 BLOCKING</span>
+        <p><strong>独立 QA 结论：PASS WITH FINDINGS（带发现通过），764/764 项脚本检查通过，0 个阻断失败。</strong>QA 重新打开 3 个基线 + 3 个全量 <code>.blend</code>（只读、串行），核对 LOD0、旧 LOD1/LOD2、新增 LOD 的命名/隐藏/集合/材质/UV/法线/包围盒/矩阵、共享网格与失败名单；独立重算 LOD1 counted 三角面覆盖为 下院 99.1759% / 中院 99.7930% / 上院 99.9400%，与 <code>stats-full.json</code> 完全一致。</p>
+        <p>基线 <code>work/fullset/baseline.sha256</code> 7/7 OK、<code>work/standard/source.sha256</code> 7/7 OK；54 个基线范围文件的 mtime 无夜间运行后改动，43 个文件完成哈希清点。QA 未修改任何交付物；媒体 64 项检查与页面/文档/自检 142 项检查全部通过。本页 <code>?selftest=1</code> 为 <code>FULLSET_SELFTEST_PASS</code>（images 7、videos 3、posters 3、localResources 34）；基线结果页自检仍为 <code>RESULTS_SELFTEST_PASS</code>。</p>
+        <p>完整证据：<code>work/fullset/qa/QA.md</code>、<code>work/fullset/qa/qa.json</code>（项目相对路径）；本页与 <a href="data/qa-status.json">data/qa-status.json</a> 内嵌了 <code>status: "passed_with_findings"</code>、<code>qa_passed: true</code> 的 QA 摘要，不依赖外部文件。QA 完成后只刷新了 QA 状态与随之变化的文件哈希，LOD、媒体、基线与无关文件未动；刷新后的页面与文档由本地 <code>verify_page</code> 与 <code>?selftest=1</code> 再次复核。</p>
+      </div>
+
+      <div class="callout-grid" aria-label="QA 发现（Lead 已接受）">
+<div class="callout reveal">
+  <span class="callout__label">FINDING F1 · LOW · ACCEPTED · NON-BLOCKING</span>
+  <p><strong>LOD0 两个分诊属性更新（is_lod_target / lod_skip_reason）。</strong>下院 5,535 / 中院 2,877 / 上院 3,288，共 11,700 个 LOD0 对象的 is_lod_target / lod_skip_reason 更新（is_lod_target 变化 5,250 个）。这是 SPEC §3.3 的分诊要求；LOD0 几何、拓扑、材质、图片、名称、矩阵与旧 LOD1/LOD2 都不变。QA 判定 low、非阻断；Lead 于 2026-12-23 接受，无需重建。</p>
+</div>
+<div class="callout reveal">
+  <span class="callout__label">FINDING F2 · LOW · ACCEPTED · NON-BLOCKING</span>
+  <p><strong>新 LOD manifest 行的 material_names 按槽位顺序记录。</strong>新增 LOD1/LOD2 的 manifest 行保持材质槽位顺序，LOD0 行按字母序；8,530 行的材质名集合与材质数量都与场景一致，受影响的多材质新行 245/255（下院 238/244、中院 1/4、上院 6/7），没有材质数据块、槽位链接或场景顺序变化。QA 判定 low、非阻断；Lead 于 2026-12-23 接受，无需重建。</p>
+</div>
+      </div>
+
+      <ol class="policy reveal" aria-label="独立 QA 已经完成的项目">
+        <li class="policy__item">
+          <span class="policy__num">01 · BLENDS</span>
+          <h3>重开六个文件</h3>
+          <p>3 个基线 + 3 个全量，共 558 项场景检查（下院 184 / 中院 187 / 上院 187）全部通过；LOD0 11,892 件、旧 LOD1/LOD2、新变体、共享网格与失败名单都与报告一致。</p>
+        </li>
+        <li class="policy__item">
+          <span class="policy__num">02 · BASELINE & MEDIA</span>
+          <h3>基线与媒体</h3>
+          <p>baseline 与 source 各 7/7 OK；64 项媒体检查通过（13 PNG、3 MP4：ffprobe + 完整解码、240 帧 / 10 秒 / 24 fps、海报 = frame 0；标题 OCR 与循环运动）。</p>
+        </li>
+        <li class="policy__item">
+          <span class="policy__num">03 · PAGE / DOCS / SELFTEST</span>
+          <h3>页面、文档与自检</h3>
+          <p>142 项页面/文档/自检检查通过；34 个本地引用全部解析、外部资源 0、全部主要交付物均有链接。刷新后的页面与文档由本地 verify_page 复核。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       09 · LIMITS
+       ==================================================================== -->
+  <section class="section section--limits" id="limits" aria-labelledby="limits-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <div>
+          <p class="kicker">Limits · 如实记录</p>
+          <h2 id="limits-title">没做的事，<br>也写在这里。</h2>
+        </div>
+        <p class="lead">这些限制会一直留在文件与页面里：它们不是失败清单，而是使用前应该知道的口径。</p>
+      </header>
+
+      <ul class="limit-list">
+        <li><b>64 三角面门槛</b>LOD1 只做非 EXC 且 counted 三角面 ≥64 的 LOD0；更小的资产不会被静默忽略，而是逐件记录为 <code>below_fullset_lod1_min_triangles_64</code>。本次共 6,385 件（下院 2,928 / 中院 1,916 / 上院 1,541）。</li>
+        <li><b>未做贴图/材质/压缩优化</b>没有贴图降采样、材质合并或文件体积压缩；这次只改 LOD 几何变体，贴图与材质保持基线的引用关系。</li>
+        <li><b>没有运行时 benchmark</b>没有测加载时间、帧率、显存或绘制调用；页面里的数字不能换算成性能提升。</li>
+        <li><b>变体让文件更大</b>LOD1/LOD2 是额外的隐藏对象：全量对象 17,887 比基线 12,021 多 5,866；三院全量 .blend 合计 8,032,779,988 B，基线合计 5,446,047,036 B。</li>
+        <li><b>covered 的边界</b>覆盖只按 counted 三角面计算，不是 unique mesh，也不是“所有资产都有 LOD1”；LOD2 是否生成不影响这个数字。</li>
+        <li><b>LOD0 只改分诊字段</b>LOD0 的几何、材质、名称、变换、集合与旧 LOD1/LOD2 保持原样；只更新 <code>is_lod_target</code> / <code>lod_skip_reason</code> 两个分诊字段（下院 5,535 / 中院 2,877 / 上院 3,288，合计 11,700 个对象）。</li>
+        <li><b>基线未改、名称未写回</b>基线 7 个文件按 <code>work/fullset/baseline.sha256</code> 复核 7/7 未变，<code>source/</code> 未改；演示楼名没有写回主 .blend，<code>display_name</code> 仍是资产 id。</li>
+        <li><b>EXC 与失败项</b>EXC 对象 72 个保留原跳过原因；LOD1 目标失败 65 个，LOD2 目标失败 8 个（全部在中院）。失败目标保留 LOD0，LOD2 失败时保留已生成的 LOD1；未通过硬校验的成员不计入新增/全量。逐项原因见各院 lod-report-full.json。</li>
+        <li><b>包围盒保护重试（已披露）</b>中院 10 个、上院 24 个 LOD1 由顶点组权重保护包围盒极端条带后通过；下院与 LOD2 未使用。比例顺序、三角上限与全部硬校验未被放宽，数据记录在各院 lod-report-full.json 的 <code>protected_bbox_retry</code> / <code>deviations</code>。</li>
+        <li><b>白模与彩色视图口径</b>白模 hero / orbit 只取 LOD0，隐藏 VEG/PROP（与已批准样张一致；中院源场景本身无 VEG）；每个院的全量可见集合由 full-set 彩色视图展示，包含全部非 EXC 的 BLD+RD+VEG+PROP+TER LOD0；EXC 与 LOD1/LOD2 在所有图里隐藏。</li>
+        <li><b>渲染口径与视觉偏差</b>全量彩色视图用 <code>clay_studio</code> matcap + OBJECT 颜色（颜色板与背景按设计系统，光照偏离 STYLE 的 studio light 建议，已在 art 交接中披露）；中院 30 个 TER 网格法线朝下，仅在渲染内存中翻转、不写回 .blend；环绕视频下院用 8 AA，中院与上院用 FXAA（离线时间控制下的披露覆盖）。图内覆盖数字四舍五入到两位，表格保留四位。</li>
+        <li><b>地形基座</b>中院与上院主视觉中的大块浅色平面是源场景中的地形基座，不是缺失的模型；三院模型宽占比的差异来源于此。</li>
+      </ul>
+      <p class="limits__note">页面由最终 stats-full.json / lod-report-full.json 与磁盘文件汇总生成；若这些文件之后被重建，页面数字与图注需要同步更新。独立 QA 已于 2026-12-23 完成：PASS WITH FINDINGS，764/764 项通过，0 个阻断项，F1/F2 由 Lead 接受；结论见上一节 QA 结果与 data/qa-status.json。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap-wide">
+    <div class="footer__grid">
+      <div>
+        <p class="footer__brand">CUHK-SZ · CAMPUS 3D FULLSET ATLAS</p>
+        <p>生成 2026-12-23 · 三院全量优化 + Atlas · 离线单页，无外部字体、图片或脚本。</p>
+        <p>模型来源：上游校园 3D 资产（CC BY 4.0）· 渲染与验证：Blender 4.0.2 Workbench。基线交付物保持原样。</p>
+      </div>
+      <div>
+        <div class="footer__links">
+          <a href="#top">回到封面 ↑</a>
+          <a href="#results">优化结果</a>
+          <a href="#qa">QA 结论</a>
+          <a href="#limits">已知限制</a>
+          <a href="README.md">README.md</a>
+          <a href="REPORT.md">REPORT.md</a>
+          <a href="data/fullset.json">data/fullset.json</a>
+        </div>
+        <p>本页自检：在地址后加 <code>?selftest=1</code>，通过时标题变为 <code>FULLSET_SELFTEST_PASS</code>；独立 QA 已完成（PASS WITH FINDINGS，764/764，0 阻断；F1/F2 已接受），摘要见 <a href="data/qa-status.json">data/qa-status.json</a>。</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="图片查看">
+  <div class="lightbox__frame">
+    <img id="lightbox-img" alt="" data-selftest-skip>
+    <div class="lightbox__bar">
+      <span class="lightbox__caption" id="lightbox-caption"></span>
+      <button class="lightbox__close" type="button" data-lightbox-close aria-label="关闭大图">×</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* ==========================================================================
+   Fullset Atlas · atlas.js
+   Offline, dependency-free progressive enhancement.
+   - mobile nav
+   - scroll progress + nav scroll-spy
+   - reveal-on-scroll (respects reduced motion)
+   - click-to-play overlay for local <video>
+   - native <dialog> lightbox for figures
+   - ?selftest=1 contract: sets <title> to FULLSET_SELFTEST_PASS / _FAIL,
+     checks local assets, external resources, broken images, required sections.
+   Embed inline in deliverables/fullset/index.html (or load with defer).
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  document.documentElement.classList.add('js');
+
+  function all(selector, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(selector));
+  }
+  function one(selector, root) {
+    return (root || document).querySelector(selector);
+  }
+  function on(el, type, handler, opts) {
+    if (el) el.addEventListener(type, handler, opts || false);
+  }
+
+  /* ------------------------------------------------------------------------
+     Navigation toggle
+     ------------------------------------------------------------------------ */
+  function initNav() {
+    var toggle = one('[data-nav-toggle]');
+    var nav = one('[data-nav]');
+    if (!toggle || !nav) return;
+
+    on(toggle, 'click', function () {
+      var open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    on(nav, 'click', function (event) {
+      var link = event.target && event.target.closest ? event.target.closest('a') : null;
+      if (!link) return;
+      nav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+
+    on(document, 'keydown', function (event) {
+      if (event.key !== 'Escape' || !nav.classList.contains('is-open')) return;
+      nav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+    });
+
+    on(window, 'resize', function () {
+      if (window.innerWidth > 860 && nav.classList.contains('is-open')) {
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Scroll progress + scroll-spy
+     ------------------------------------------------------------------------ */
+  function initScroll() {
+    var progress = one('[data-scroll-progress]');
+    var links = all('.site-nav a[href^="#"]');
+    var entries = [];
+    links.forEach(function (link) {
+      var id = link.getAttribute('href').slice(1);
+      var el = id ? document.getElementById(id) : null;
+      if (el) entries.push({ id: id, link: link, el: el });
+    });
+
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var doc = document.documentElement;
+      var scrollY = window.pageYOffset || doc.scrollTop || 0;
+      var max = doc.scrollHeight - window.innerHeight;
+      if (progress) {
+        var ratio = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+        progress.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+      }
+      if (!entries.length) return;
+      var probe = scrollY + window.innerHeight * 0.30;
+      var current = entries[0];
+      entries.forEach(function (entry) {
+        if (entry.el.getBoundingClientRect().top + scrollY <= probe) current = entry;
+      });
+      if (window.innerHeight + scrollY >= doc.scrollHeight - 2) current = entries[entries.length - 1];
+      entries.forEach(function (entry) {
+        if (entry === current) entry.link.setAttribute('aria-current', 'true');
+        else entry.link.removeAttribute('aria-current');
+      });
+    }
+    function request() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+    on(window, 'scroll', request, { passive: true });
+    on(window, 'resize', request);
+    update();
+  }
+
+  /* ------------------------------------------------------------------------
+     Reveal on scroll
+     ------------------------------------------------------------------------ */
+  function initReveal() {
+    var nodes = all('.reveal');
+    if (!nodes.length) return;
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !('IntersectionObserver' in window)) {
+      nodes.forEach(function (node) { node.classList.add('is-visible'); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.06 });
+    nodes.forEach(function (node) { observer.observe(node); });
+  }
+
+  /* ------------------------------------------------------------------------
+     Video: custom play badge + native controls
+     ------------------------------------------------------------------------ */
+  function initVideos() {
+    all('[data-video]').forEach(function (wrap) {
+      var video = one('video', wrap);
+      var button = one('[data-video-play]', wrap);
+      if (!video) return;
+
+      var baseLabel = video.getAttribute('aria-label') || '校园 360° 环绕视频';
+      function sync() {
+        if (!button) return;
+        var playing = !video.paused && !video.ended && video.readyState > 2;
+        button.classList.toggle('is-hidden', playing);
+        button.setAttribute('aria-hidden', playing ? 'true' : 'false');
+        button.tabIndex = playing ? -1 : 0;
+        button.setAttribute('aria-label', playing ? '暂停' + baseLabel : '播放' + baseLabel);
+      }
+      if (button) {
+        on(button, 'click', function () {
+          if (video.paused || video.ended) {
+            var attempt = video.play();
+            if (attempt && typeof attempt.catch === 'function') attempt.catch(function () {});
+          } else {
+            video.pause();
+          }
+        });
+      }
+      on(video, 'play', sync);
+      on(video, 'playing', sync);
+      on(video, 'pause', sync);
+      on(video, 'ended', sync);
+      on(video, 'loadedmetadata', sync);
+      sync();
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Lightbox (native dialog)
+     ------------------------------------------------------------------------ */
+  function initLightbox() {
+    var dialog = one('#lightbox');
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+    var image = one('#lightbox-img', dialog);
+    var caption = one('#lightbox-caption', dialog);
+    var closeBtn = one('[data-lightbox-close]', dialog);
+    if (!image) return;
+
+    function open(trigger, href) {
+      var inline = trigger.querySelector ? trigger.querySelector('img') : null;
+      image.src = href;
+      image.alt = (inline && inline.alt) || trigger.getAttribute('aria-label') || '';
+      if (caption) {
+        caption.textContent = (inline && inline.alt) || trigger.getAttribute('data-caption') ||
+          trigger.getAttribute('aria-label') || href;
+      }
+      if (dialog.open) dialog.close();
+      dialog.showModal();
+    }
+
+    on(document, 'click', function (event) {
+      var trigger = event.target && event.target.closest ? event.target.closest('a[data-lightbox]') : null;
+      if (!trigger) return;
+      var href = trigger.getAttribute('href');
+      if (!href) return;
+      event.preventDefault();
+      open(trigger, href);
+    });
+
+    on(closeBtn, 'click', function () { dialog.close(); });
+    on(dialog, 'click', function (event) {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     ?selftest=1
+     ------------------------------------------------------------------------ */
+  function initSelftest() {
+    var query;
+    try {
+      query = new URLSearchParams(window.location.search);
+    } catch (err) {
+      query = null;
+    }
+    if (!query || query.get('selftest') !== '1') return;
+
+    function finish(passed, data) {
+      document.title = passed ? 'FULLSET_SELFTEST_PASS' : 'FULLSET_SELFTEST_FAIL';
+      data.passed = passed;
+      data.generatedAt = new Date().toISOString();
+      window.__FULLSET_SELFTEST__ = data;
+      var existing = document.getElementById('selftest-result');
+      if (existing) existing.remove();
+      var pre = document.createElement('pre');
+      pre.id = 'selftest-result';
+      pre.hidden = true;
+      pre.textContent = JSON.stringify(data, null, 2);
+      document.body.appendChild(pre);
+      if (window.console && console.log) {
+        console.log('FULLSET_SELFTEST ' + JSON.stringify(data));
+      }
+    }
+
+    function isExternal(raw) {
+      if (!raw) return false;
+      var value = String(raw).trim();
+      if (!value) return false;
+      if (/^(#|data:|blob:|mailto:|tel:|javascript:)/i.test(value)) return false;
+      if (/^\/\//.test(value)) return true;
+      try {
+        var url = new URL(value, window.location.href);
+        return url.protocol === 'http:' || url.protocol === 'https:';
+      } catch (err) {
+        return true;
+      }
+    }
+
+    function isLocalAsset(raw) {
+      if (!raw) return false;
+      var value = String(raw).trim();
+      if (!value) return false;
+      return !/^(#|data:|blob:|mailto:|tel:|javascript:)/i.test(value);
+    }
+
+    function collectSrcset(value) {
+      return String(value || '').split(',').map(function (part) {
+        return part.trim().split(/\s+/)[0];
+      }).filter(Boolean);
+    }
+
+    function scanCss(text, where, external) {
+      if (!text) return;
+      if (/@import\s+(?:url\()?\s*['"]?(?:https?:)?\/\//i.test(text)) {
+        external.push(where + ': @import');
+      }
+      var re = /url\(\s*(['"]?)((?:https?:)?\/\/[^)]+?)\1\s*\)/gi;
+      var match;
+      while ((match = re.exec(text))) {
+        external.push(where + ': ' + match[2]);
+      }
+    }
+
+    function loadImage(url) {
+      return new Promise(function (resolve) {
+        var settled = false;
+        var timer = window.setTimeout(function () {
+          if (settled) return;
+          settled = true;
+          resolve({ url: url, ok: false, reason: 'timeout' });
+        }, 9000);
+        var probe = new Image();
+        probe.onload = function () {
+          if (settled) return;
+          settled = true;
+          window.clearTimeout(timer);
+          resolve({ url: url, ok: probe.naturalWidth > 0 && probe.naturalHeight > 0, reason: 'load' });
+        };
+        probe.onerror = function () {
+          if (settled) return;
+          settled = true;
+          window.clearTimeout(timer);
+          resolve({ url: url, ok: false, reason: 'error' });
+        };
+        probe.src = url;
+      });
+    }
+
+    function run() {
+      var data = {
+        check: 'fullset-page-selftest/v1',
+        protocol: window.location.protocol,
+        images: 0,
+        posters: 0,
+        videos: 0,
+        localResources: 0,
+        externalResources: [],
+        brokenImages: [],
+        missingSections: [],
+        missingCampusMedia: []
+      };
+      try {
+        var requiredAttr = document.body.getAttribute('data-selftest-required') || 'top,lower,middle,upper,results,files,limits';
+        var required = requiredAttr.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+        data.requiredSections = required;
+        required.forEach(function (id) {
+          if (!document.getElementById(id)) data.missingSections.push(id);
+        });
+
+        var minimumImages = parseInt(document.body.getAttribute('data-selftest-min-images') || '7', 10);
+
+        /* external resource scan: DOM attributes */
+        var nodes = all('[src], [href], [poster], [srcset], [style]');
+        var localSet = Object.create(null);
+        nodes.forEach(function (node) {
+          ['src', 'href', 'poster'].forEach(function (attr) {
+            var value = node.getAttribute(attr);
+            if (value == null) return;
+            if (isExternal(value)) {
+              data.externalResources.push(attr + '=' + value);
+            } else if (isLocalAsset(value)) {
+              localSet[value] = true;
+            }
+          });
+          var srcset = node.getAttribute('srcset');
+          if (srcset) {
+            collectSrcset(srcset).forEach(function (value) {
+              if (isExternal(value)) data.externalResources.push('srcset=' + value);
+              else if (isLocalAsset(value)) localSet[value] = true;
+            });
+          }
+          if (node.hasAttribute('style')) scanCss(node.getAttribute('style'), 'inline style', data.externalResources);
+        });
+        data.localResources = Object.keys(localSet).length;
+
+        /* external resource scan: <style> + accessible CSSOM */
+        all('style').forEach(function (style, index) {
+          scanCss(style.textContent, 'style[' + index + ']', data.externalResources);
+        });
+        Array.prototype.forEach.call(document.styleSheets || [], function (sheet, index) {
+          var rules;
+          try { rules = sheet.cssRules; } catch (err) { return; }
+          if (!rules) return;
+          Array.prototype.forEach.call(rules, function (rule) {
+            var text = rule && rule.cssText ? rule.cssText : '';
+            scanCss(text, 'stylesheet[' + index + ']', data.externalResources);
+          });
+        });
+        var refresh = one('meta[http-equiv="refresh"]');
+        if (refresh) {
+          var content = refresh.getAttribute('content') || '';
+          var parts = content.split(/[;,]/).map(function (s) { return s.trim(); });
+          parts.forEach(function (part) {
+            if (/^(https?:)?\/\//i.test(part)) data.externalResources.push('meta refresh=' + part);
+          });
+        }
+
+        /* videos are structurally required in each campus section */
+        var videos = all('video');
+        data.videos = videos.length;
+        videos.forEach(function (video) {
+          var playable = video.querySelector('source[src]') || video.getAttribute('src');
+          if (!playable) data.missingCampusMedia.push('video-source');
+        });
+
+        /* images + posters */
+        var images = all('img:not([data-selftest-skip])');
+        data.images = images.length;
+        var imageUrls = [];
+        images.forEach(function (img) {
+          var src = img.getAttribute('src');
+          if (!src) {
+            data.brokenImages.push('(img without src)');
+            return;
+          }
+          var resolved = img.currentSrc || img.src || src;
+          if (isExternal(src)) data.externalResources.push('img=' + src);
+          imageUrls.push(resolved);
+        });
+        var posterUrls = [];
+        all('video[poster]').forEach(function (video) {
+          var poster = video.getAttribute('poster');
+          if (!poster) return;
+          data.posters += 1;
+          if (isExternal(poster)) data.externalResources.push('poster=' + poster);
+          try { posterUrls.push(new URL(poster, window.location.href).href); }
+          catch (err) { data.brokenImages.push(poster); }
+        });
+
+        ['lower', 'middle', 'upper'].forEach(function (id) {
+          var section = document.getElementById(id);
+          if (!section) return;
+          if (!section.querySelector('img')) data.missingCampusMedia.push(id + ':img');
+          if (!section.querySelector('video source[src], video[src]')) data.missingCampusMedia.push(id + ':video');
+        });
+
+        if (images.length < minimumImages) data.missingCampusMedia.push('min-images<' + minimumImages);
+
+        var urls = imageUrls.concat(posterUrls).filter(function (value, index, array) {
+          return value && array.indexOf(value) === index;
+        });
+
+        Promise.all(urls.map(loadImage)).then(function (results) {
+          results.forEach(function (item) {
+            if (!item.ok) data.brokenImages.push(item.url + ' (' + item.reason + ')');
+          });
+          data.externalResources = data.externalResources.filter(function (value, index, array) {
+            return array.indexOf(value) === index;
+          });
+          data.brokenImages = data.brokenImages.filter(function (value, index, array) {
+            return array.indexOf(value) === index;
+          });
+          data.missingSections = data.missingSections.filter(function (value, index, array) {
+            return array.indexOf(value) === index;
+          });
+          data.missingCampusMedia = data.missingCampusMedia.filter(function (value, index, array) {
+            return array.indexOf(value) === index;
+          });
+          var passed = data.externalResources.length === 0 &&
+            data.brokenImages.length === 0 &&
+            data.missingSections.length === 0 &&
+            data.missingCampusMedia.length === 0 &&
+            data.images >= minimumImages;
+          finish(passed, data);
+        }).catch(function (err) {
+          data.error = String(err && err.message ? err.message : err);
+          finish(false, data);
+        });
+      } catch (err) {
+        data.error = String(err && err.message ? err.message : err);
+        finish(false, data);
+      }
+    }
+
+    if (document.readyState === 'complete') {
+      window.setTimeout(run, 80);
+    } else {
+      window.addEventListener('load', function () { window.setTimeout(run, 80); });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Init
+     ------------------------------------------------------------------------ */
+  function init() {
+    initNav();
+    initScroll();
+    initReveal();
+    initVideos();
+    initLightbox();
+    initSelftest();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>

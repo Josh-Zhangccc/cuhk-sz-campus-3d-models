@@ -1,0 +1,816 @@
+{
+  "schema": "fullset-campus-stats/1.0",
+  "task": "build-upper",
+  "run": "run-mxyxlpui-5iun",
+  "rules_version": "fullset/1.0",
+  "campus": "UC",
+  "campus_label": "Upper Campus",
+  "campus_label_zh": "上院",
+  "generated_at": "2026-12-23T03:21:54+08:00",
+  "generated_from": {
+    "base_blend": "deliverables/upper-campus/Upper_Campus.blend",
+    "base_manifest": "deliverables/upper-campus/manifest.csv",
+    "full_blend": "deliverables/fullset/upper/Upper_Campus_Full.blend",
+    "full_manifest": "deliverables/fullset/upper/manifest-full.csv",
+    "validation_report": "work/fullset/upper/validation-report.json"
+  },
+  "policy": {
+    "lod1_min_triangles": 64,
+    "lod2_min_triangles": 10000,
+    "lod1_ratios": [
+      0.5,
+      0.4,
+      0.3,
+      0.25,
+      0.55,
+      0.6
+    ],
+    "lod2_ratios": [
+      0.25,
+      0.2,
+      0.15,
+      0.1
+    ],
+    "lod1_max_tri_ratio": 0.6,
+    "lod2_max_tri_ratio": 0.25,
+    "bbox_drift_tolerance": 0.05,
+    "matrix_tolerance": 1e-06,
+    "decimate_type": "COLLAPSE",
+    "shared_mesh": "one Decimate pass per shared LOD0 mesh datablock; LOD objects share the resulting mesh"
+  },
+  "base": {
+    "blend": {
+      "path": "deliverables/upper-campus/Upper_Campus.blend",
+      "bytes": 1867730696,
+      "sha256": "de846729284f7bd7f0dae5c28255dc77c2930db0ec8c0e19235cdf4a7905a621"
+    },
+    "manifest": {
+      "path": "deliverables/upper-campus/manifest.csv",
+      "bytes": 1032756,
+      "sha256": "ff0bd846a8b5d9aaef87e268b88b933e4908adcdb2959877469dd81e8f3d2760"
+    },
+    "object_counts": {
+      "objects_total": 3386,
+      "lod0_objects": 3343,
+      "lod1_objects": 40,
+      "lod2_objects": 3
+    },
+    "lod0_counted_triangles": 59800993,
+    "mesh_datablocks": 3123,
+    "lod0_unique_mesh_datablocks": 3080,
+    "lod0_unique_mesh_triangles": 11551085,
+    "images": 156,
+    "packed_images": 156,
+    "materials": 286,
+    "collections": 26,
+    "existing_lod1_assets": [
+      "UC_BLD_000002",
+      "UC_BLD_000004",
+      "UC_BLD_000076",
+      "UC_BLD_000077",
+      "UC_BLD_000226",
+      "UC_BLD_000228",
+      "UC_BLD_000229",
+      "UC_BLD_000231",
+      "UC_BLD_000239",
+      "UC_BLD_000565",
+      "UC_BLD_000567",
+      "UC_BLD_000591",
+      "UC_BLD_000710",
+      "UC_BLD_000730",
+      "UC_BLD_000757",
+      "UC_BLD_000774",
+      "UC_BLD_000780",
+      "UC_BLD_000781",
+      "UC_BLD_000788",
+      "UC_BLD_000805",
+      "UC_BLD_000831",
+      "UC_BLD_000954",
+      "UC_BLD_000996",
+      "UC_BLD_001193",
+      "UC_BLD_001194",
+      "UC_BLD_001319",
+      "UC_BLD_001387",
+      "UC_BLD_001397",
+      "UC_BLD_001398",
+      "UC_BLD_001400",
+      "UC_BLD_001404",
+      "UC_BLD_001405",
+      "UC_BLD_001411",
+      "UC_BLD_001414",
+      "UC_BLD_001415",
+      "UC_BLD_001746",
+      "UC_BLD_001751",
+      "UC_BLD_001777",
+      "UC_BLD_001780",
+      "UC_BLD_001787"
+    ],
+    "existing_lod2_assets": [
+      "UC_BLD_000239",
+      "UC_BLD_000831",
+      "UC_BLD_000996"
+    ]
+  },
+  "full": {
+    "blend": {
+      "path": "deliverables/fullset/upper/Upper_Campus_Full.blend",
+      "bytes": 3130129996,
+      "sha256": "7d7c1360c3304b1fc8d524cea41804f0afb79cbb57cbc3821a4cb4564f53261c"
+    },
+    "manifest": {
+      "path": "deliverables/fullset/upper/manifest-full.csv",
+      "bytes": 1739113,
+      "sha256": "94f697d8bf3a405218fb7cdc673ca13b4301542f74f9b9e42ad63b283f58ec49",
+      "rows": 5334
+    },
+    "object_counts": {
+      "objects_total": 5334,
+      "mesh_objects_total": 5334,
+      "lod0_objects": 3343,
+      "lod1_objects_total": 1783,
+      "lod2_objects_total": 208,
+      "existing_lod1_objects": 40,
+      "existing_lod2_objects": 3,
+      "new_lod1_objects": 1743,
+      "new_lod2_objects": 205
+    },
+    "mesh_datablocks": {
+      "base": 3123,
+      "new_lod1": 1571,
+      "new_lod2": 83,
+      "total": 4777
+    },
+    "triangles": {
+      "lod0_counted": 59800993,
+      "lod0_non_exc_counted": 59799301,
+      "lod0_unique_mesh_triangles": 11551085,
+      "lod1_counted": 29879052,
+      "lod2_counted": 14609971,
+      "new_lod1_counted": 28738699,
+      "new_lod2_counted": 14496801,
+      "new_lod1_unique_mesh_triangles": 4614309,
+      "new_lod2_unique_mesh_triangles": 2439281,
+      "lod0_unique_mesh_count": 3080
+    },
+    "coverage": {
+      "definition": "sum LOD0 counted triangles of non-EXC assets that have a LOD1 / sum LOD0 counted triangles of all non-EXC assets",
+      "numerator_lod0_triangles_with_lod1": 59763396,
+      "denominator_non_exc_lod0_triangles": 59799301,
+      "ratio": 0.99939957,
+      "percent": 99.94,
+      "required_min_percent": 99.0,
+      "ok": true,
+      "target_coverage_percent": 99.9974,
+      "target_coverage_ratio": 0.99997363,
+      "lod2_target_coverage_percent": 100.0,
+      "lod2_target_coverage_ratio": 1.0
+    },
+    "triage_reasons": {
+      "below_fullset_lod1_min_triangles_64": 1541,
+      "lod1_target_with_lod1": 1783,
+      "lod1_target_without_lod1": 4,
+      "exc_kept": 15
+    },
+    "images": 156,
+    "missing_images": 0,
+    "materials": 286,
+    "collections": 26,
+    "images_unchanged": true,
+    "shared_mesh": {
+      "lod1": {
+        "new_objects": 1743,
+        "new_unique_meshes": 1571,
+        "shared_meshes": 26,
+        "shared_instances": 198,
+        "decimations_saved_by_sharing": 172,
+        "largest_shared_group": 57,
+        "counted_new_lod_triangles": 28738699,
+        "unique_new_lod_mesh_triangles": 4614309
+      },
+      "lod2": {
+        "new_objects": 205,
+        "new_unique_meshes": 83,
+        "shared_meshes": 5,
+        "shared_instances": 127,
+        "decimations_saved_by_sharing": 122,
+        "largest_shared_group": 57,
+        "counted_new_lod_triangles": 14496801,
+        "unique_new_lod_mesh_triangles": 2439281
+      }
+    }
+  },
+  "lod": {
+    "targets": {
+      "lod1_targets": 1787,
+      "lod1_existing": 40,
+      "lod1_new_expected": 1747,
+      "lod1_new_created": 1743,
+      "lod1_failures": 4,
+      "lod2_targets": 208,
+      "lod2_existing": 3,
+      "lod2_new_expected": 205,
+      "lod2_new_created": 205,
+      "lod2_failures": 0
+    },
+    "lod1_substitution_triangle_ratio_counted": 0.49995573,
+    "lod2_substitution_triangle_ratio_counted": 0.24999809,
+    "lod1_unique_new_meshes": 1571,
+    "lod2_unique_new_meshes": 83,
+    "ratio_distribution": {
+      "lod1": {
+        "allowed_ratios": [
+          0.5,
+          0.4,
+          0.3,
+          0.25,
+          0.55,
+          0.6
+        ],
+        "tried_order": [
+          0.5,
+          0.4,
+          0.3,
+          0.25,
+          0.55,
+          0.6
+        ],
+        "chosen_ratio_counts_per_created_object": {
+          "0.6": 4,
+          "0.55": 2,
+          "0.5": 1724,
+          "0.4": 6,
+          "0.3": 5,
+          "0.25": 2
+        },
+        "chosen_ratio_counts_per_decimation_group": {
+          "0.6": 4,
+          "0.55": 2,
+          "0.5": 1552,
+          "0.4": 6,
+          "0.3": 5,
+          "0.25": 2
+        },
+        "cap_ratio": 0.6,
+        "max_allowed_tri_ratio": 0.6
+      },
+      "lod2": {
+        "allowed_ratios": [
+          0.25,
+          0.2,
+          0.15,
+          0.1
+        ],
+        "tried_order": [
+          0.25,
+          0.2,
+          0.15,
+          0.1
+        ],
+        "chosen_ratio_counts_per_created_object": {
+          "0.25": 205
+        },
+        "chosen_ratio_counts_per_decimation_group": {
+          "0.25": 83
+        },
+        "cap_ratio": 0.25,
+        "max_allowed_tri_ratio": 0.25
+      }
+    },
+    "note_zh": "LOD1/LOD2 是额外的隐藏变体对象，全部 LOD0 几何原样保留；本统计不构成运行时性能或加速比声明。"
+  },
+  "protected_bbox_retry": {
+    "applied_levels": [
+      1
+    ],
+    "accepted_groups": 24,
+    "accepted_objects": 24,
+    "mechanism": "Decimate COLLAPSE with the modifier's vertex_group weighting (invert_vertex_group=True, vertex_group_factor=1.0) protecting a band at the object's world-bbox extremes; same ratio order and caps, every other acceptance check unchanged",
+    "mechanism_zh": "对标准比例全部被硬检查否决的唯一网格 LOD1 目标，重试 Decimate COLLAPSE，用修改器顶点组权重保护世界包围盒极端 5%–10% 条带；比例顺序、三角面上限与其他硬检查全部不变，只有全部通过才接受。",
+    "lod2_protected_retry": false,
+    "entries": [
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_000033"
+        ],
+        "new_object_names": [
+          "UC_BLD_000033_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            2
+          ],
+          "eps": 0.1,
+          "protected_vertices": 481
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_000483"
+        ],
+        "new_object_names": [
+          "UC_BLD_000483_LOD1"
+        ],
+        "ratio_parameter": 0.3,
+        "protection": {
+          "axes": [
+            0
+          ],
+          "eps": 0.1,
+          "protected_vertices": 230
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_000596"
+        ],
+        "new_object_names": [
+          "UC_BLD_000596_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            0
+          ],
+          "eps": 0.1,
+          "protected_vertices": 2333
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_000599"
+        ],
+        "new_object_names": [
+          "UC_BLD_000599_LOD1"
+        ],
+        "ratio_parameter": 0.3,
+        "protection": {
+          "axes": [
+            2
+          ],
+          "eps": 0.1,
+          "protected_vertices": 411
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_000750"
+        ],
+        "new_object_names": [
+          "UC_BLD_000750_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            2
+          ],
+          "eps": 0.1,
+          "protected_vertices": 114
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_000754"
+        ],
+        "new_object_names": [
+          "UC_BLD_000754_LOD1"
+        ],
+        "ratio_parameter": 0.3,
+        "protection": {
+          "axes": [
+            2
+          ],
+          "eps": 0.1,
+          "protected_vertices": 1370
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_000761"
+        ],
+        "new_object_names": [
+          "UC_BLD_000761_LOD1"
+        ],
+        "ratio_parameter": 0.25,
+        "protection": {
+          "axes": [
+            0
+          ],
+          "eps": 0.1,
+          "protected_vertices": 136
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_000865"
+        ],
+        "new_object_names": [
+          "UC_BLD_000865_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            0,
+            1
+          ],
+          "eps": 0.1,
+          "protected_vertices": 591
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_000876"
+        ],
+        "new_object_names": [
+          "UC_BLD_000876_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            0
+          ],
+          "eps": 0.1,
+          "protected_vertices": 940
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_000880"
+        ],
+        "new_object_names": [
+          "UC_BLD_000880_LOD1"
+        ],
+        "ratio_parameter": 0.3,
+        "protection": {
+          "axes": [
+            2
+          ],
+          "eps": 0.1,
+          "protected_vertices": 523
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_001028"
+        ],
+        "new_object_names": [
+          "UC_BLD_001028_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            1
+          ],
+          "eps": 0.1,
+          "protected_vertices": 26
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_001055"
+        ],
+        "new_object_names": [
+          "UC_BLD_001055_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            0
+          ],
+          "eps": 0.1,
+          "protected_vertices": 64
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_001120"
+        ],
+        "new_object_names": [
+          "UC_BLD_001120_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            0
+          ],
+          "eps": 0.1,
+          "protected_vertices": 48
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_001287"
+        ],
+        "new_object_names": [
+          "UC_BLD_001287_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            0
+          ],
+          "eps": 0.1,
+          "protected_vertices": 67
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_001407"
+        ],
+        "new_object_names": [
+          "UC_BLD_001407_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            2
+          ],
+          "eps": 0.1,
+          "protected_vertices": 2223
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_001875"
+        ],
+        "new_object_names": [
+          "UC_BLD_001875_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            0
+          ],
+          "eps": 0.1,
+          "protected_vertices": 106
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_001896"
+        ],
+        "new_object_names": [
+          "UC_BLD_001896_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            2
+          ],
+          "eps": 0.1,
+          "protected_vertices": 41
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_PROP_000207"
+        ],
+        "new_object_names": [
+          "UC_PROP_000207_LOD1"
+        ],
+        "ratio_parameter": 0.6,
+        "protection": {
+          "axes": [
+            1
+          ],
+          "eps": 0.1,
+          "protected_vertices": 70
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_PROP_000209"
+        ],
+        "new_object_names": [
+          "UC_PROP_000209_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            2
+          ],
+          "eps": 0.1,
+          "protected_vertices": 48
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_RD_000001"
+        ],
+        "new_object_names": [
+          "UC_RD_000001_LOD1"
+        ],
+        "ratio_parameter": 0.6,
+        "protection": {
+          "axes": [
+            0
+          ],
+          "eps": 0.1,
+          "protected_vertices": 64
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_TER_000008"
+        ],
+        "new_object_names": [
+          "UC_TER_000008_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            2
+          ],
+          "eps": 0.1,
+          "protected_vertices": 300
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_TER_000112"
+        ],
+        "new_object_names": [
+          "UC_TER_000112_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            1
+          ],
+          "eps": 0.1,
+          "protected_vertices": 33
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_TER_000234"
+        ],
+        "new_object_names": [
+          "UC_TER_000234_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            2
+          ],
+          "eps": 0.1,
+          "protected_vertices": 32
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_TER_000243"
+        ],
+        "new_object_names": [
+          "UC_TER_000243_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            2
+          ],
+          "eps": 0.1,
+          "protected_vertices": 237
+        }
+      }
+    ],
+    "note_zh": "这是本地构建适配，不属于原脚本行为；逐项方案（轴向/比例/保护顶点数）与尝试记录保存在 work/fullset/<campus>/build-records.json。"
+  },
+  "triage": {
+    "reasons": {
+      "below_fullset_lod1_min_triangles_64": 1541,
+      "lod1_target_with_lod1": 1783,
+      "lod1_target_without_lod1": 4,
+      "exc_kept": 15
+    },
+    "lod0_objects_with_changed_triage_fields": 3288,
+    "changed_fields": [
+      "is_lod_target",
+      "lod_skip_reason"
+    ],
+    "failures": [
+      {
+        "asset_id": "UC_BLD_000143",
+        "object_name": "UC_BLD_000143_LOD0",
+        "object_mesh": "Mesh668",
+        "lod": 1,
+        "reason": "object checks failed: bbox_drift",
+        "attempts": 78
+      },
+      {
+        "asset_id": "UC_BLD_000470",
+        "object_name": "UC_BLD_000470_LOD0",
+        "object_mesh": "Mesh1536",
+        "lod": 1,
+        "reason": "object checks failed: bbox_drift",
+        "attempts": 78
+      },
+      {
+        "asset_id": "UC_BLD_000558",
+        "object_name": "UC_BLD_000558_LOD0",
+        "object_mesh": "Mesh476",
+        "lod": 1,
+        "reason": "tri_cap: 327 tris is outside (0, 0.6 * 424]",
+        "attempts": 78
+      },
+      {
+        "asset_id": "UC_TER_000052",
+        "object_name": "UC_TER_000052_LOD0",
+        "object_mesh": "Mesh101",
+        "lod": 1,
+        "reason": "tri_cap: 895 tris is outside (0, 0.6 * 895]",
+        "attempts": 78
+      }
+    ],
+    "failure_count": 4,
+    "failure_summary": {
+      "1:UC_BLD_000143": 1,
+      "1:UC_BLD_000470": 1,
+      "1:UC_BLD_000558": 1,
+      "1:UC_TER_000052": 1
+    }
+  },
+  "files": {
+    "blend": "deliverables/fullset/upper/Upper_Campus_Full.blend",
+    "manifest_full": "deliverables/fullset/upper/manifest-full.csv"
+  },
+  "attainment": {
+    "target_new_lod1": 1747,
+    "target_new_lod2": 205,
+    "actual_new_lod1": 1743,
+    "actual_new_lod2": 205,
+    "target_final_objects": 5338,
+    "actual_final_objects": 5334,
+    "all_targets_met": false,
+    "lod1_failures": 4,
+    "lod2_failures": 0,
+    "coverage_requirement_met": true,
+    "note": "Non-attainment is reported honestly; spec allows recorded failures while LOD1 counted-triangle coverage stays >= 99%."
+  },
+  "validation": {
+    "all_checks_ok": true,
+    "check_count": 41,
+    "failed_check_count": 0,
+    "report": "work/fullset/upper/validation-report.json",
+    "label": "final",
+    "validated_blend_sha256": "7d7c1360c3304b1fc8d524cea41804f0afb79cbb57cbc3821a4cb4564f53261c",
+    "validated_blend_bytes": 3130129996
+  },
+  "baseline_integrity": {
+    "file": "work/fullset/baseline.sha256",
+    "all_files_unchanged": true,
+    "files": {
+      "deliverables/lower-campus/Lower_Campus.blend": true,
+      "deliverables/middle-campus/Middle_Campus.blend": true,
+      "deliverables/upper-campus/Upper_Campus.blend": true,
+      "deliverables/lower-campus/manifest.csv": true,
+      "deliverables/middle-campus/manifest.csv": true,
+      "deliverables/upper-campus/manifest.csv": true,
+      "deliverables/campus-standard/results.html": true
+    }
+  },
+  "qa_flags": {
+    "all_targets_met": false,
+    "all_checks_ok": true,
+    "check_count": 41,
+    "failed_check_count": 0,
+    "coverage_ok": true,
+    "existing_lod_preserved": true,
+    "base_lod0_geometry_unchanged": true,
+    "old_target_metadata_preserved": true
+  },
+  "limitations_zh": [
+    "LOD1 门槛为 64 个计数三角面；低于门槛的细小资产保留 LOD0、不生成 LOD1，原因在 manifest-full.csv 中逐项写明。",
+    "未做贴图降采样、材质合并，未修改 LOD0 几何或变换，未把名称写回 .blend。",
+    "LOD1/LOD2 是额外隐藏对象；没有运行时基准或加速比声明。",
+    "基线交付物与 source/ 保持原样，已按 work/fullset/baseline.sha256 复核。",
+    "其中 24 个 LOD1 目标的标准减面全部被硬检查否决，改用 Decimate COLLAPSE 的顶点组权重保护包围盒极端条带重试后通过（比例顺序、≤0.60 上限与全部硬检查不变）；逐项方案记录在 lod-report-full.json。",
+    "未达成的目标共 4 个（LOD1 4 / LOD2 0），逐项原因在 lod-report-full.json 与 stats-full.json 中列出。",
+    "带保护的包围盒条带重试只用于 LOD1；最终仍有 4 个 LOD1 和 0 个 LOD2 目标未生成（保留 LOD0；LOD2 未生成时其 LOD1 仍保留），未再进一步重试。"
+  ],
+  "summary_zh": "上院全量 LOD 完成：3343 个 LOD0 资产中 1787 个达到 LOD1 门槛（≥64 计数三角面），新增 LOD1 1743 个（既有 40 个保留），新增 LOD2 205 个（既有 3 个保留）；LOD1 计数三角面覆盖率 99.94%；共享网格按网格数据块只减面一次并复用于对应 LOD 对象。其中 24 个 LOD1 经包围盒保护重试通过。"
+}

@@ -1,0 +1,1290 @@
+{
+  "schema": "fullset-lod-report/1.0",
+  "task": "build-upper",
+  "run": "run-mxyxlpui-5iun",
+  "rules_version": "fullset/1.0",
+  "campus": "UC",
+  "campus_label": "Upper Campus",
+  "generated_at": "2026-12-23T03:21:54+08:00",
+  "spec": "work/fullset/SPEC.md",
+  "policy": {
+    "lod1": {
+      "min_triangles": 64,
+      "ratio_try_order": [
+        0.5,
+        0.4,
+        0.3,
+        0.25,
+        0.55,
+        0.6
+      ],
+      "max_tri_ratio": 0.6,
+      "decimate": "COLLAPSE"
+    },
+    "lod2": {
+      "min_triangles": 10000,
+      "ratio_try_order": [
+        0.25,
+        0.2,
+        0.15,
+        0.1
+      ],
+      "max_tri_ratio": 0.25,
+      "decimate": "COLLAPSE"
+    },
+    "bbox_drift_tolerance": 0.05,
+    "matrix_tolerance": 1e-06,
+    "degenerate_faces_limit": "source_degenerate_faces * 1.05 + 5",
+    "shared_mesh_rule": "several LOD0 objects sharing a mesh datablock are decimated once; LOD objects share the resulting LOD mesh",
+    "lod0_edit_rule": "only is_lod_target and lod_skip_reason may change; geometry/materials/names untouched",
+    "bbox_protection_retry": "unique-mesh LOD1 only, after every standard ratio fails: retry Decimate COLLAPSE with the modifier's vertex-group weighting protecting a 5%-10% band at the world-bbox extremes; same ratio order, tri cap and all other hard checks"
+  },
+  "protected_bbox_retry": {
+    "applied_levels": [
+      1
+    ],
+    "accepted_groups": 24,
+    "accepted_objects": 24,
+    "mechanism": "Decimate COLLAPSE with the modifier's vertex_group weighting (invert_vertex_group=True, vertex_group_factor=1.0) protecting a band at the object's world-bbox extremes; same ratio order and caps, every other acceptance check unchanged",
+    "mechanism_zh": "对标准比例全部被硬检查否决的唯一网格 LOD1 目标，重试 Decimate COLLAPSE，用修改器顶点组权重保护世界包围盒极端 5%–10% 条带；比例顺序、三角面上限与其他硬检查全部不变，只有全部通过才接受。",
+    "lod2_protected_retry": false,
+    "entries": [
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_000033"
+        ],
+        "new_object_names": [
+          "UC_BLD_000033_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            2
+          ],
+          "eps": 0.1,
+          "protected_vertices": 481
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_000483"
+        ],
+        "new_object_names": [
+          "UC_BLD_000483_LOD1"
+        ],
+        "ratio_parameter": 0.3,
+        "protection": {
+          "axes": [
+            0
+          ],
+          "eps": 0.1,
+          "protected_vertices": 230
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_000596"
+        ],
+        "new_object_names": [
+          "UC_BLD_000596_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            0
+          ],
+          "eps": 0.1,
+          "protected_vertices": 2333
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_000599"
+        ],
+        "new_object_names": [
+          "UC_BLD_000599_LOD1"
+        ],
+        "ratio_parameter": 0.3,
+        "protection": {
+          "axes": [
+            2
+          ],
+          "eps": 0.1,
+          "protected_vertices": 411
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_000750"
+        ],
+        "new_object_names": [
+          "UC_BLD_000750_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            2
+          ],
+          "eps": 0.1,
+          "protected_vertices": 114
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_000754"
+        ],
+        "new_object_names": [
+          "UC_BLD_000754_LOD1"
+        ],
+        "ratio_parameter": 0.3,
+        "protection": {
+          "axes": [
+            2
+          ],
+          "eps": 0.1,
+          "protected_vertices": 1370
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_000761"
+        ],
+        "new_object_names": [
+          "UC_BLD_000761_LOD1"
+        ],
+        "ratio_parameter": 0.25,
+        "protection": {
+          "axes": [
+            0
+          ],
+          "eps": 0.1,
+          "protected_vertices": 136
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_000865"
+        ],
+        "new_object_names": [
+          "UC_BLD_000865_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            0,
+            1
+          ],
+          "eps": 0.1,
+          "protected_vertices": 591
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_000876"
+        ],
+        "new_object_names": [
+          "UC_BLD_000876_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            0
+          ],
+          "eps": 0.1,
+          "protected_vertices": 940
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_000880"
+        ],
+        "new_object_names": [
+          "UC_BLD_000880_LOD1"
+        ],
+        "ratio_parameter": 0.3,
+        "protection": {
+          "axes": [
+            2
+          ],
+          "eps": 0.1,
+          "protected_vertices": 523
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_001028"
+        ],
+        "new_object_names": [
+          "UC_BLD_001028_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            1
+          ],
+          "eps": 0.1,
+          "protected_vertices": 26
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_001055"
+        ],
+        "new_object_names": [
+          "UC_BLD_001055_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            0
+          ],
+          "eps": 0.1,
+          "protected_vertices": 64
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_001120"
+        ],
+        "new_object_names": [
+          "UC_BLD_001120_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            0
+          ],
+          "eps": 0.1,
+          "protected_vertices": 48
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_001287"
+        ],
+        "new_object_names": [
+          "UC_BLD_001287_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            0
+          ],
+          "eps": 0.1,
+          "protected_vertices": 67
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_001407"
+        ],
+        "new_object_names": [
+          "UC_BLD_001407_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            2
+          ],
+          "eps": 0.1,
+          "protected_vertices": 2223
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_001875"
+        ],
+        "new_object_names": [
+          "UC_BLD_001875_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            0
+          ],
+          "eps": 0.1,
+          "protected_vertices": 106
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_BLD_001896"
+        ],
+        "new_object_names": [
+          "UC_BLD_001896_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            2
+          ],
+          "eps": 0.1,
+          "protected_vertices": 41
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_PROP_000207"
+        ],
+        "new_object_names": [
+          "UC_PROP_000207_LOD1"
+        ],
+        "ratio_parameter": 0.6,
+        "protection": {
+          "axes": [
+            1
+          ],
+          "eps": 0.1,
+          "protected_vertices": 70
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_PROP_000209"
+        ],
+        "new_object_names": [
+          "UC_PROP_000209_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            2
+          ],
+          "eps": 0.1,
+          "protected_vertices": 48
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_RD_000001"
+        ],
+        "new_object_names": [
+          "UC_RD_000001_LOD1"
+        ],
+        "ratio_parameter": 0.6,
+        "protection": {
+          "axes": [
+            0
+          ],
+          "eps": 0.1,
+          "protected_vertices": 64
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_TER_000008"
+        ],
+        "new_object_names": [
+          "UC_TER_000008_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            2
+          ],
+          "eps": 0.1,
+          "protected_vertices": 300
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_TER_000112"
+        ],
+        "new_object_names": [
+          "UC_TER_000112_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            1
+          ],
+          "eps": 0.1,
+          "protected_vertices": 33
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_TER_000234"
+        ],
+        "new_object_names": [
+          "UC_TER_000234_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            2
+          ],
+          "eps": 0.1,
+          "protected_vertices": 32
+        }
+      },
+      {
+        "level": 1,
+        "asset_ids": [
+          "UC_TER_000243"
+        ],
+        "new_object_names": [
+          "UC_TER_000243_LOD1"
+        ],
+        "ratio_parameter": 0.5,
+        "protection": {
+          "axes": [
+            2
+          ],
+          "eps": 0.1,
+          "protected_vertices": 237
+        }
+      }
+    ],
+    "note_zh": "这是本地构建适配，不属于原脚本行为；逐项方案（轴向/比例/保护顶点数）与尝试记录保存在 work/fullset/<campus>/build-records.json。"
+  },
+  "inputs": {
+    "base_blend": "deliverables/upper-campus/Upper_Campus.blend",
+    "base_blend_sha256": "de846729284f7bd7f0dae5c28255dc77c2930db0ec8c0e19235cdf4a7905a621",
+    "base_manifest": "deliverables/upper-campus/manifest.csv",
+    "base_manifest_sha256": "ff0bd846a8b5d9aaef87e268b88b933e4908adcdb2959877469dd81e8f3d2760",
+    "base_snapshot": "work/fullset/upper/base-snapshot.json",
+    "lod0_objects": 3343,
+    "lod0_counted_triangles": 59800993,
+    "lod0_unique_meshes": 3080,
+    "lod0_unique_mesh_triangles": 11551085,
+    "non_exc_lod0_objects": 3328,
+    "non_exc_lod0_counted_triangles": 59799301,
+    "existing_lod1_objects": 40,
+    "existing_lod2_objects": 3
+  },
+  "targets": {
+    "lod1_targets": 1787,
+    "lod2_targets": 208,
+    "lod1_existing": 40,
+    "lod1_new_expected": 1747,
+    "lod2_existing": 3,
+    "lod2_new_expected": 205,
+    "expected_final_objects": 5338
+  },
+  "new_lod_counts": {
+    "lod1_created": 1743,
+    "lod2_created": 205,
+    "lod1_failures": 4,
+    "lod2_failures": 0,
+    "all_targets_met": false
+  },
+  "coverage": {
+    "definition": "sum LOD0 counted triangles of non-EXC assets that have a LOD1 / sum LOD0 counted triangles of all non-EXC assets",
+    "numerator_lod0_triangles_with_lod1": 59763396,
+    "denominator_non_exc_lod0_triangles": 59799301,
+    "ratio": 0.99939957,
+    "percent": 99.94,
+    "required_min_percent": 99.0,
+    "ok": true,
+    "target_coverage_percent": 99.9974,
+    "target_coverage_ratio": 0.99997363,
+    "lod2_target_coverage_percent": 100.0,
+    "lod2_target_coverage_ratio": 1.0
+  },
+  "failures": [
+    {
+      "asset_id": "UC_BLD_000143",
+      "object_name": "UC_BLD_000143_LOD0",
+      "object_mesh": "Mesh668",
+      "lod": 1,
+      "reason": "object checks failed: bbox_drift",
+      "attempts": 78
+    },
+    {
+      "asset_id": "UC_BLD_000470",
+      "object_name": "UC_BLD_000470_LOD0",
+      "object_mesh": "Mesh1536",
+      "lod": 1,
+      "reason": "object checks failed: bbox_drift",
+      "attempts": 78
+    },
+    {
+      "asset_id": "UC_BLD_000558",
+      "object_name": "UC_BLD_000558_LOD0",
+      "object_mesh": "Mesh476",
+      "lod": 1,
+      "reason": "tri_cap: 327 tris is outside (0, 0.6 * 424]",
+      "attempts": 78
+    },
+    {
+      "asset_id": "UC_TER_000052",
+      "object_name": "UC_TER_000052_LOD0",
+      "object_mesh": "Mesh101",
+      "lod": 1,
+      "reason": "tri_cap: 895 tris is outside (0, 0.6 * 895]",
+      "attempts": 78
+    }
+  ],
+  "failure_count": 4,
+  "lod1_failure_asset_ids": [
+    "UC_BLD_000143",
+    "UC_BLD_000470",
+    "UC_BLD_000558",
+    "UC_TER_000052"
+  ],
+  "lod2_failure_asset_ids": [],
+  "ratio_distribution": {
+    "lod1": {
+      "allowed_ratios": [
+        0.5,
+        0.4,
+        0.3,
+        0.25,
+        0.55,
+        0.6
+      ],
+      "tried_order": [
+        0.5,
+        0.4,
+        0.3,
+        0.25,
+        0.55,
+        0.6
+      ],
+      "chosen_ratio_counts_per_created_object": {
+        "0.6": 4,
+        "0.55": 2,
+        "0.5": 1724,
+        "0.4": 6,
+        "0.3": 5,
+        "0.25": 2
+      },
+      "chosen_ratio_counts_per_decimation_group": {
+        "0.6": 4,
+        "0.55": 2,
+        "0.5": 1552,
+        "0.4": 6,
+        "0.3": 5,
+        "0.25": 2
+      },
+      "cap_ratio": 0.6,
+      "max_allowed_tri_ratio": 0.6
+    },
+    "lod2": {
+      "allowed_ratios": [
+        0.25,
+        0.2,
+        0.15,
+        0.1
+      ],
+      "tried_order": [
+        0.25,
+        0.2,
+        0.15,
+        0.1
+      ],
+      "chosen_ratio_counts_per_created_object": {
+        "0.25": 205
+      },
+      "chosen_ratio_counts_per_decimation_group": {
+        "0.25": 83
+      },
+      "cap_ratio": 0.25,
+      "max_allowed_tri_ratio": 0.25
+    }
+  },
+  "shared_mesh_savings": {
+    "lod1": {
+      "new_objects": 1743,
+      "new_unique_meshes": 1571,
+      "shared_meshes": 26,
+      "shared_instances": 198,
+      "decimations_saved_by_sharing": 172,
+      "largest_shared_group": 57,
+      "counted_new_lod_triangles": 28738699,
+      "unique_new_lod_mesh_triangles": 4614309
+    },
+    "lod2": {
+      "new_objects": 205,
+      "new_unique_meshes": 83,
+      "shared_meshes": 5,
+      "shared_instances": 127,
+      "decimations_saved_by_sharing": 122,
+      "largest_shared_group": 57,
+      "counted_new_lod_triangles": 14496801,
+      "unique_new_lod_mesh_triangles": 2439281
+    },
+    "build_records_shared_details": {
+      "lod1": [
+        {
+          "source_mesh": "Cube.001",
+          "instances": 3,
+          "ratio_parameter": 0.5,
+          "lod_mesh": "UC_PROP_000781_LOD1",
+          "asset_ids": [
+            "UC_PROP_000781",
+            "UC_PROP_000807",
+            "UC_PROP_000829"
+          ]
+        },
+        {
+          "source_mesh": "Cube.002",
+          "instances": 3,
+          "ratio_parameter": 0.5,
+          "lod_mesh": "UC_PROP_000782_LOD1",
+          "asset_ids": [
+            "UC_PROP_000782",
+            "UC_PROP_000808",
+            "UC_PROP_000830"
+          ]
+        },
+        {
+          "source_mesh": "Cube.003",
+          "instances": 5,
+          "ratio_parameter": 0.5,
+          "lod_mesh": "UC_PROP_000783_LOD1",
+          "asset_ids": [
+            "UC_PROP_000783",
+            "UC_PROP_000784",
+            "UC_PROP_000785",
+            "UC_PROP_000809",
+            "UC_PROP_000831"
+          ]
+        },
+        {
+          "source_mesh": "Cylinder",
+          "instances": 6,
+          "ratio_parameter": 0.5,
+          "lod_mesh": "UC_PROP_000786_LOD1",
+          "asset_ids": [
+            "UC_PROP_000786",
+            "UC_PROP_000788",
+            "UC_PROP_000810",
+            "UC_PROP_000812",
+            "UC_PROP_000832",
+            "UC_PROP_000834"
+          ]
+        },
+        {
+          "source_mesh": "Cylinder.001",
+          "instances": 6,
+          "ratio_parameter": 0.5,
+          "lod_mesh": "UC_PROP_000787_LOD1",
+          "asset_ids": [
+            "UC_PROP_000787",
+            "UC_PROP_000789",
+            "UC_PROP_000811",
+            "UC_PROP_000813",
+            "UC_PROP_000833",
+            "UC_PROP_000835"
+          ]
+        },
+        {
+          "source_mesh": "Cylinder.004",
+          "instances": 3,
+          "ratio_parameter": 0.5,
+          "lod_mesh": "UC_PROP_000790_LOD1",
+          "asset_ids": [
+            "UC_PROP_000790",
+            "UC_PROP_000814",
+            "UC_PROP_000836"
+          ]
+        },
+        {
+          "source_mesh": "Cylinder.005",
+          "instances": 3,
+          "ratio_parameter": 0.5,
+          "lod_mesh": "UC_PROP_000791_LOD1",
+          "asset_ids": [
+            "UC_PROP_000791",
+            "UC_PROP_000815",
+            "UC_PROP_000837"
+          ]
+        },
+        {
+          "source_mesh": "Cylinder.006",
+          "instances": 3,
+          "ratio_parameter": 0.5,
+          "lod_mesh": "UC_PROP_000792_LOD1",
+          "asset_ids": [
+            "UC_PROP_000792",
+            "UC_PROP_000816",
+            "UC_PROP_000838"
+          ]
+        },
+        {
+          "source_mesh": "Cylinder.007",
+          "instances": 3,
+          "ratio_parameter": 0.5,
+          "lod_mesh": "UC_PROP_000793_LOD1",
+          "asset_ids": [
+            "UC_PROP_000793",
+            "UC_PROP_000817",
+            "UC_PROP_000839"
+          ]
+        },
+        {
+          "source_mesh": "Cylinder.008",
+          "instances": 3,
+          "ratio_parameter": 0.5,
+          "lod_mesh": "UC_PROP_000794_LOD1",
+          "asset_ids": [
+            "UC_PROP_000794",
+            "UC_PROP_000818",
+            "UC_PROP_000840"
+          ]
+        },
+        {
+          "source_mesh": "Cylinder.009",
+          "instances": 3,
+          "ratio_parameter": 0.5,
+          "lod_mesh": "UC_PROP_000795_LOD1",
+          "asset_ids": [
+            "UC_PROP_000795",
+            "UC_PROP_000819",
+            "UC_PROP_000841"
+          ]
+        },
+        {
+          "source_mesh": "Cylinder.010",
+          "instances": 3,
+          "ratio_parameter": 0.5,
+          "lod_mesh": "UC_PROP_000796_LOD1",
+          "asset_ids": [
+            "UC_PROP_000796",
+            "UC_PROP_000820",
+            "UC_PROP_000842"
+          ]
+        },
+        {
+          "source_mesh": "Cylinder.011",
+          "instances": 3,
+          "ratio_parameter": 0.5,
+          "lod_mesh": "UC_PROP_000797_LOD1",
+          "asset_ids": [
+            "UC_PROP_000797",
+            "UC_PROP_000821",
+            "UC_PROP_000843"
+          ]
+        },
+        {
+          "source_mesh": "Cylinder.012",
+          "instances": 3,
+          "ratio_parameter": 0.5,
+          "lod_mesh": "UC_PROP_000798_LOD1",
+          "asset_ids": [
+            "UC_PROP_000798",
+            "UC_PROP_000822",
+            "UC_PROP_000844"
+          ]
+        },
+        {
+          "source_mesh": "Cylinder.013",
+          "instances": 3,
+          "ratio_parameter": 0.5,
+          "lod_mesh": "UC_PROP_000799_LOD1",
+          "asset_ids": [
+            "UC_PROP_000799",
+            "UC_PROP_000823",
+            "UC_PROP_000845"
+          ]
+        },
+        {
+          "source_mesh": "Cylinder.014",
+          "instances": 3,
+          "ratio_parameter": 0.5,
+          "lod_mesh": "UC_PROP_000800_LOD1",
+          "asset_ids": [
+            "UC_PROP_000800",
+            "UC_PROP_000824",
+            "UC_PROP_000846"
+          ]
+        },
+        {
+          "source_mesh": "Cylinder.015",
+          "instances": 3,
+          "ratio_parameter": 0.5,
+          "lod_mesh": "UC_PROP_000801_LOD1",
+          "asset_ids": [
+            "UC_PROP_000801",
+            "UC_PROP_000825",
+            "UC_PROP_000847"
+          ]
+        },
+        {
+          "source_mesh": "Cylinder.016",
+          "instances": 3,
+          "ratio_parameter": 0.5,
+          "lod_mesh": "UC_PROP_000802_LOD1",
+          "asset_ids": [
+            "UC_PROP_000802",
+            "UC_PROP_000826",
+            "UC_PROP_000848"
+          ]
+        },
+        {
+          "source_mesh": "Cylinder.017",
+          "instances": 3,
+          "ratio_parameter": 0.5,
+          "lod_mesh": "UC_PROP_000803_LOD1",
+          "asset_ids": [
+            "UC_PROP_000803",
+            "UC_PROP_000827",
+            "UC_PROP_000849"
+          ]
+        },
+        {
+          "source_mesh": "Cube.004",
+          "instances": 57,
+          "ratio_parameter": 0.5,
+          "lod_mesh": "UC_PROP_000851_LOD1",
+          "asset_ids": [
+            "UC_PROP_000851",
+            "UC_PROP_000852",
+            "UC_PROP_000853",
+            "UC_PROP_000854",
+            "UC_PROP_000855",
+            "UC_PROP_000856",
+            "UC_PROP_000857",
+            "UC_PROP_000858",
+            "UC_PROP_000859",
+            "UC_PROP_000860",
+            "UC_PROP_000861",
+            "UC_PROP_000862",
+            "UC_PROP_000863",
+            "UC_PROP_000864",
+            "UC_PROP_000865",
+            "UC_PROP_000866",
+            "UC_PROP_000867",
+            "UC_PROP_000868",
+            "UC_PROP_000869",
+            "UC_PROP_000870",
+            "UC_PROP_000871",
+            "UC_PROP_000872",
+            "UC_PROP_000873",
+            "UC_PROP_000874",
+            "UC_PROP_000875",
+            "UC_PROP_000876",
+            "UC_PROP_000877",
+            "UC_PROP_000878",
+            "UC_PROP_000879",
+            "UC_PROP_000880",
+            "UC_PROP_000881",
+            "UC_PROP_000882",
+            "UC_PROP_000883",
+            "UC_PROP_000884",
+            "UC_PROP_000885",
+            "UC_PROP_000886",
+            "UC_PROP_000887",
+            "UC_PROP_000888",
+            "UC_PROP_000889",
+            "UC_PROP_000890",
+            "UC_PROP_000891",
+            "UC_PROP_000892",
+            "UC_PROP_000893",
+            "UC_PROP_000894",
+            "UC_PROP_000895",
+            "UC_PROP_000896",
+            "UC_PROP_000897",
+            "UC_PROP_000898",
+            "UC_PROP_000899",
+            "UC_PROP_000900",
+            "UC_PROP_000901",
+            "UC_PROP_000902",
+            "UC_PROP_000903",
+            "UC_PROP_000904",
+            "UC_PROP_000905",
+            "UC_PROP_000906",
+            "UC_PROP_000907"
+          ]
+        },
+        {
+          "source_mesh": "tmpyjzl7fga.obj",
+          "instances": 5,
+          "ratio_parameter": 0.5,
+          "lod_mesh": "UC_PROP_000908_LOD1",
+          "asset_ids": [
+            "UC_PROP_000908",
+            "UC_PROP_000909",
+            "UC_PROP_000910",
+            "UC_PROP_000911",
+            "UC_PROP_000912"
+          ]
+        },
+        {
+          "source_mesh": "tmpneu1npv_.obj",
+          "instances": 13,
+          "ratio_parameter": 0.5,
+          "lod_mesh": "UC_PROP_000913_LOD1",
+          "asset_ids": [
+            "UC_PROP_000913",
+            "UC_PROP_000914",
+            "UC_PROP_000915",
+            "UC_PROP_000916",
+            "UC_PROP_000917",
+            "UC_PROP_000918",
+            "UC_PROP_000919",
+            "UC_PROP_000921",
+            "UC_PROP_000922",
+            "UC_PROP_000923",
+            "UC_PROP_000924",
+            "UC_PROP_000925",
+            "UC_PROP_000926"
+          ]
+        },
+        {
+          "source_mesh": "VendingMachine_MainBody.003",
+          "instances": 3,
+          "ratio_parameter": 0.5,
+          "lod_mesh": "UC_PROP_001011_LOD1",
+          "asset_ids": [
+            "UC_PROP_001011",
+            "UC_PROP_001015",
+            "UC_PROP_001019"
+          ]
+        },
+        {
+          "source_mesh": "VendingMachine_Door.003",
+          "instances": 3,
+          "ratio_parameter": 0.5,
+          "lod_mesh": "UC_PROP_001012_LOD1",
+          "asset_ids": [
+            "UC_PROP_001012",
+            "UC_PROP_001016",
+            "UC_PROP_001020"
+          ]
+        },
+        {
+          "source_mesh": "tree",
+          "instances": 27,
+          "ratio_parameter": 0.5,
+          "lod_mesh": "UC_VEG_000009_LOD1",
+          "asset_ids": [
+            "UC_VEG_000009",
+            "UC_VEG_000011",
+            "UC_VEG_000013",
+            "UC_VEG_000015",
+            "UC_VEG_000017",
+            "UC_VEG_000019",
+            "UC_VEG_000021",
+            "UC_VEG_000023",
+            "UC_VEG_000025",
+            "UC_VEG_000027",
+            "UC_VEG_000029",
+            "UC_VEG_000031",
+            "UC_VEG_000033",
+            "UC_VEG_000034",
+            "UC_VEG_000035",
+            "UC_VEG_000037",
+            "UC_VEG_000039",
+            "UC_VEG_000041",
+            "UC_VEG_000043",
+            "UC_VEG_000045",
+            "UC_VEG_000047",
+            "UC_VEG_000049",
+            "UC_VEG_000051",
+            "UC_VEG_000053",
+            "UC_VEG_000055",
+            "UC_VEG_000057",
+            "UC_VEG_000059"
+          ]
+        },
+        {
+          "source_mesh": "leaves.002",
+          "instances": 25,
+          "ratio_parameter": 0.5,
+          "lod_mesh": "UC_VEG_000010_LOD1",
+          "asset_ids": [
+            "UC_VEG_000010",
+            "UC_VEG_000012",
+            "UC_VEG_000014",
+            "UC_VEG_000016",
+            "UC_VEG_000018",
+            "UC_VEG_000020",
+            "UC_VEG_000022",
+            "UC_VEG_000024",
+            "UC_VEG_000026",
+            "UC_VEG_000028",
+            "UC_VEG_000030",
+            "UC_VEG_000032",
+            "UC_VEG_000036",
+            "UC_VEG_000038",
+            "UC_VEG_000040",
+            "UC_VEG_000042",
+            "UC_VEG_000044",
+            "UC_VEG_000046",
+            "UC_VEG_000048",
+            "UC_VEG_000050",
+            "UC_VEG_000052",
+            "UC_VEG_000054",
+            "UC_VEG_000056",
+            "UC_VEG_000058",
+            "UC_VEG_000060"
+          ]
+        }
+      ],
+      "lod2": [
+        {
+          "source_mesh": "Cube.004",
+          "instances": 57,
+          "ratio_parameter": 0.25,
+          "lod_mesh": "UC_PROP_000851_LOD2",
+          "asset_ids": [
+            "UC_PROP_000851",
+            "UC_PROP_000852",
+            "UC_PROP_000853",
+            "UC_PROP_000854",
+            "UC_PROP_000855",
+            "UC_PROP_000856",
+            "UC_PROP_000857",
+            "UC_PROP_000858",
+            "UC_PROP_000859",
+            "UC_PROP_000860",
+            "UC_PROP_000861",
+            "UC_PROP_000862",
+            "UC_PROP_000863",
+            "UC_PROP_000864",
+            "UC_PROP_000865",
+            "UC_PROP_000866",
+            "UC_PROP_000867",
+            "UC_PROP_000868",
+            "UC_PROP_000869",
+            "UC_PROP_000870",
+            "UC_PROP_000871",
+            "UC_PROP_000872",
+            "UC_PROP_000873",
+            "UC_PROP_000874",
+            "UC_PROP_000875",
+            "UC_PROP_000876",
+            "UC_PROP_000877",
+            "UC_PROP_000878",
+            "UC_PROP_000879",
+            "UC_PROP_000880",
+            "UC_PROP_000881",
+            "UC_PROP_000882",
+            "UC_PROP_000883",
+            "UC_PROP_000884",
+            "UC_PROP_000885",
+            "UC_PROP_000886",
+            "UC_PROP_000887",
+            "UC_PROP_000888",
+            "UC_PROP_000889",
+            "UC_PROP_000890",
+            "UC_PROP_000891",
+            "UC_PROP_000892",
+            "UC_PROP_000893",
+            "UC_PROP_000894",
+            "UC_PROP_000895",
+            "UC_PROP_000896",
+            "UC_PROP_000897",
+            "UC_PROP_000898",
+            "UC_PROP_000899",
+            "UC_PROP_000900",
+            "UC_PROP_000901",
+            "UC_PROP_000902",
+            "UC_PROP_000903",
+            "UC_PROP_000904",
+            "UC_PROP_000905",
+            "UC_PROP_000906",
+            "UC_PROP_000907"
+          ]
+        },
+        {
+          "source_mesh": "tmpyjzl7fga.obj",
+          "instances": 5,
+          "ratio_parameter": 0.25,
+          "lod_mesh": "UC_PROP_000908_LOD2",
+          "asset_ids": [
+            "UC_PROP_000908",
+            "UC_PROP_000909",
+            "UC_PROP_000910",
+            "UC_PROP_000911",
+            "UC_PROP_000912"
+          ]
+        },
+        {
+          "source_mesh": "tmpneu1npv_.obj",
+          "instances": 13,
+          "ratio_parameter": 0.25,
+          "lod_mesh": "UC_PROP_000913_LOD2",
+          "asset_ids": [
+            "UC_PROP_000913",
+            "UC_PROP_000914",
+            "UC_PROP_000915",
+            "UC_PROP_000916",
+            "UC_PROP_000917",
+            "UC_PROP_000918",
+            "UC_PROP_000919",
+            "UC_PROP_000921",
+            "UC_PROP_000922",
+            "UC_PROP_000923",
+            "UC_PROP_000924",
+            "UC_PROP_000925",
+            "UC_PROP_000926"
+          ]
+        },
+        {
+          "source_mesh": "tree",
+          "instances": 27,
+          "ratio_parameter": 0.25,
+          "lod_mesh": "UC_VEG_000009_LOD2",
+          "asset_ids": [
+            "UC_VEG_000009",
+            "UC_VEG_000011",
+            "UC_VEG_000013",
+            "UC_VEG_000015",
+            "UC_VEG_000017",
+            "UC_VEG_000019",
+            "UC_VEG_000021",
+            "UC_VEG_000023",
+            "UC_VEG_000025",
+            "UC_VEG_000027",
+            "UC_VEG_000029",
+            "UC_VEG_000031",
+            "UC_VEG_000033",
+            "UC_VEG_000034",
+            "UC_VEG_000035",
+            "UC_VEG_000037",
+            "UC_VEG_000039",
+            "UC_VEG_000041",
+            "UC_VEG_000043",
+            "UC_VEG_000045",
+            "UC_VEG_000047",
+            "UC_VEG_000049",
+            "UC_VEG_000051",
+            "UC_VEG_000053",
+            "UC_VEG_000055",
+            "UC_VEG_000057",
+            "UC_VEG_000059"
+          ]
+        },
+        {
+          "source_mesh": "leaves.002",
+          "instances": 25,
+          "ratio_parameter": 0.25,
+          "lod_mesh": "UC_VEG_000010_LOD2",
+          "asset_ids": [
+            "UC_VEG_000010",
+            "UC_VEG_000012",
+            "UC_VEG_000014",
+            "UC_VEG_000016",
+            "UC_VEG_000018",
+            "UC_VEG_000020",
+            "UC_VEG_000022",
+            "UC_VEG_000024",
+            "UC_VEG_000026",
+            "UC_VEG_000028",
+            "UC_VEG_000030",
+            "UC_VEG_000032",
+            "UC_VEG_000036",
+            "UC_VEG_000038",
+            "UC_VEG_000040",
+            "UC_VEG_000042",
+            "UC_VEG_000044",
+            "UC_VEG_000046",
+            "UC_VEG_000048",
+            "UC_VEG_000050",
+            "UC_VEG_000052",
+            "UC_VEG_000054",
+            "UC_VEG_000056",
+            "UC_VEG_000058",
+            "UC_VEG_000060"
+          ]
+        }
+      ]
+    }
+  },
+  "group_summaries": {
+    "lod1": {
+      "decimation_groups": 1575,
+      "accepted_groups": 1571,
+      "failed_groups": 4
+    },
+    "lod2": {
+      "decimation_groups": 83,
+      "accepted_groups": 83,
+      "failed_groups": 0
+    }
+  },
+  "validation": {
+    "report": "work/fullset/upper/validation-report.json",
+    "all_checks_ok": true,
+    "check_count": 41,
+    "failed_check_count": 0,
+    "check_failures": [],
+    "validated_blend_sha256": "7d7c1360c3304b1fc8d524cea41804f0afb79cbb57cbc3821a4cb4564f53261c",
+    "validated_blend_bytes": 3130129996,
+    "qa_flags": {
+      "all_targets_met": false,
+      "all_checks_ok": true,
+      "check_count": 41,
+      "failed_check_count": 0,
+      "coverage_ok": true,
+      "existing_lod_preserved": true,
+      "base_lod0_geometry_unchanged": true,
+      "old_target_metadata_preserved": true
+    }
+  },
+  "deviations": [
+    {
+      "kind": "lod0_triage_props_only",
+      "objects": 3288,
+      "fields": [
+        "is_lod_target",
+        "lod_skip_reason"
+      ],
+      "note_zh": "仅更新 LOD0 的 LOD 目标/跳过原因字段以反映全量政策；几何、材质、变换、集合均未变。"
+    },
+    {
+      "kind": "bbox_preserving_protected_retry",
+      "level": 1,
+      "objects": 24,
+      "groups": 24,
+      "note_zh": "唯一网格 LOD1 在标准比例全部被否决后，用同一 Decimate COLLAPSE 的顶点组权重保护世界包围盒极端条带重试并通过；比例顺序与硬检查不变。"
+    },
+    {
+      "kind": "unmet_targets",
+      "count": 4
+    }
+  ],
+  "outputs": {
+    "full_blend": {
+      "path": "deliverables/fullset/upper/Upper_Campus_Full.blend",
+      "bytes": 3130129996,
+      "sha256": "7d7c1360c3304b1fc8d524cea41804f0afb79cbb57cbc3821a4cb4564f53261c"
+    },
+    "manifest_full": {
+      "path": "deliverables/fullset/upper/manifest-full.csv",
+      "bytes": 1739113,
+      "sha256": "94f697d8bf3a405218fb7cdc673ca13b4301542f74f9b9e42ad63b283f58ec49"
+    }
+  },
+  "summary_zh": "上院全量 LOD 完成：3343 个 LOD0 资产中 1787 个达到 LOD1 门槛（≥64 计数三角面），新增 LOD1 1743 个（既有 40 个保留），新增 LOD2 205 个（既有 3 个保留）；LOD1 计数三角面覆盖率 99.94%；共享网格按网格数据块只减面一次并复用于对应 LOD 对象。其中 24 个 LOD1 经包围盒保护重试通过。",
+  "limitations_zh": [
+    "LOD1 门槛为 64 个计数三角面；低于门槛的细小资产保留 LOD0、不生成 LOD1，原因在 manifest-full.csv 中逐项写明。",
+    "未做贴图降采样、材质合并，未修改 LOD0 几何或变换，未把名称写回 .blend。",
+    "LOD1/LOD2 是额外隐藏对象；没有运行时基准或加速比声明。",
+    "基线交付物与 source/ 保持原样，已按 work/fullset/baseline.sha256 复核。",
+    "其中 24 个 LOD1 目标的标准减面全部被硬检查否决，改用 Decimate COLLAPSE 的顶点组权重保护包围盒极端条带重试后通过（比例顺序、≤0.60 上限与全部硬检查不变）；逐项方案记录在 lod-report-full.json。",
+    "未达成的目标共 4 个（LOD1 4 / LOD2 0），逐项原因在 lod-report-full.json 与 stats-full.json 中列出。",
+    "带保护的包围盒条带重试只用于 LOD1；最终仍有 4 个 LOD1 和 0 个 LOD2 目标未生成（保留 LOD0；LOD2 未生成时其 LOD1 仍保留），未再进一步重试。"
+  ],
+  "per_object_attempts": {
+    "note": "Full per-group/per-ratio attempt records are in build-records.json; this report contains headline distributions and failures.",
+    "build_records": "work/fullset/upper/build-records.json"
+  }
+}
